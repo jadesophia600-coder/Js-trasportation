@@ -179,8 +179,16 @@ function initServicesDossier() {
   };
 
   rows.forEach((row) => {
-    row.addEventListener('mouseenter', () => activate(row));
-    row.addEventListener('click', () => activate(row));
+    row.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover)').matches) activate(row);
+    });
+    row.addEventListener('click', () => {
+      activate(row);
+      if (window.innerWidth <= 1024) {
+        const stage = document.querySelector('.service-stage');
+        stage?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
     row.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();

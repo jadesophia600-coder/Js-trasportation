@@ -42,9 +42,11 @@ export class FreightCorridorScene {
     this.scene.background = new THREE.Color(0x050609);
     this.scene.fog = new THREE.FogExp2(0x050609, 0.045);
 
-    this.camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-    this.camera.position.set(0.4, 7.2, 9.8);
-    this.camera.lookAt(0.2, 0.2, 0.2);
+    const aspect = w / Math.max(h, 1);
+    const isNarrow = aspect < 1.15;
+    this.camera = new THREE.PerspectiveCamera(isNarrow ? 50 : 40, aspect, 0.1, 100);
+    this.camera.position.set(0.2, isNarrow ? 9.2 : 7.2, isNarrow ? 12.8 : 9.8);
+    this.camera.lookAt(0.0, 0.2, 0.2);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     this.renderer.setSize(w, h);
@@ -130,9 +132,13 @@ export class FreightCorridorScene {
 
     this._onResize = () => {
       if (this.disposed || !this.container) return;
-      const nw = this.container.clientWidth || 960;
-      const nh = this.container.clientHeight || 480;
-      this.camera.aspect = nw / nh;
+      const nw = this.container.clientWidth || window.innerWidth;
+      const nh = this.container.clientHeight || 340;
+      const naspect = nw / Math.max(nh, 1);
+      const narrow = naspect < 1.15;
+      this.camera.fov = narrow ? 50 : 40;
+      this.camera.position.set(0.2, narrow ? 9.2 : 7.2, narrow ? 12.8 : 9.8);
+      this.camera.aspect = naspect;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(nw, nh);
     };

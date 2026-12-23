@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Transportation Services | JS Transportation — Dry Van, Reefer, FTL &amp; Dedicated</title>
   <meta name="description" content="Full truckload freight solutions across 48 states: Dry Van, Refrigerated (-10°F to +65°F), Full Truckload, Drop &amp; Hook, Dedicated Transportation, and Nationwide Asset-Based 3PL." />
 
@@ -13,6 +16,7 @@
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 
   <script type="importmap">
     {
@@ -242,8 +246,8 @@
         </div>
 
         <!-- Visual Coupling Spotlight -->
-        <div style="margin-top:32px;border:1px solid var(--border-mid);overflow:hidden;position:relative;max-height:420px" class="reveal-up">
-          <img src="assets/images/service-drophook.jpg" alt="Close-up of Class-8 fifth wheel coupling to 53-foot trailer" style="width:100%;height:420px;object-fit:cover" loading="lazy" />
+        <div style="margin-top:32px;border:1px solid var(--border-mid);overflow:hidden;position:relative" class="reveal-up">
+          <img src="assets/images/service-drophook.jpg" alt="Close-up of Class-8 fifth wheel coupling to 53-foot trailer" style="width:100%;height:clamp(220px,38vw,420px);object-fit:cover" loading="lazy" />
           <span class="story-frame-caption">DROP &amp; HOOK VELOCITY · 75+ ACTIVE TRAILERS</span>
         </div>
       </div>

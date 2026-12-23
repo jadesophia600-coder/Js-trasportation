@@ -26,6 +26,7 @@ export function initShell(activePageId = 'home') {
   injectSkipAndGrain();
   injectHeader(activePageId, activeRoute);
   injectMobileDrawer(activePageId);
+  injectMobileQuickbar(activePageId);
   injectFooter();
   injectPageTransitionOverlay();
   bindShellInteractions(activeRoute);
@@ -168,6 +169,27 @@ function injectMobileDrawer(activePageId) {
   document.body.appendChild(wrapper);
 }
 
+function injectMobileQuickbar(activePageId) {
+  if (document.getElementById('mobileQuickbar')) return;
+  const c = JS_CONFIG.company.contact;
+  const bar = document.createElement('nav');
+  bar.id = 'mobileQuickbar';
+  bar.className = 'mobile-quickbar';
+  bar.setAttribute('aria-label', 'Quick Mobile Actions');
+  bar.innerHTML = `
+    <a href="${c.phoneHref}" class="mobile-quickbar__btn">
+      <span>Call 24/7</span>
+    </a>
+    <a href="quote.html" class="mobile-quickbar__btn mobile-quickbar__btn--primary" data-nav-transition>
+      <span>${activePageId === 'quote' ? 'Capacity Desk' : 'Request Quote'}</span>
+    </a>
+    <a href="${activePageId === 'drive' ? c.recruitSmsHref : 'drive.html'}" class="mobile-quickbar__btn" ${activePageId === 'drive' ? '' : 'data-nav-transition'}>
+      <span>${activePageId === 'drive' ? 'Text DRIVE' : 'Drive With JS'}</span>
+    </a>
+  `;
+  document.body.appendChild(bar);
+}
+
 function injectFooter() {
   const target = document.getElementById('site-footer');
   if (!target) return;
@@ -286,10 +308,15 @@ function bindShellInteractions() {
   const hudLoc = document.getElementById('hudLocation');
   const hudPreview = document.getElementById('hudLocationPreview');
 
-  // Scroll header compaction
+  const quickbar = document.getElementById('mobileQuickbar');
+
+  // Scroll header compaction + reveal mobile thumb quickbar after hero
   const onScroll = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 36);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 36);
+    if (quickbar) {
+      const drawerOpen = document.getElementById('mobileDrawerPanel')?.classList.contains('is-open');
+      quickbar.classList.toggle('is-visible', window.scrollY > 260 && !drawerOpen);
+    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -320,7 +347,9 @@ function bindShellInteractions() {
     panel.classList.toggle('is-open', open);
     backdrop.classList.toggle('is-open', open);
     closeBtn.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     document.body.style.overflow = open ? 'hidden' : '';
+    if (quickbar) quickbar.classList.toggle('is-visible', !open && window.scrollY > 260);
   };
 
   toggleBtn?.addEventListener('click', () => {

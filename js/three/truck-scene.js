@@ -73,9 +73,12 @@ export class SemiTruckScene {
     this.scene.background = new THREE.Color(0x06070a);
     this.scene.fog = new THREE.FogExp2(0x06070a, 0.024);
 
-    this.camera = new THREE.PerspectiveCamera(this.isMobile ? 46 : 36, w / h, 0.1, 180);
-    this.camera.position.copy(this.presets.hero.pos);
-    this.camera.lookAt(this.presets.hero.look);
+    const aspect = w / Math.max(h, 1);
+    this.isPortrait = aspect < 0.85;
+    this.camera = new THREE.PerspectiveCamera(this.isPortrait ? 52 : this.isMobile ? 44 : 36, aspect, 0.1, 180);
+    this.applyResponsiveRigOffset();
+    this.camera.position.copy(this.getResponsivePreset(this.presets.hero).pos);
+    this.camera.lookAt(this.getResponsivePreset(this.presets.hero).look);
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: !this.isMobile,
@@ -657,9 +660,9 @@ export class SemiTruckScene {
     this.reeferGroup.visible = this.options.trailerType === 'reefer';
     this.chassisGroup.add(this.reeferGroup);
 
-    // Slight dramatic heroic angle in the frame (facing slightly right toward viewer)
-    this.rigGroup.position.set(this.options.mode === 'hero' ? 1.15 : 0, 0, 0.8);
-    this.rigGroup.rotation.y = this.options.mode === 'hero' ? -0.18 : -0.35;
+    // Slight dramatic heroic angle in the frame (auto-adjusted for portrait phones vs widescreen)
+    this.applyResponsiveRigOffset();
+    this.setCameraPreset(this.activePreset);
   }
 
   buildSpeedAtmosphere() {
@@ -683,12 +686,37 @@ export class SemiTruckScene {
     this.scene.add(this.particles);
   }
 
+  getResponsivePreset(preset) {
+    const pos = preset.pos.clone();
+    const look = preset.look.clone();
+    if (this.isPortrait) {
+      // Pull camera back & lift look target slightly on portrait phones so full semi-truck stays framed above headline
+      pos.multiplyScalar(1.38);
+      pos.y += 0.45;
+      look.y -= 0.25;
+      look.x -= 0.2;
+    }
+    return { pos, look };
+  }
+
+  applyResponsiveRigOffset() {
+    if (!this.rigGroup) return;
+    if (this.isPortrait) {
+      this.rigGroup.position.set(0.2, 0.4, 0.4);
+      this.rigGroup.rotation.y = -0.28;
+    } else {
+      this.rigGroup.position.set(this.options.mode === 'hero' ? 1.15 : 0, 0, 0.8);
+      this.rigGroup.rotation.y = this.options.mode === 'hero' ? -0.18 : -0.35;
+    }
+  }
+
   setCameraPreset(presetName) {
     const p = this.presets[presetName];
     if (!p) return;
     this.activePreset = presetName;
-    this.targetCamPos.copy(p.pos);
-    this.targetLookAt.copy(p.look);
+    const adj = this.getResponsivePreset(p);
+    this.targetCamPos.copy(adj.pos);
+    this.targetLookAt.copy(adj.look);
   }
 
   setTrailerType(type) {
@@ -706,18 +734,43 @@ export class SemiTruckScene {
       if (this.disposed || !this.container) return;
       const w = this.container.clientWidth || window.innerWidth;
       const h = this.container.clientHeight || window.innerHeight;
-      this.camera.aspect = w / h;
+      const aspect = w / Math.max(h, 1);
+      this.isMobile = window.innerWidth < 768;
+      this.isPortrait = aspect < 0.85;
+      this.camera.fov = this.isPortrait ? 52 : this.isMobile ? 44 : 36;
+      this.camera.aspect = aspect;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(w, h);
+      this.applyResponsiveRigOffset();
+      this.setCameraPreset(this.activePreset);
     };
 
     this._onPointerMove = (e) => {
+      if (e.pointerType === 'touch') return;
       this.mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
       this.mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
     };
 
+    // Subtle horizontal touch pan on mobile canvases (never blocks vertical page scroll)
+    this._touchStartX = null;
+    this._onTouchStart = (e) => {
+      if (e.touches.length === 1) this._touchStartX = e.touches[0].clientX;
+    };
+    this._onTouchMove = (e) => {
+      if (this._touchStartX === null || e.touches.length !== 1) return;
+      const dx = (e.touches[0].clientX - this._touchStartX) / window.innerWidth;
+      this.mouse.tx = Math.max(-1, Math.min(1, dx * 2.2));
+    };
+    this._onTouchEnd = () => {
+      this._touchStartX = null;
+    };
+
     window.addEventListener('resize', this._onResize);
+    window.addEventListener('orientationchange', this._onResize);
     window.addEventListener('pointermove', this._onPointerMove, { passive: true });
+    this.container.addEventListener('touchstart', this._onTouchStart, { passive: true });
+    this.container.addEventListener('touchmove', this._onTouchMove, { passive: true });
+    this.container.addEventListener('touchend', this._onTouchEnd, { passive: true });
   }
 
   animate() {
@@ -799,7 +852,11 @@ export class SemiTruckScene {
     this.disposed = true;
     if (this.rafId) cancelAnimationFrame(this.rafId);
     window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('orientationchange', this._onResize);
     window.removeEventListener('pointermove', this._onPointerMove);
+    this.container?.removeEventListener('touchstart', this._onTouchStart);
+    this.container?.removeEventListener('touchmove', this._onTouchMove);
+    this.container?.removeEventListener('touchend', this._onTouchEnd);
     if (this.envTex) this.envTex.dispose();
     if (this.renderer) {
       this.renderer.dispose();

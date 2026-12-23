@@ -1,0 +1,572 @@
+/* ==========================================================================
+   JS TRANSPORTATION — COMPREHENSIVE MOBILE & TABLET RESPONSIVE SYSTEM
+   Engineered for iPhone SE (375px), iPhone 14/15/16 & Pro Max (390-430px),
+   Android phones (360-412px), foldables, landscape mobile, and tablets.
+   ========================================================================== */
+
+/* Global Touch & Mobile Ergonomics */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(200, 16, 46, 0.28);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+/* Safe-Area Insets for iPhone Dynamic Island / Notch & Home Indicator */
+.hud-header {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+
+.hud-header.is-scrolled {
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+
+.mobile-drawer {
+  top: calc(max(12px, env(safe-area-inset-top)) + 62px);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.mobile-drawer__close {
+  bottom: calc(20px + env(safe-area-inset-bottom));
+}
+
+/* Prevent Sticky Hover Artifacts on Touchscreens */
+@media (hover: none) {
+  .btn:hover::before {
+    transform: scaleY(0);
+  }
+  .btn:hover {
+    color: var(--js-white);
+  }
+  .btn--primary:hover {
+    color: var(--js-white);
+    border-color: var(--js-crimson);
+  }
+  .path-card:hover {
+    transform: none;
+  }
+  .why-card:hover {
+    background: transparent;
+    color: var(--text-dark);
+  }
+  .why-card:hover .why-card__desc {
+    color: var(--text-dark-muted);
+  }
+  .why-card:hover .why-card__num {
+    color: var(--js-crimson);
+  }
+}
+
+/* ==========================================================================
+   MOBILE BOTTOM QUICK-ACTION BAR (iPhone & Android Thumb Zone)
+   ========================================================================== */
+
+.mobile-quickbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-quickbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 440;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 1px;
+    background: var(--border-mid);
+    border-top: 1px solid var(--border-mid);
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: rgba(7, 8, 10, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transform: translateY(110%);
+    transition: transform 0.34s var(--ease-expo);
+  }
+
+  .mobile-quickbar.is-visible {
+    transform: translateY(0);
+  }
+
+  .mobile-quickbar__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 54px;
+    padding: 8px 6px;
+    background: rgba(11, 13, 17, 0.96);
+    color: var(--js-chrome-100);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .mobile-quickbar__btn--primary {
+    background: var(--js-crimson);
+    color: var(--js-white);
+  }
+
+  .mobile-quickbar__btn:active {
+    opacity: 0.82;
+  }
+
+  /* Ensure footer sits cleanly above the mobile quickbar */
+  .site-footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ==========================================================================
+   TABLET & LARGE PHONE BREAKPOINT (<= 1024px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  /* Put interactive preview stage ABOVE service selector rows for instant tap feedback */
+  .services-dossier {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 24px;
+  }
+
+  .service-stage {
+    position: relative;
+    top: 0;
+  }
+
+  .canvas-feature-box {
+    height: clamp(300px, 46vh, 440px);
+  }
+}
+
+/* ==========================================================================
+   STANDARD PHONES — iPhone 14/15/16, Galaxy, Pixel (<= 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 1.1rem;
+    --section-pad: 3.75rem;
+    --nav-height: 64px;
+  }
+
+  /* Prevent iOS Safari Auto-Zoom on Form Focus (requires >= 16px) */
+  .field input[type='text'],
+  .field input[type='email'],
+  .field input[type='tel'],
+  .field input[type='number'],
+  .field input[type='date'],
+  .field select,
+  .field textarea {
+    font-size: 16px;
+    min-height: 48px;
+    padding: 12px 14px;
+  }
+
+  /* Compact Mobile Header */
+  .hud-logo-link {
+    padding: 7px 11px;
+    gap: 8px;
+    border-right: 0;
+  }
+
+  .hud-logo-svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hud-logo-wordmark strong {
+    font-size: 1.08rem;
+  }
+
+  .hud-logo-wordmark span {
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hud-mobile-call {
+    height: 44px;
+    padding: 0 11px;
+    font-size: 0.62rem;
+  }
+
+  /* Mobile Hero Above-the-Fold Precision */
+  .hero {
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: calc(max(12px, env(safe-area-inset-top)) + 74px) 0 1.75rem;
+    justify-content: flex-end;
+  }
+
+  .hero__kicker {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .hero__kicker-tag {
+    padding: 4px 8px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.85rem, 12.2vw, 4.1rem);
+    line-height: 0.9;
+  }
+
+  .hero__subtitle {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .hero__ctas {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .hero__ctas .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 0.72rem;
+  }
+
+  /* Mobile 3D Camera Controls: Clean 2x2 Touch Grid */
+  .hero__hud {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero-cam-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .hero-cam-btn {
+    min-height: 38px;
+    padding: 6px 4px;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  .hero-telemetry {
+    width: 100%;
+    padding: 13px 14px;
+    gap: 8px;
+  }
+
+  .hero-telemetry__row {
+    font-size: 0.64rem;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .hero__scroll-cue {
+    margin-top: 1.25rem;
+    padding-top: 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* Subpage Hero on Phones */
+  .page-hero {
+    min-height: 52svh;
+    padding: calc(max(12px, env(safe-area-inset-top)) + 86px) 0 2.5rem;
+  }
+
+  .page-hero .t-hero {
+    font-size: clamp(2.7rem, 11.5vw, 3.8rem);
+  }
+
+  /* Stats Grid: Punchy 2-Column Layout on Phones */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-cell {
+    padding: 1.35rem 1.1rem;
+  }
+
+  .stat-cell__number {
+    font-size: clamp(2.5rem, 11vw, 3.4rem);
+    margin-top: 8px;
+  }
+
+  .stat-cell__label {
+    font-size: 1.05rem;
+    margin-top: 8px;
+  }
+
+  .stat-cell__detail {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  /* Services Dossier on Mobile */
+  .service-row {
+    grid-template-columns: 34px 1fr;
+    gap: 10px;
+    padding: 1rem 12px;
+  }
+
+  .service-row__title {
+    font-size: 1.55rem;
+  }
+
+  .service-row__short {
+    font-size: 0.84rem;
+  }
+
+  .service-stage__body {
+    padding: 18px 16px;
+  }
+
+  .service-stage__title {
+    font-size: 1.85rem;
+  }
+
+  /* Technology Command Panel on Mobile */
+  .tech-map-pane,
+  .tech-docs-pane {
+    padding: 1.25rem 1rem;
+    gap: 16px;
+  }
+
+  .route-svg-stage {
+    padding: 10px 6px;
+  }
+
+  .doc-tab {
+    min-height: 40px;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    padding: 8px 4px;
+  }
+
+  .doc-preview-card {
+    padding: 15px 14px;
+  }
+
+  .doc-preview-card__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .doc-kv {
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .doc-kv strong {
+    text-align: left;
+    word-break: break-word;
+  }
+
+  /* Story Visual on Mobile */
+  .story-visual {
+    padding-bottom: 18%;
+  }
+
+  .story-frame-caption {
+    font-size: 0.58rem;
+    padding: 5px 8px;
+    left: 10px;
+    top: 10px;
+  }
+
+  /* Why Choose JS & Visual Banner */
+  .why-card {
+    padding: 1.5rem 1.25rem;
+    gap: 12px;
+  }
+
+  .why-banner-photo {
+    min-height: 230px;
+  }
+
+  .why-mbe-box {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* Recruitment Path Cards & Testimonials */
+  .path-card {
+    padding: 1.5rem 1.25rem;
+    gap: 18px;
+  }
+
+  .quote-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .mile-step {
+    padding: 1.35rem 1.15rem;
+  }
+
+  /* 3D Feature Box Overlay Controls */
+  .canvas-feature-box {
+    height: 310px;
+  }
+
+  .canvas-feature-overlay {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 6px;
+  }
+
+  .canvas-feature-overlay .hero-cam-btn {
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 0.6rem;
+  }
+
+  /* Forms on Mobile */
+  .form-panel {
+    padding: 1.35rem 1.1rem;
+  }
+
+  .choice-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .choice-pill {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.66rem;
+  }
+
+  .dropzone {
+    padding: 18px 12px;
+  }
+
+  /* CTA Band & Footer on Mobile */
+  .cta-band {
+    padding: 3.5rem 0;
+  }
+
+  .cta-band__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .cta-band__actions .btn {
+    width: 100%;
+  }
+
+  .site-footer__wordmark-text {
+    font-size: clamp(2.6rem, 11.2vw, 4.4rem);
+  }
+
+  .footer-social {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-social a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   COMPACT PHONES — iPhone SE (375px), Galaxy S / Small Android (360px & 320px)
+   ========================================================================== */
+
+@media (max-width: 400px) {
+  :root {
+    --gutter: 0.9rem;
+  }
+
+  .hud-logo-wordmark span {
+    display: none;
+  }
+
+  .hud-logo-link {
+    padding: 7px 9px;
+  }
+
+  .hud-mobile-call {
+    padding: 0 9px;
+    font-size: 0.58rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.55rem, 11.8vw, 3.1rem);
+  }
+
+  .hero-cam-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice-group {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-cell {
+    padding: 1.15rem 0.9rem;
+  }
+
+  .stat-cell__number {
+    font-size: 2.35rem;
+  }
+}
+
+/* ==========================================================================
+   MOBILE LANDSCAPE (Short Viewports e.g. iPhone/Android Rotated Sideways)
+   ========================================================================== */
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-top: 86px;
+    padding-bottom: 2rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.4rem, 7vw, 3.5rem);
+  }
+
+  .hero__ctas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-quickbar {
+    display: none;
+  }
+}
