@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Quote | JS Transportation — Freight Capacity Desk</title>
+  <meta name="description" content="Request freight capacity or a competitive quote from JS Transportation. Spot FTL, Dedicated Lanes, Drop &amp; Hook, Refrigerated (-10°F to +65°F), and Specialized Compliance freight." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="page-hero" style="min-height:48svh">
+      <div class="page-hero__bg">
+        <img src="assets/images/hero-truck-fallback.jpg" alt="JS Transportation Class-8 tractor ready for freight dispatch" fetchpriority="high" />
+      </div>
+      <div class="page-hero__shade" aria-hidden="true"></div>
+      <div class="container page-hero__content">
+        <span class="t-eyebrow">CAPACITY DESK · 1 BUSINESS DAY RESPONSE</span>
+        <h1 class="t-hero" style="margin-top:14px">
+          REQUEST FREIGHT <span class="t-crimson">CAPACITY.</span>
+        </h1>
+        <p class="hero__subtitle">
+          Spot load, refrigerated transit, drop &amp; hook trailer pool, or ongoing dedicated lane —
+          share your freight specifications and our Kansas City operations desk will respond fast.
+        </p>
+      </div>
+    </section>
+
+    <!-- Full Dynamic Quote Form (Preserves every jstranskc.com field & conditional logic) -->
+    <section class="section">
+      <div class="container">
+        <div class="form-shell">
+          <!-- Left Direct Dispatch Sidebar -->
+          <div class="reveal-up">
+            <span class="t-eyebrow">DIRECT ASSET-BASED DISPATCH</span>
+            <h2 class="t-display-lg" style="margin-top:12px">
+              NEED A TRUCK <span class="t-crimson">TODAY?</span>
+            </h2>
+            <p style="margin-top:14px;color:var(--js-chrome-100);line-height:1.7">
+              Submissions route to <strong>info@jstranskc.com</strong> with a guaranteed response within 1 business day.
+              For urgent same-day spot freight, call our 24/7 dispatch desk directly.
+            </p>
+
+            <div class="hero-telemetry" style="margin-top:24px;width:100%">
+              <div class="hero-telemetry__row">
+                <span>24/7 Call Dispatch</span>
+                <strong><a href="tel:+19134226657">(913) 422-6657</a></strong>
+              </div>
+              <div class="hero-telemetry__row">
+                <span>Direct Email</span>
+                <strong><a href="mailto:info@jstranskc.com">info@jstranskc.com</a></strong>
+              </div>
+              <div class="hero-telemetry__row">
+                <span>Headquarters</span>
+                <strong>9327 Woodend Rd, Edwardsville KS</strong>
+              </div>
+              <div class="hero-telemetry__row">
+                <span>Authority &amp; Status</span>
+                <strong>USDOT 1721987 · MC 633631 · MBE</strong>
+              </div>
+            </div>
+
+            <div style="margin-top:24px;padding:20px;border:1px solid var(--border-subtle);background:var(--js-steel-900)">
+              <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.16em;color:var(--js-crimson-bright)">FLEET READY</div>
+              <ul class="path-card__list" style="margin-top:12px;border-top:0;padding-top:0">
+                <li>40+ owned power units &amp; 75+ 53' trailers</li>
+                <li>Dry Van &amp; Refrigerated (-10°F to +65°F)</li>
+                <li>FDA / USDA / Pharma / Animal Health compliant</li>
+                <li>15-min live GPS visibility + instant digital POD</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Comprehensive Dynamic Capacity Request Form -->
+          <div class="form-panel reveal-up">
+            <form id="quoteRequestForm" enctype="multipart/form-data" novalidate>
+              <!-- 01 Contact Info -->
+              <div class="form-section-title">01 // CONTACT INFORMATION</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="qCompany">Company Name <span class="req">*</span></label>
+                  <input type="text" id="qCompany" name="company_name" placeholder="Your company name" required />
+                  <span class="field__error">Company name is required.</span>
+                </div>
+                <div class="field">
+                  <label for="qContact">Contact Name <span class="req">*</span></label>
+                  <input type="text" id="qContact" name="contact_name" placeholder="Your full name" required />
+                  <span class="field__error">Contact name is required.</span>
+                </div>
+                <div class="field">
+                  <label for="qEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="qEmail" name="email" placeholder="email@company.com" required />
+                  <span class="field__error">Valid email is required.</span>
+                </div>
+                <div class="field">
+                  <label for="qPhone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="qPhone" name="phone" placeholder="(913) 000-0000" required />
+                  <span class="field__error">Valid phone number is required.</span>
+                </div>
+              </div>
+
+              <!-- 02 Service Type + Dynamic Conditional Modules -->
+              <div class="form-section-title">02 // SERVICE TYPE &amp; REQUIREMENTS</div>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="quoteServiceType">Requested Service Type <span class="req">*</span></label>
+                  <select id="quoteServiceType" name="service_type" required>
+                    <option value="">— Select Service Type —</option>
+                    <option value="core">Core Transportation (Spot Capacity / FTL)</option>
+                    <option value="dedicated">Dedicated Capacity / Dedicated Lanes</option>
+                    <option value="drop_hook">Drop &amp; Hook Program</option>
+                    <option value="refrigerated">Refrigerated Transportation (Reefer)</option>
+                    <option value="specialized">Specialized / Compliance Freight</option>
+                  </select>
+                  <span class="field__error">Please select a service type.</span>
+                </div>
+              </div>
+
+              <!-- Conditional: Core Spot -->
+              <div class="conditional-block" data-show-for="core">
+                <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.14em;color:#fff;margin-bottom:14px">CORE SPOT FREIGHT DETAILS</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="qWeight">Load Weight (lbs)</label>
+                    <input type="number" id="qWeight" name="load_weight" placeholder="e.g. 42000" />
+                  </div>
+                  <div class="field">
+                    <label for="qCommodity">Commodity</label>
+                    <input type="text" id="qCommodity" name="commodity" placeholder="What are you shipping?" />
+                  </div>
+                  <div class="field field--full">
+                    <label>Spot or Short-Term?</label>
+                    <div class="choice-group">
+                      <label class="choice-pill"><input type="radio" name="spot_short" value="spot" /> Spot Load</label>
+                      <label class="choice-pill"><input type="radio" name="spot_short" value="short_term" /> Short-Term Capacity</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conditional: Dedicated -->
+              <div class="conditional-block" data-show-for="dedicated">
+                <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.14em;color:#fff;margin-bottom:14px">DEDICATED &amp; CONTRACT CAPACITY</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="qLoadsWk">Loads Per Week</label>
+                    <input type="number" id="qLoadsWk" name="loads_per_week" placeholder="e.g. 5" />
+                  </div>
+                  <div class="field">
+                    <label for="qDuration">Contract Duration</label>
+                    <select id="qDuration" name="contract_duration">
+                      <option value="">— Select —</option>
+                      <option value="30-90 Days">30–90 Days</option>
+                      <option value="3-6 Months">3–6 Months</option>
+                      <option value="6-12 Months">6–12 Months</option>
+                      <option value="Ongoing">Ongoing Partnership</option>
+                    </select>
+                  </div>
+                  <div class="field field--full">
+                    <label for="qTrucksReq">Number of Trucks Required</label>
+                    <input type="number" id="qTrucksReq" name="trucks_required" placeholder="e.g. 3" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conditional: Drop & Hook -->
+              <div class="conditional-block" data-show-for="drop_hook">
+                <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.14em;color:#fff;margin-bottom:14px">DROP &amp; HOOK PROGRAM DETAILS</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="qDropYard">Drop Yard Location</label>
+                    <input type="text" id="qDropYard" name="drop_yard" placeholder="City, State" />
+                  </div>
+                  <div class="field">
+                    <label for="qTrailersReq">Trailers Required</label>
+                    <input type="number" id="qTrailersReq" name="trailers_required" placeholder="e.g. 10" />
+                  </div>
+                  <div class="field field--full">
+                    <label>Trailer Ownership</label>
+                    <div class="choice-group">
+                      <label class="choice-pill"><input type="radio" name="trailer_ownership" value="carrier" /> Carrier-Owned (JS)</label>
+                      <label class="choice-pill"><input type="radio" name="trailer_ownership" value="customer" /> Customer-Owned</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conditional: Refrigerated -->
+              <div class="conditional-block" data-show-for="refrigerated">
+                <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.14em;color:#fff;margin-bottom:14px">REFRIGERATED / TEMP CONTROL (-10°F TO +65°F)</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="qTempRange">Temperature Range (°F)</label>
+                    <input type="text" id="qTempRange" name="temp_range" placeholder="e.g. 34–38°F" />
+                  </div>
+                  <div class="field">
+                    <label>Continuous Temp Monitoring Required?</label>
+                    <div class="choice-group">
+                      <label class="choice-pill"><input type="radio" name="temp_monitoring" value="yes" /> Yes</label>
+                      <label class="choice-pill"><input type="radio" name="temp_monitoring" value="no" /> No</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conditional: Specialized / Compliance -->
+              <div class="conditional-block" data-show-for="specialized">
+                <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.14em;color:#fff;margin-bottom:14px">SPECIALIZED / COMPLIANCE FREIGHT</div>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label>Compliance Requirements</label>
+                    <div class="choice-group">
+                      <label class="choice-pill"><input type="checkbox" name="compliance[]" value="FDA" /> FDA</label>
+                      <label class="choice-pill"><input type="checkbox" name="compliance[]" value="USDA" /> USDA</label>
+                      <label class="choice-pill"><input type="checkbox" name="compliance[]" value="Pharma / Animal Health" /> Pharma / Animal Health</label>
+                      <label class="choice-pill"><input type="checkbox" name="compliance[]" value="Other" /> Other</label>
+                    </div>
+                  </div>
+                  <div class="field field--full">
+                    <label>Team Drivers Required?</label>
+                    <div class="choice-group">
+                      <label class="choice-pill"><input type="radio" name="team_drivers" value="yes" /> Yes</label>
+                      <label class="choice-pill"><input type="radio" name="team_drivers" value="no" /> No</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 03 Lane / Load Overview -->
+              <div class="form-section-title">03 // LANE &amp; EQUIPMENT OVERVIEW</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="qOrigin">Origin City &amp; State <span class="req">*</span></label>
+                  <input type="text" id="qOrigin" name="origin" placeholder="e.g. Kansas City, KS" required />
+                  <span class="field__error">Origin is required.</span>
+                </div>
+                <div class="field">
+                  <label for="qDest">Destination City &amp; State <span class="req">*</span></label>
+                  <input type="text" id="qDest" name="destination" placeholder="e.g. Hershey, PA" required />
+                  <span class="field__error">Destination is required.</span>
+                </div>
+                <div class="field">
+                  <label for="qStart">Requested Start Date <span class="req">*</span></label>
+                  <input type="date" id="qStart" name="start_date" required />
+                  <span class="field__error">Start date is required.</span>
+                </div>
+                <div class="field">
+                  <label for="qFreq">Load Frequency <span class="req">*</span></label>
+                  <select id="qFreq" name="load_frequency" required>
+                    <option value="">— Select —</option>
+                    <option value="One-Time / Spot">One-Time / Spot</option>
+                    <option value="Weekly">Weekly</option>
+                    <option value="Multiple Times per Week">Multiple Times per Week</option>
+                    <option value="Ongoing">Ongoing</option>
+                  </select>
+                  <span class="field__error">Please select load frequency.</span>
+                </div>
+
+                <div class="field field--full">
+                  <label>Equipment Required</label>
+                  <div class="choice-group">
+                    <label class="choice-pill"><input type="checkbox" name="equipment[]" value="Dry Van" /> 53' Dry Van</label>
+                    <label class="choice-pill"><input type="checkbox" name="equipment[]" value="Refrigerated (Reefer)" /> 53' Refrigerated (Reefer)</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 04 Additional Notes & RFP Upload -->
+              <div class="form-section-title">04 // ADDITIONAL NOTES &amp; RFP UPLOAD</div>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="qNotes">Additional Notes or Special Requirements</label>
+                  <textarea id="qNotes" name="notes" placeholder="Appointment windows, dock instructions, pallet count, or lane details..."></textarea>
+                </div>
+
+                <div class="field field--full">
+                  <label>Upload Lane Details / RFP (Optional)</label>
+                  <div class="dropzone" id="rfpDropzone">
+                    <input type="file" id="rfpFileInput" name="rfp_file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv" />
+                    <div class="dropzone__title" id="rfpFileLabel">Click to upload or drag &amp; drop Lane Details / RFP</div>
+                    <div class="dropzone__sub">Accepted: PDF, DOC, DOCX, XLS, XLSX, CSV</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:24px">
+                <button type="submit" class="btn btn--primary" style="width:100%">
+                  <span>Submit Capacity Request</span>
+                </button>
+                <p class="t-mono" style="margin-top:10px;font-size:0.66rem;color:var(--text-muted);text-align:center">
+                  Submissions route to info@jstranskc.com · We respond within 1 business day.
+                </p>
+              </div>
+
+              <div class="form-status" id="quoteFormStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import { initShell } from './js/shell.js';
+    import { initMotion } from './js/motion.js';
+    import { initForms } from './js/forms.js';
+
+    initShell('quote');
+    initMotion();
+    initForms();
+  </script>
+</body>
+</html>

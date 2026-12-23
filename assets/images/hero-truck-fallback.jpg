@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technology &amp; Freight Visibility | JS Transportation — Real-Time GPS &amp; Digital POD</title>
+  <meta name="description" content="Real-time load tracking every 15 minutes, instant digital BOL and POD documentation, predictive ETAs, and CTL Dispatch freight visibility powered by JS Transportation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="page-hero__bg">
+        <img src="assets/images/real-truck-2.webp" alt="JS Transportation 48-state nationwide network graphic" fetchpriority="high" />
+      </div>
+      <div class="page-hero__shade" aria-hidden="true"></div>
+      <div class="container page-hero__content">
+        <span class="t-eyebrow">TECHNOLOGY &amp; TRANSPARENCY // CTL DISPATCH</span>
+        <h1 class="t-hero" style="margin-top:16px">
+          MODERN FREIGHT<br /><span class="t-crimson">VISIBILITY.</span>
+        </h1>
+        <p class="hero__subtitle">
+          Real-time load tracking, instant digital document access, and automated delivery confirmation —
+          giving your logistics team total transparency from pick-up to signed proof of delivery.
+        </p>
+        <div class="hero__ctas">
+          <a href="#track-lookup" class="btn btn--primary"><span>Track a Load ↓</span></a>
+          <a href="quote.html" class="btn" data-nav-transition><span>Request Capacity</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Interactive Nationwide Corridor Network -->
+    <section class="section section--elevated">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="t-eyebrow">3D CORRIDOR TELEMETRY · 48 STATES</span>
+            <h2 class="t-display-lg" style="margin-top:12px">
+              KANSAS CITY HUB TO <span class="t-crimson">EVERY COAST.</span>
+            </h2>
+          </div>
+          <p class="section-header__lead">
+            Move your cursor across the 3D network to explore our primary Midwest-to-East Coast lanes
+            (Chicago, Columbus, Hershey, Northeast) and nationwide OTR corridors.
+          </p>
+        </div>
+
+        <div class="canvas-feature-box reveal-up">
+          <div id="corridorGlobeCanvas" style="width:100%;height:100%"></div>
+          <div class="canvas-feature-overlay">
+            <span class="live-badge"><span class="live-badge__dot"></span><span>KC HQ ORIGIN · 39.06°N 94.82°W</span></span>
+            <span class="spec-chip" style="background:rgba(7,8,10,0.85)">GPS PING INTERVAL: 15 MIN</span>
+            <span class="spec-chip" style="background:rgba(7,8,10,0.85)">INSTANT POD + BOL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Load Tracking Lookup & CTL Dispatch Integration -->
+    <section class="section" id="track-lookup">
+      <div class="container">
+        <div class="form-shell">
+          <div class="reveal-up">
+            <span class="t-eyebrow">SHIPMENT LOOKUP · CTL DISPATCH</span>
+            <h2 class="t-display-lg" style="margin-top:12px">
+              TRACK YOUR <span class="t-crimson">LOAD.</span>
+            </h2>
+            <p style="margin-top:16px;color:var(--js-chrome-100);line-height:1.7">
+              JS Transportation issues secure, shareable <strong>CTL Dispatch</strong> tracking links for
+              active customer loads. Paste your CTL Dispatch tracking UUID below to jump directly to your live
+              portal, or enter sample ID <strong style="color:#fff">HERSHEY</strong> or <strong style="color:#fff">JST-4801</strong>
+              to preview the visibility workflow.
+            </p>
+            <div class="integration-notice" style="margin-top:20px">
+              TRANSPARENCY NOTE: Live GPS coordinates and signed customer documents are protected inside
+              CTL Dispatch (dashboard.ctldispatch.com) and require a dispatch-issued tracking UUID or API
+              credentials configured server-side. Need your active tracking link? Call 24/7 dispatch at
+              <a href="tel:+19134226657" style="color:#fff;text-decoration:underline">(913) 422-6657</a>.
+            </div>
+          </div>
+
+          <div class="form-panel reveal-up">
+            <form id="loadTrackForm" novalidate>
+              <div class="form-section-title">01 // ENTER TRACKING UUID OR SAMPLE ID</div>
+              <div class="field">
+                <label for="trackingIdInput">CTL Dispatch UUID or Sample Reference <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="trackingIdInput"
+                  name="tracking_id"
+                  placeholder="e.g. HERSHEY, JST-4801, or CTL Dispatch UUID"
+                  required
+                />
+              </div>
+              <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+                <button type="submit" class="btn btn--primary"><span>Lookup Shipment</span></button>
+                <button type="button" class="btn" id="trySampleHershey">Preview #HERSHEY</button>
+              </div>
+            </form>
+            <div id="loadTrackResult" style="margin-top:22px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Visibility Command Suite (Interactive Document Vault) -->
+    <section class="section section--elevated">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="t-eyebrow">PAPERWORK &amp; STATUS AUTOMATION</span>
+            <h2 class="t-display-lg" style="margin-top:12px">
+              ZERO PAPERWORK <span class="t-crimson">FRICTION.</span>
+            </h2>
+          </div>
+          <p class="section-header__lead">
+            Every shipment flows cleanly from dispatch confirmation to digitally archived Proof of Delivery.
+          </p>
+        </div>
+
+        <div class="tech-shell reveal-up">
+          <div class="tech-map-pane">
+            <div class="tech-features-list" style="margin-top:0">
+              <div class="tech-feature-item" style="border-top:0;padding-top:0">
+                <span class="idx">01</span>
+                <div>
+                  <h4>Real-Time Load Tracking (15-Min GPS)</h4>
+                  <p>Live GPS location telemetry every 15 minutes from Kansas City origin to final consignee dock.</p>
+                </div>
+              </div>
+              <div class="tech-feature-item">
+                <span class="idx">02</span>
+                <div>
+                  <h4>Digital Documentation Vault</h4>
+                  <p>Bills of Lading (BOL), signed Proofs of Delivery (POD), and rate confirmations archived instantly.</p>
+                </div>
+              </div>
+              <div class="tech-feature-item">
+                <span class="idx">03</span>
+                <div>
+                  <h4>Automated Delivery Confirmation</h4>
+                  <p>Proactive pick-up, in-transit milestone, and arrival notifications keep your supply chain synchronized.</p>
+                </div>
+              </div>
+              <div class="tech-feature-item">
+                <span class="idx">04</span>
+                <div>
+                  <h4>Reefer Temperature Logging</h4>
+                  <p>Continuous climate verification from -10°F to +65°F for FDA, USDA, food, and pharmaceutical freight.</p>
+                </div>
+              </div>
+              <div class="tech-feature-item">
+                <span class="idx">05</span>
+                <div>
+                  <h4>24/7 Human Dispatch Backup</h4>
+                  <p>Technology backed by real dispatchers who answer (913) 422-6657 day and night.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-docs-pane">
+            <div class="doc-tabs" role="tablist">
+              <button type="button" class="doc-tab is-active" data-doc-tab="pod">POD</button>
+              <button type="button" class="doc-tab" data-doc-tab="bol">Bill of Lading</button>
+              <button type="button" class="doc-tab" data-doc-tab="rate">Rate &amp; Alerts</button>
+            </div>
+            <div class="doc-preview-card">
+              <div class="doc-preview-card__head">
+                <div>
+                  <div class="t-mono" style="font-size:0.64rem;color:var(--text-muted)" id="docCardId">pod_jst_hershey_2025_001</div>
+                  <h3 class="t-mono" style="font-size:0.94rem;color:#fff;margin-top:3px" id="docCardTitle">POD — Proof of Delivery</h3>
+                </div>
+                <span class="doc-status-verified" id="docCardBadge">SIGNED &amp; VERIFIED</span>
+              </div>
+              <div class="doc-kv-list" id="docCardKv">
+                <div class="doc-kv"><span>Shipper / Load</span><strong>Load #Hershey · Midwest–East</strong></div>
+                <div class="doc-kv"><span>Origin</span><strong>Edwardsville, KS (KC HQ)</strong></div>
+                <div class="doc-kv"><span>Destination</span><strong>Hershey, PA</strong></div>
+                <div class="doc-kv"><span>Delivery Status</span><strong>On-Time Confirmed</strong></div>
+                <div class="doc-kv"><span>Document Access</span><strong>Instant Digital Download</strong></div>
+              </div>
+            </div>
+            <a href="quote.html" class="btn btn--primary" style="width:100%" data-nav-transition><span>Ship With Full Visibility →</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import { initShell } from './js/shell.js';
+    import { FreightCorridorScene } from './js/three/corridor-globe.js';
+    import { initMotion } from './js/motion.js';
+    import { initForms } from './js/forms.js';
+
+    initShell('technology');
+    const globeHost = document.getElementById('corridorGlobeCanvas');
+    if (globeHost) new FreightCorridorScene(globeHost);
+
+    initMotion();
+    initForms();
+
+    // Quick sample trigger
+    document.getElementById('trySampleHershey')?.addEventListener('click', () => {
+      const inp = document.getElementById('trackingIdInput');
+      if (inp) {
+        inp.value = 'HERSHEY';
+        document.getElementById('loadTrackForm')?.requestSubmit();
+      }
+    });
+  </script>
+</body>
+</html>

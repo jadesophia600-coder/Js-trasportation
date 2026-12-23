@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transportation Services | JS Transportation — Dry Van, Reefer, FTL &amp; Dedicated</title>
+  <meta name="description" content="Full truckload freight solutions across 48 states: Dry Van, Refrigerated (-10°F to +65°F), Full Truckload, Drop &amp; Hook, Dedicated Transportation, and Nationwide Asset-Based 3PL." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="page-hero__bg">
+        <img src="assets/images/service-fleet.jpg" alt="JS Transportation fleet of tractors and 53-foot trailers at twilight" fetchpriority="high" />
+      </div>
+      <div class="page-hero__shade" aria-hidden="true"></div>
+      <div class="container page-hero__content">
+        <span class="t-eyebrow">SERVING 48 STATES · KANSAS CITY · EST. 2008</span>
+        <h1 class="t-hero" style="margin-top:16px">
+          CORE TRANSPORT<br /><span class="t-crimson">SERVICES.</span>
+        </h1>
+        <p class="hero__subtitle">
+          Full truckload freight solutions built for reliability. JS Transportation moves your dry and
+          temperature-sensitive cargo on schedule across all 48 states — backed by owned assets and 24/7 dispatch.
+        </p>
+        <div class="hero__ctas">
+          <a href="quote.html" class="btn btn--primary" data-nav-transition><span>Request Capacity</span></a>
+          <a href="#rig-inspector" class="btn"><span>Inspect 3D 53' Rig ↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Equipment Inspector -->
+    <section class="section section--elevated" id="rig-inspector">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="t-eyebrow">INTERACTIVE 3D FLEET SPEC</span>
+            <h2 class="t-display-lg" style="margin-top:12px">
+              INSPECT THE <span class="t-crimson">53-FOOT RIG.</span>
+            </h2>
+          </div>
+          <p class="section-header__lead">
+            Toggle live between our 53' Enclosed Dry Van and Temperature-Controlled Refrigerated (Reefer)
+            configuration and switch camera angles to inspect our Class-8 equipment.
+          </p>
+        </div>
+
+        <div class="canvas-feature-box reveal-up">
+          <div id="servicesRigCanvas" style="width:100%;height:100%"></div>
+          <div class="canvas-feature-overlay">
+            <button type="button" class="hero-cam-btn is-active" data-insp-trailer="dryvan" style="background:var(--js-crimson);color:#fff">53' Dry Van Mode</button>
+            <button type="button" class="hero-cam-btn" data-insp-trailer="reefer" style="background:rgba(7,8,10,0.88);border-color:var(--border-mid)">53' Reefer Unit (-10°F–+65°F)</button>
+            <button type="button" class="hero-cam-btn" data-insp-cam="profile" style="background:rgba(7,8,10,0.88);border-color:var(--border-mid)">Full Profile</button>
+            <button type="button" class="hero-cam-btn" data-insp-cam="cab" style="background:rgba(7,8,10,0.88);border-color:var(--border-mid)">Tractor Cab</button>
+            <button type="button" class="hero-cam-btn" data-insp-cam="hero" style="background:rgba(7,8,10,0.88);border-color:var(--border-mid)">Front 3/4</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service 01: Dry Van -->
+    <section class="section" id="dry-van">
+      <div class="container">
+        <div class="story-grid">
+          <div class="reveal-up">
+            <span class="t-eyebrow">SERVICE 01 · CORE TRANSPORTATION</span>
+            <h2 class="t-display-xl" style="margin-top:14px">DRY VAN <span class="t-crimson">FREIGHT.</span></h2>
+            <p class="story-copy__body">
+              Dry van transportation is the backbone of American commerce. At JS Transportation, our enclosed
+              53-foot air-ride trailers protect non-temperature-sensitive freight from weather and road conditions
+              while delivering reliable transit times across all 48 states.
+            </p>
+            <div style="margin-top:22px">
+              <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.16em;color:var(--js-crimson-bright);margin-bottom:10px">CARGO WE HANDLE</div>
+              <div class="service-stage__specs">
+                <span class="spec-chip">Clothing &amp; Textiles</span>
+                <span class="spec-chip">Leather Goods</span>
+                <span class="spec-chip">Medical Equipment</span>
+                <span class="spec-chip">Household Items</span>
+                <span class="spec-chip">Non-Perishable Food</span>
+                <span class="spec-chip">Furniture</span>
+                <span class="spec-chip">Electronics</span>
+                <span class="spec-chip">Plastic &amp; Rubber</span>
+                <span class="spec-chip">Paper Products</span>
+                <span class="spec-chip">Appliances</span>
+                <span class="spec-chip">Pipes &amp; Building Goods</span>
+              </div>
+            </div>
+            <div style="margin-top:28px">
+              <a href="quote.html?service=dryvan" class="btn btn--primary" data-nav-transition><span>Request Dry Van Capacity</span></a>
+            </div>
+          </div>
+          <div class="story-frame-main reveal-up" data-tilt-3d>
+            <img src="assets/images/real-truck-7.webp" alt="JS Transportation 53-foot Dry Van tractor-trailer" loading="lazy" />
+            <span class="story-frame-caption">53FT ENCLOSED DRY VAN · ASSET-BASED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service 02: Refrigerated Transportation -->
+    <section class="section section--elevated" id="refrigerated">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-frame-main reveal-up" data-tilt-3d>
+            <img src="assets/images/real-truck-3.webp" alt="JS Transportation temperature-controlled fleet tractor and 53-foot trailer" loading="lazy" />
+            <span class="story-frame-caption">TEMP CONTROL: -10°F TO +65°F</span>
+          </div>
+          <div class="reveal-up">
+            <span class="t-eyebrow">SERVICE 02 · COLD CHAIN PRECISION</span>
+            <h2 class="t-display-xl" style="margin-top:14px">REFRIGERATED <span class="t-crimson">TRANSPORT.</span></h2>
+            <p class="story-copy__body">
+              Temperature-sensitive freight demands precision at every mile. Our reefer fleet maintains strict
+              climate control from -10°F frozen to +65°F ambient with continuous logging, FDA &amp; USDA
+              compliance, and a 98% on-time delivery record.
+            </p>
+            <div style="margin-top:22px">
+              <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.16em;color:var(--js-crimson-bright);margin-bottom:10px">TEMPERATURE-SENSITIVE CARGO</div>
+              <div class="service-stage__specs">
+                <span class="spec-chip">Produce</span>
+                <span class="spec-chip">Dairy</span>
+                <span class="spec-chip">Meat &amp; Seafood</span>
+                <span class="spec-chip">Pharmaceuticals</span>
+                <span class="spec-chip">Beverages</span>
+                <span class="spec-chip">Floral</span>
+                <span class="spec-chip">Animal Health</span>
+                <span class="spec-chip">Frozen Goods</span>
+                <span class="spec-chip">Biotech Materials</span>
+              </div>
+            </div>
+            <div style="margin-top:28px">
+              <a href="quote.html?service=reefer" class="btn btn--primary" data-nav-transition><span>Request Reefer Capacity</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services 03, 04, 05, 06 Editorial Grid -->
+    <section class="section" id="ftl">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="t-eyebrow">SERVICES 03 — 06 · TAILORED LOGISTICS</span>
+            <h2 class="t-display-xl" style="margin-top:14px">
+              SCALABLE <span class="t-crimson">CAPACITY.</span>
+            </h2>
+          </div>
+          <p class="section-header__lead">
+            From urgent spot FTL loads to multi-year dedicated fleets and staged drop-and-hook trailer pools.
+          </p>
+        </div>
+
+        <div class="paths-grid reveal-up" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="servicesMatrix">
+          <article class="path-card" id="ftl-card">
+            <div>
+              <span class="path-card__code">SERVICE 03 // POINT-TO-POINT</span>
+              <h3 class="path-card__title">Full Truckload (FTL)</h3>
+              <p class="path-card__lead">
+                Exclusive 53-foot trailer utilization with direct origin-to-destination routing — eliminating
+                re-handling damage, terminal delays, and broker uncertainty.
+              </p>
+              <ul class="path-card__list">
+                <li>Spot loads &amp; short-term surge capacity</li>
+                <li>Live 15-minute GPS visibility &amp; predictive ETAs</li>
+                <li>Direct 24/7 Kansas City dispatch accountability</li>
+              </ul>
+            </div>
+            <a href="quote.html?service=ftl" class="btn" data-nav-transition><span>Book FTL Capacity →</span></a>
+          </article>
+
+          <article class="path-card" id="drop-hook">
+            <div>
+              <span class="path-card__code">SERVICE 04 // ZERO DWELL</span>
+              <h3 class="path-card__title">Drop and Hook</h3>
+              <p class="path-card__lead">
+                Keep your docks fluid and drivers moving. Backed by 75+ trailers, we stage carrier-owned or
+                manage customer-owned trailers at your facility for rapid swap cycles.
+              </p>
+              <ul class="path-card__list">
+                <li>Flexible trailer-to-tractor ratios</li>
+                <li>Customer-owned or carrier-owned trailer pools</li>
+                <li>Drastically reduced detention &amp; dock bottlenecks</li>
+              </ul>
+            </div>
+            <a href="quote.html?service=drophook" class="btn" data-nav-transition><span>Set Up Drop &amp; Hook →</span></a>
+          </article>
+
+          <article class="path-card path-card--featured" id="dedicated">
+            <div>
+              <span class="path-card__code">SERVICE 05 // GUARANTEED LANES</span>
+              <h3 class="path-card__title">Dedicated Transportation</h3>
+              <p class="path-card__lead">
+                Dedicated trucks, familiar career drivers, and committed schedules on your recurring Midwest,
+                Northeast, and Southeast lanes — from 30-day programs to multi-year contracts.
+              </p>
+              <ul class="path-card__list">
+                <li>Guaranteed weekly capacity &amp; rate stability</li>
+                <li>Consistent drivers who know your dock protocols</li>
+                <li>30–90 day, 3–6 month, 6–12 month, or ongoing terms</li>
+              </ul>
+            </div>
+            <a href="quote.html?service=dedicated" class="btn btn--primary" data-nav-transition><span>Design Dedicated Program →</span></a>
+          </article>
+
+          <article class="path-card" id="nationwide">
+            <div>
+              <span class="path-card__code">SERVICE 06 // ASSET-BASED 3PL</span>
+              <h3 class="path-card__title">Nationwide Freight Solutions</h3>
+              <p class="path-card__lead">
+                Full 48-state OTR reach from Kansas City with specialized compliance freight (FDA, USDA,
+                Pharma, Animal Health) and expedited team-driver capabilities.
+              </p>
+              <ul class="path-card__list">
+                <li>All 48 contiguous states covered</li>
+                <li>NMSDC Minority Business Enterprise (MBE) certified</li>
+                <li>Team drivers available for time-critical transit</li>
+              </ul>
+            </div>
+            <a href="quote.html?service=nationwide" class="btn" data-nav-transition><span>Explore 3PL Solutions →</span></a>
+          </article>
+        </div>
+
+        <!-- Visual Coupling Spotlight -->
+        <div style="margin-top:32px;border:1px solid var(--border-mid);overflow:hidden;position:relative;max-height:420px" class="reveal-up">
+          <img src="assets/images/service-drophook.jpg" alt="Close-up of Class-8 fifth wheel coupling to 53-foot trailer" style="width:100%;height:420px;object-fit:cover" loading="lazy" />
+          <span class="story-frame-caption">DROP &amp; HOOK VELOCITY · 75+ ACTIVE TRAILERS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Capabilities Light Band -->
+    <section class="section section--light">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="t-eyebrow t-eyebrow--light">SHARED CAPABILITIES</span>
+            <h2 class="t-display-lg" style="margin-top:12px;color:var(--text-dark)">
+              EVERY SERVICE BACKED BY <span class="t-crimson">OWNED STEEL.</span>
+            </h2>
+          </div>
+          <p class="section-header__lead">
+            Serving Animal Health, Food &amp; Beverage, Retail Distribution, Refrigerated Freight, and Manufacturing leaders nationwide.
+          </p>
+        </div>
+        <div class="why-editorial-grid reveal-up" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="sharedCapsGrid">
+          <article class="why-card">
+            <span class="why-card__num">/ 01</span>
+            <h3 class="why-card__title">Asset-Based Fleet</h3>
+            <p class="why-card__desc">Owned trucks &amp; trailers — dependable capacity, never brokered guesswork.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-card__num">/ 02</span>
+            <h3 class="why-card__title">48-State OTR</h3>
+            <p class="why-card__desc">Local, regional Midwest/East Coast, and coast-to-coast long-haul coverage.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-card__num">/ 03</span>
+            <h3 class="why-card__title">Driver-First</h3>
+            <p class="why-card__desc">Veteran drivers with autonomy and direct dispatch support produce better freight outcomes.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-card__num">/ 04</span>
+            <h3 class="why-card__title">Safety &amp; DOT</h3>
+            <p class="why-card__desc">USDOT 1721987 · MC 633631 with proactive in-house maintenance inspections.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-band__inner reveal-up">
+          <div>
+            <span class="t-eyebrow">FAST TURNAROUND · 1 BUSINESS DAY RESPONSE</span>
+            <h2 class="t-display-xl" style="margin-top:12px">NEED CAPACITY ON YOUR <span class="t-crimson">LANE?</span></h2>
+          </div>
+          <div class="cta-band__actions">
+            <a href="quote.html" class="btn btn--primary" data-nav-transition><span>Open Quote Request Desk</span></a>
+            <a href="tel:+19134226657" class="btn"><span>Call (913) 422-6657</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <style>
+    @media (max-width: 960px) {
+      #servicesMatrix, #sharedCapsGrid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import { initShell } from './js/shell.js';
+    import { SemiTruckScene } from './js/three/truck-scene.js';
+    import { initMotion } from './js/motion.js';
+
+    initShell('services');
+
+    const rigHost = document.getElementById('servicesRigCanvas');
+    let rigScene = null;
+    if (rigHost) {
+      rigScene = new SemiTruckScene(rigHost, { mode: 'inspector', trailerType: 'dryvan' });
+    }
+
+    document.querySelectorAll('[data-insp-trailer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-insp-trailer]').forEach((b) => {
+          b.style.background = 'rgba(7,8,10,0.88)';
+          b.style.color = '#a8b0bc';
+        });
+        btn.style.background = 'var(--js-crimson)';
+        btn.style.color = '#fff';
+        rigScene?.setTrailerType(btn.dataset.inspTrailer);
+      });
+    });
+
+    document.querySelectorAll('[data-insp-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => rigScene?.setCameraPreset(btn.dataset.inspCam));
+    });
+
+    initMotion();
+  </script>
+</body>
+</html>

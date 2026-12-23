@@ -1,0 +1,84 @@
+/* ==========================================================================
+   JS TRANSPORTATION — MASTER DESIGN TOKENS
+   Original Identity: Obsidian Asphalt + JS Crimson (#C8102E) + Highway Chrome
+   Editorial Precision inspired by tactile HUD & brutalist luxury craft
+   ========================================================================== */
+
+:root {
+  /* Brand Palette — Distinctly JS Transportation */
+  --js-obsidian: #07080a;
+  --js-asphalt: #0c0e12;
+  --js-steel-900: #13161c;
+  --js-steel-800: #1b2029;
+  --js-steel-700: #262d38;
+  --js-steel-500: #6b7280;
+  --js-chrome-300: #a8b0bc;
+  --js-chrome-100: #d8dce3;
+  --js-chalk: #f4f5f7;
+  --js-white: #ffffff;
+
+  /* Verified JS Transportation Signature Crimson */
+  --js-crimson: #c8102e;
+  --js-crimson-bright: #e31837;
+  --js-crimson-dark: #8f0a20;
+  --js-crimson-glow: rgba(200, 16, 46, 0.32);
+
+  /* Telemetry & Functional Accents */
+  --js-emerald: #22c55e;
+  --js-amber: #f59e0b;
+  --js-ice: #38bdf8;
+
+  /* Semantic Surfaces */
+  --bg-primary: var(--js-obsidian);
+  --bg-elevated: var(--js-asphalt);
+  --bg-panel: var(--js-steel-900);
+  --bg-light: var(--js-chalk);
+  --text-primary: var(--js-chalk);
+  --text-secondary: var(--js-chrome-300);
+  --text-muted: #78818f;
+  --text-dark: #0a0c10;
+  --text-dark-muted: #4b5563;
+
+  /* Architectural Hairlines (Sharp 0px geometry) */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-mid: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.42);
+  --border-dark-subtle: rgba(10, 12, 16, 0.12);
+  --border-dark-strong: rgba(10, 12, 16, 0.32);
+
+  /* Typography */
+  --font-display: 'Bebas Neue', 'Barlow Condensed', Impact, sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Bebas Neue', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.85rem, 9.4vw, 10.5rem);
+  --text-display-xl: clamp(2.45rem, 6.8vw, 7.2rem);
+  --text-display-lg: clamp(2.05rem, 4.8vw, 4.8rem);
+  --text-display-md: clamp(1.65rem, 3.2vw, 3.1rem);
+  --text-heading: clamp(1.25rem, 1.8vw, 1.65rem);
+  --text-body-lg: clamp(1.05rem, 1.2vw, 1.2rem);
+  --text-body: 0.96rem;
+  --text-label: 0.72rem;
+  --text-micro: 0.66rem;
+
+  /* Spacing & Layout */
+  --container-max: 1480px;
+  --gutter: clamp(1.25rem, 3vw, 3rem);
+  --section-pad: clamp(5rem, 9vw, 9.5rem);
+  --nav-height: 76px;
+
+  /* Sharp Brutalist-Editorial Geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+
+  /* Shadows & Depth */
+  --shadow-hud: 0 12px 34px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  /* Easing Curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sharp: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
