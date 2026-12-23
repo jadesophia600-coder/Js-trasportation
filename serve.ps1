@@ -32,6 +32,7 @@ try {
     if ((Test-Path $filePath) -and -not (Get-Item $filePath).PSIsContainer) {
       $ext = [System.IO.Path]::GetExtension($filePath).ToLowerInvariant()
       $ctx.Response.ContentType = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { "application/octet-stream" }
+      $ctx.Response.Headers.Add("Cache-Control", "no-store, must-revalidate")
       $bytes = [System.IO.File]::ReadAllBytes($filePath)
       $ctx.Response.ContentLength64 = $bytes.Length
       $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)

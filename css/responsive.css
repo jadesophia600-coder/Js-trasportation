@@ -47,23 +47,29 @@ label {
   .btn:hover::before {
     transform: scaleY(0);
   }
+
   .btn:hover {
     color: var(--js-white);
   }
+
   .btn--primary:hover {
     color: var(--js-white);
     border-color: var(--js-crimson);
   }
+
   .path-card:hover {
     transform: none;
   }
+
   .why-card:hover {
     background: transparent;
     color: var(--text-dark);
   }
+
   .why-card:hover .why-card__desc {
     color: var(--text-dark-muted);
   }
+
   .why-card:hover .why-card__num {
     color: var(--js-crimson);
   }
@@ -139,6 +145,7 @@ label {
    ========================================================================== */
 
 @media (max-width: 1024px) {
+
   /* Put interactive preview stage ABOVE service selector rows for instant tap feedback */
   .services-dossier {
     display: flex;
@@ -207,12 +214,40 @@ label {
     font-size: 0.62rem;
   }
 
-  /* Mobile Hero Above-the-Fold Precision */
+  /* Mobile Hero Above-the-Fold Precision (Showcases 3D Highway Truck Above Headline) */
   .hero {
     min-height: 100svh;
     min-height: 100dvh;
-    padding: calc(max(12px, env(safe-area-inset-top)) + 74px) 0 1.75rem;
+    padding: calc(max(12px, env(safe-area-inset-top)) + 165px) 0 1.4rem;
     justify-content: flex-end;
+  }
+
+  .hero__vignette {
+    background:
+      linear-gradient(180deg, rgba(5, 6, 9, 0.62) 0%, rgba(5, 6, 9, 0.05) 22%, rgba(5, 6, 9, 0.46) 54%, rgba(5, 6, 9, 0.96) 100%);
+  }
+
+  .hero__container {
+    gap: 1.5rem;
+  }
+
+  .hero__sub-row {
+    margin-top: 14px;
+    padding-left: 14px;
+  }
+
+  .hero__dock {
+    padding: 11px 14px;
+    gap: 10px;
+  }
+
+  .hero__dock-item {
+    font-size: 0.6rem;
+    gap: 7px;
+  }
+
+  .hero__dock-label {
+    display: none;
   }
 
   .hero__kicker {

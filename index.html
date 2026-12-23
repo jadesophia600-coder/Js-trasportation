@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,15 +8,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>JS Transportation | Built To Move. Driven To Deliver. — Kansas City Freight Carrier</title>
-  <meta name="description" content="JS Transportation is a family-owned, asset-based freight carrier and 3PL in Kansas City (Edwardsville, KS) operating across 48 states since 2008. Dry van, refrigerated, FTL, drop &amp; hook, and dedicated transportation." />
+  <meta name="description"
+    content="JS Transportation is a family-owned, asset-based freight carrier and 3PL in Kansas City (Edwardsville, KS) operating across 48 states since 2008. Dry van, refrigerated, FTL, drop &amp; hook, and dedicated transportation." />
   <meta property="og:title" content="JS Transportation — Built To Move. Driven To Deliver." />
-  <meta property="og:description" content="Reliable freight transportation. Experienced drivers. Nationwide reach. Moving businesses forward since 2008." />
+  <meta property="og:description"
+    content="Reliable freight transportation. Experienced drivers. Nationwide reach. Moving businesses forward since 2008." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/images/hero-truck-fallback.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
@@ -56,14 +61,15 @@
     }
   </script>
 </head>
+
 <body>
   <!-- Cinematic Atmospheric Preloader (fast, skippable, reduced-motion safe) -->
   <div class="js-preloader" id="jsPreloader" aria-label="Loading JS Transportation">
     <div class="js-preloader__mark">
       <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0B0D11" stroke="#C8102E" stroke-width="2.5"/>
-        <path d="M13 22.5L29 13.5V49.5L13 40.5V31.5L21 36V23.5L13 28V22.5Z" fill="#FFFFFF"/>
-        <path d="M35 13.5L51 22.5V29L42 24V28.5L51 33.5V41.5L35 50.5V44L44 39V34.5L35 29.5V13.5Z" fill="#C8102E"/>
+        <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0B0D11" stroke="#C8102E" stroke-width="2.5" />
+        <path d="M13 22.5L29 13.5V49.5L13 40.5V31.5L21 36V23.5L13 28V22.5Z" fill="#FFFFFF" />
+        <path d="M35 13.5L51 22.5V29L42 24V28.5L51 33.5V41.5L35 50.5V44L44 39V34.5L35 29.5V13.5Z" fill="#C8102E" />
       </svg>
       <div class="js-preloader__meta">JS TRANSPORTATION // KANSAS CITY EST. 2008</div>
       <div class="js-loading-rail">
@@ -83,30 +89,27 @@
     <section class="hero" id="heroSection" aria-label="JS Transportation Hero">
       <div class="hero__stage">
         <!-- High-resolution cinematic semi-truck fallback (always present, seamlessly blended) -->
-        <img
-          src="assets/images/hero-truck-fallback.jpg"
-          alt="JS Transportation Class-8 American semi-truck on midnight asphalt"
-          class="hero__fallback"
-          fetchpriority="high"
-        />
+        <img src="assets/images/hero-truck-fallback.jpg"
+          alt="JS Transportation Class-8 American semi-truck on midnight asphalt" class="hero__fallback"
+          fetchpriority="high" />
         <!-- Live Interactive Three.js 3D American Semi-Truck Canvas -->
         <div class="hero__canvas-wrap" id="heroTruckCanvas" aria-hidden="true"></div>
         <div class="hero__vignette" aria-hidden="true"></div>
       </div>
 
-      <div class="container">
-        <div class="hero__content">
-          <div>
-            <div class="hero__kicker">
-              <span class="hero__kicker-tag">ASSET-BASED CARRIER &amp; 3PL</span>
-              <span>KANSAS CITY HQ · 48 STATES · USDOT 1721987</span>
-            </div>
+      <div class="container hero__container">
+        <div class="hero__editorial">
+          <div class="hero__kicker">
+            <span class="hero__kicker-tag">ASSET-BASED CARRIER &amp; 3PL</span>
+            <span>EST. 2008 · KANSAS CITY HQ · 48 STATES</span>
+          </div>
 
-            <h1 class="t-hero hero__title">
-              <span class="hero__title-line"><span>BUILT TO MOVE.</span></span>
-              <span class="hero__title-line hero__title-line--accent"><span>DRIVEN TO DELIVER.</span></span>
-            </h1>
+          <h1 class="t-hero hero__title">
+            <span class="hero__title-line"><span>BUILT TO MOVE.</span></span>
+            <span class="hero__title-line hero__title-line--accent"><span>DRIVEN TO DELIVER.</span></span>
+          </h1>
 
+          <div class="hero__sub-row">
             <p class="hero__subtitle">
               Reliable freight transportation. Experienced drivers. Nationwide reach. Moving businesses forward since 2008.
             </p>
@@ -115,57 +118,38 @@
               <a href="quote.html" class="btn btn--primary" data-nav-transition>
                 <span>Request Freight Capacity</span>
                 <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
                 </svg>
               </a>
               <a href="drive.html" class="btn" data-nav-transition>
                 <span>Drive With JS</span>
                 <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
                 </svg>
               </a>
             </div>
           </div>
-
-          <!-- Interactive 3D Camera Rig & Live Fleet Telemetry HUD -->
-          <div class="hero__hud">
-            <div class="hero-cam-controls" role="group" aria-label="3D Semi-Truck Camera Angles">
-              <button type="button" class="hero-cam-btn is-active" data-cam-preset="hero">01 Hero</button>
-              <button type="button" class="hero-cam-btn" data-cam-preset="cab">02 Cab</button>
-              <button type="button" class="hero-cam-btn" data-cam-preset="profile">03 53' Rig</button>
-              <button type="button" class="hero-cam-btn" data-cam-preset="highway">04 Highway</button>
-            </div>
-
-            <div class="hero-telemetry">
-              <div class="hero-telemetry__row">
-                <span>Equipment Mode</span>
-                <button type="button" id="heroTrailerToggle" style="background:none;border:0;color:#e31837;cursor:pointer;font:inherit;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px">
-                  Dry Van ⇄ Reefer
-                </button>
-              </div>
-              <div class="hero-telemetry__row">
-                <span>Operations</span>
-                <strong>48 States · 24/7 Dispatch</strong>
-              </div>
-              <div class="hero-telemetry__row">
-                <span>Authority</span>
-                <strong>MC 633631 · MBE Certified</strong>
-              </div>
-              <div class="hero-telemetry__row">
-                <span>Direct Dispatch</span>
-                <strong><a href="tel:+19134226657">(913) 422-6657</a></strong>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <div class="hero__scroll-cue">
-          <span>VISIBILITY · RELIABILITY · TRUST</span>
-          <span class="scroll-indicator">
-            <span>SCROLL TO EXPLORE</span>
+        <!-- Minimalist Architectural Bottom Highway Telemetry Dock -->
+        <div class="hero__dock" aria-label="Live Highway Telemetry">
+          <div class="hero__dock-item">
+            <span class="hero__dock-pulse" aria-hidden="true"></span>
+            <span class="hero__dock-label">HIGHWAY MOTION</span>
+            <strong>INTERSTATE CORRIDOR · 48 STATES</strong>
+          </div>
+          <div class="hero__dock-item hero__dock-item--hide-sm">
+            <span class="hero__dock-label">AUTHORITY</span>
+            <strong>USDOT 1721987 · MC 633631 · MBE</strong>
+          </div>
+          <div class="hero__dock-item hero__dock-item--hide-xs">
+            <span class="hero__dock-label">24/7 DISPATCH</span>
+            <strong><a href="tel:+19134226657">(913) 422-6657</a></strong>
+          </div>
+          <a href="#brand-story" class="hero__dock-scroll">
+            <span>SCROLL</span>
             <span class="scroll-indicator__line" aria-hidden="true"></span>
-          </span>
-          <span class="t-mono">39.0603° N, 94.8194° W</span>
+          </a>
         </div>
       </div>
     </section>
@@ -236,7 +220,7 @@
               <a href="about.html" class="btn btn--primary" data-nav-transition>
                 <span>Explore Our Heritage</span>
                 <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
                 </svg>
               </a>
               <a href="tel:+19134226657" class="btn">
@@ -248,20 +232,16 @@
           <!-- 3D Layered Editorial Visual Composition featuring real JS Transportation equipment -->
           <div class="story-visual reveal-up">
             <div class="story-frame-main" data-tilt-3d>
-              <img
-                src="assets/images/real-truck-3.webp"
+              <img src="assets/images/real-truck-3.webp"
                 alt="JS Transportation black Peterbilt tractor #063 hauling branded 53-foot trailer #511"
-                loading="lazy"
-              />
+                loading="lazy" />
               <span class="story-frame-caption">JS FLEET UNIT #063 · REAL EQUIPMENT</span>
             </div>
 
             <div class="story-frame-float" data-parallax-depth="38">
-              <img
-                src="assets/images/real-truck-5.webp"
+              <img src="assets/images/real-truck-5.webp"
                 alt="Aerial view of JS Transportation Kansas City terminal yard and in-house maintenance bay"
-                loading="lazy"
-              />
+                loading="lazy" />
             </div>
 
             <div class="story-year-stamp" data-parallax-depth="-22">
@@ -276,7 +256,8 @@
     <!-- ====================================================================
          3. VERIFIED COMPANY STATISTICS (ANIMATED MONUMENTAL COUNTERS)
          ==================================================================== -->
-    <section class="section section--elevated" id="company-stats" aria-label="JS Transportation Verified Fleet Statistics">
+    <section class="section section--elevated" id="company-stats"
+      aria-label="JS Transportation Verified Fleet Statistics">
       <div class="container">
         <div class="section-header reveal-up">
           <div>
@@ -294,7 +275,8 @@
         <div class="stats-grid reveal-up">
           <article class="stat-cell">
             <div class="stat-cell__index">/ 01 · HERITAGE</div>
-            <div class="stat-cell__number" data-count-target="17" data-count-suffix="+">17<span class="accent">+</span></div>
+            <div class="stat-cell__number" data-count-target="17" data-count-suffix="+">17<span class="accent">+</span>
+            </div>
             <h3 class="stat-cell__label">Years in Operation</h3>
             <p class="stat-cell__detail">Family-owned &amp; operated continuously since 2008.</p>
           </article>
@@ -308,28 +290,32 @@
 
           <article class="stat-cell">
             <div class="stat-cell__index">/ 03 · POWER UNITS</div>
-            <div class="stat-cell__number" data-count-target="40" data-count-suffix="+">40<span class="accent">+</span></div>
+            <div class="stat-cell__number" data-count-target="40" data-count-suffix="+">40<span class="accent">+</span>
+            </div>
             <h3 class="stat-cell__label">Trucks</h3>
             <p class="stat-cell__detail">Owned, late-model tractors backed by in-house mechanics.</p>
           </article>
 
           <article class="stat-cell">
             <div class="stat-cell__index">/ 04 · CAPACITY</div>
-            <div class="stat-cell__number" data-count-target="75" data-count-suffix="+">75<span class="accent">+</span></div>
+            <div class="stat-cell__number" data-count-target="75" data-count-suffix="+">75<span class="accent">+</span>
+            </div>
             <h3 class="stat-cell__label">Trailers</h3>
             <p class="stat-cell__detail">53-foot dry van &amp; temperature-controlled reefer fleet.</p>
           </article>
 
           <article class="stat-cell">
             <div class="stat-cell__index">/ 05 · PROFESSIONALS</div>
-            <div class="stat-cell__number" data-count-target="40" data-count-suffix="+">40<span class="accent">+</span></div>
+            <div class="stat-cell__number" data-count-target="40" data-count-suffix="+">40<span class="accent">+</span>
+            </div>
             <h3 class="stat-cell__label">Drivers</h3>
             <p class="stat-cell__detail">Experienced career drivers treated like true partners.</p>
           </article>
 
           <article class="stat-cell">
             <div class="stat-cell__index">/ 06 · DISTANCE</div>
-            <div class="stat-cell__number" data-count-target="100" data-count-suffix="M+">100<span class="accent">M+</span></div>
+            <div class="stat-cell__number" data-count-target="100" data-count-suffix="M+">100<span
+                class="accent">M+</span></div>
             <h3 class="stat-cell__label">Miles Driven</h3>
             <p class="stat-cell__detail">Safely hauled across America with 98% on-time delivery.</p>
           </article>
@@ -357,18 +343,11 @@
 
         <div class="services-dossier reveal-up">
           <div class="service-list" role="tablist" aria-label="JS Transportation Services">
-            <div
-              class="service-row is-active"
-              tabindex="0"
-              role="tab"
-              data-service-row
-              data-title="Dry Van Freight"
-              data-tag="SERVICE 01 // 53FT ENCLOSED"
-              data-img="assets/images/real-truck-7.webp"
+            <div class="service-row is-active" tabindex="0" role="tab" data-service-row data-title="Dry Van Freight"
+              data-tag="SERVICE 01 // 53FT ENCLOSED" data-img="assets/images/real-truck-7.webp"
               data-desc="Versatile, weather-protected 53-foot enclosed trailers engineered to move non-temperature-sensitive freight safely and on schedule across all 48 states — from retail &amp; paper products to electronics, medical equipment, and consumer goods."
               data-specs="53ft Air-Ride Trailers|All 48 States OTR|Asset-Based Capacity|High-Security Seals"
-              data-href="quote.html?service=dryvan"
-            >
+              data-href="quote.html?service=dryvan">
               <span class="service-row__num">/ 01</span>
               <div>
                 <h3 class="service-row__title">Dry Van Freight</h3>
@@ -377,18 +356,11 @@
               <span class="service-row__cta">Inspect →</span>
             </div>
 
-            <div
-              class="service-row"
-              tabindex="0"
-              role="tab"
-              data-service-row
-              data-title="Refrigerated Transportation"
-              data-tag="SERVICE 02 // -10°F TO +65°F"
-              data-img="assets/images/service-fleet.jpg"
+            <div class="service-row" tabindex="0" role="tab" data-service-row data-title="Refrigerated Transportation"
+              data-tag="SERVICE 02 // -10°F TO +65°F" data-img="assets/images/service-fleet.jpg"
               data-desc="Precision climate-controlled reefer transportation maintaining -10°F frozen to +65°F ambient continuously. FDA &amp; USDA compliant for produce, dairy, meat, pharmaceuticals, animal health, and biotech materials."
               data-specs="-10°F to +65°F Control|Continuous Temp Logging|FDA &amp; USDA Compliant|98% On-Time Rate"
-              data-href="quote.html?service=reefer"
-            >
+              data-href="quote.html?service=reefer">
               <span class="service-row__num">/ 02</span>
               <div>
                 <h3 class="service-row__title">Refrigerated Transportation</h3>
@@ -397,18 +369,11 @@
               <span class="service-row__cta">Inspect →</span>
             </div>
 
-            <div
-              class="service-row"
-              tabindex="0"
-              role="tab"
-              data-service-row
-              data-title="Full Truckload (FTL)"
-              data-tag="SERVICE 03 // DIRECT LANE FTL"
-              data-img="assets/images/hero-truck-fallback.jpg"
+            <div class="service-row" tabindex="0" role="tab" data-service-row data-title="Full Truckload (FTL)"
+              data-tag="SERVICE 03 // DIRECT LANE FTL" data-img="assets/images/hero-truck-fallback.jpg"
               data-desc="Dedicated full-trailer door-to-door transportation with zero cross-docking, minimal handling, and direct accountability from pick-up to signed proof of delivery."
               data-specs="Zero Cross-Docking|Direct Shipper Lanes|24/7 Live Dispatch|Instant POD Access"
-              data-href="quote.html?service=ftl"
-            >
+              data-href="quote.html?service=ftl">
               <span class="service-row__num">/ 03</span>
               <div>
                 <h3 class="service-row__title">Full Truckload</h3>
@@ -417,18 +382,11 @@
               <span class="service-row__cta">Inspect →</span>
             </div>
 
-            <div
-              class="service-row"
-              tabindex="0"
-              role="tab"
-              data-service-row
-              data-title="Drop and Hook"
-              data-tag="SERVICE 04 // RAPID TURNAROUND"
-              data-img="assets/images/service-drophook.jpg"
+            <div class="service-row" tabindex="0" role="tab" data-service-row data-title="Drop and Hook"
+              data-tag="SERVICE 04 // RAPID TURNAROUND" data-img="assets/images/service-drophook.jpg"
               data-desc="Eliminate dock congestion and detention delays. With 75+ trailers in our active fleet, we stage carrier-owned or manage customer-owned trailer pools for fast drop-and-hook velocity."
               data-specs="75+ Trailer Pool|Reduced Dwell Time|Carrier or Customer Owned|Scheduled Swaps"
-              data-href="quote.html?service=drophook"
-            >
+              data-href="quote.html?service=drophook">
               <span class="service-row__num">/ 04</span>
               <div>
                 <h3 class="service-row__title">Drop and Hook</h3>
@@ -437,38 +395,25 @@
               <span class="service-row__cta">Inspect →</span>
             </div>
 
-            <div
-              class="service-row"
-              tabindex="0"
-              role="tab"
-              data-service-row
-              data-title="Dedicated Transportation"
-              data-tag="SERVICE 05 // CONTRACT LANES"
-              data-img="assets/images/real-truck-9.jpeg"
+            <div class="service-row" tabindex="0" role="tab" data-service-row data-title="Dedicated Transportation"
+              data-tag="SERVICE 05 // CONTRACT LANES" data-img="assets/images/real-truck-9.jpeg"
               data-desc="Lock in committed trucks, assigned drivers, and predictable rates on your highest-priority recurring Midwest, Northeast, and Southeast lanes — structured for 30–90 days, 6–12 months, or multi-year partnerships."
               data-specs="Committed Power Units|Assigned Career Drivers|Predictable Rates|Midwest &amp; East Coast"
-              data-href="quote.html?service=dedicated"
-            >
+              data-href="quote.html?service=dedicated">
               <span class="service-row__num">/ 05</span>
               <div>
                 <h3 class="service-row__title">Dedicated Transportation</h3>
-                <p class="service-row__short">Committed fleet &amp; consistent schedules tailored to your supply chain.</p>
+                <p class="service-row__short">Committed fleet &amp; consistent schedules tailored to your supply chain.
+                </p>
               </div>
               <span class="service-row__cta">Inspect →</span>
             </div>
 
-            <div
-              class="service-row"
-              tabindex="0"
-              role="tab"
-              data-service-row
-              data-title="Nationwide Freight Solutions"
-              data-tag="SERVICE 06 // ASSET-BASED 3PL"
-              data-img="assets/images/real-truck-2.webp"
+            <div class="service-row" tabindex="0" role="tab" data-service-row data-title="Nationwide Freight Solutions"
+              data-tag="SERVICE 06 // ASSET-BASED 3PL" data-img="assets/images/real-truck-2.webp"
               data-desc="From Kansas City right at the heart of America's interstate grid, our asset-based 3PL capabilities extend flexible capacity, compliance freight, and team-driver options across all 48 contiguous states."
               data-specs="48-State Coverage|Asset-Based 3PL|Compliance &amp; Team Drivers|NMSDC MBE Certified"
-              data-href="quote.html?service=nationwide"
-            >
+              data-href="quote.html?service=nationwide">
               <span class="service-row__num">/ 06</span>
               <div>
                 <h3 class="service-row__title">Nationwide Freight Solutions</h3>
@@ -481,12 +426,8 @@
           <!-- Sticky 3D Preview Stage -->
           <div class="service-stage" data-tilt-3d>
             <div class="service-stage__media">
-              <img
-                id="serviceStageImg"
-                src="assets/images/real-truck-7.webp"
-                alt="Dry Van Freight — JS Transportation"
-                loading="lazy"
-              />
+              <img id="serviceStageImg" src="assets/images/real-truck-7.webp" alt="Dry Van Freight — JS Transportation"
+                loading="lazy" />
               <span class="service-stage__tag" id="serviceStageTag">SERVICE 01 // 53FT ENCLOSED</span>
             </div>
             <div class="service-stage__body">
@@ -506,7 +447,7 @@
                 <a href="quote.html?service=dryvan" id="serviceStageCta" class="btn btn--primary" data-nav-transition>
                   <span>Request Capacity</span>
                   <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
                   </svg>
                 </a>
                 <a href="services.html" class="btn" data-nav-transition>
@@ -542,8 +483,10 @@
           <div class="tech-map-pane">
             <div class="tech-topbar">
               <div>
-                <div class="t-mono" style="font-size:0.66rem;color:var(--text-muted);letter-spacing:0.14em">SAMPLE TELEMETRY WORKFLOW // CTL DISPATCH</div>
-                <div class="t-mono" style="font-size:0.92rem;color:#fff;font-weight:700;margin-top:3px">LOAD #HERSHEY · MIDWEST → EAST COAST</div>
+                <div class="t-mono" style="font-size:0.66rem;color:var(--text-muted);letter-spacing:0.14em">SAMPLE
+                  TELEMETRY WORKFLOW // CTL DISPATCH</div>
+                <div class="t-mono" style="font-size:0.92rem;color:#fff;font-weight:700;margin-top:3px">LOAD #HERSHEY ·
+                  MIDWEST → EAST COAST</div>
               </div>
               <span class="live-badge">
                 <span class="live-badge__dot" aria-hidden="true"></span>
@@ -552,44 +495,54 @@
             </div>
 
             <div class="route-svg-stage">
-              <svg viewBox="0 0 680 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Freight corridor telemetry route from Edwardsville KS through Chicago and Columbus to Hershey PA">
+              <svg viewBox="0 0 680 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                aria-label="Freight corridor telemetry route from Edwardsville KS through Chicago and Columbus to Hershey PA">
                 <!-- Background technical grid -->
                 <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
-                  <line x1="0" y1="45" x2="680" y2="45"/>
-                  <line x1="0" y1="115" x2="680" y2="115"/>
-                  <line x1="0" y1="185" x2="680" y2="185"/>
-                  <line x1="110" y1="0" x2="110" y2="230"/>
-                  <line x1="275" y1="0" x2="275" y2="230"/>
-                  <line x1="445" y1="0" x2="445" y2="230"/>
-                  <line x1="595" y1="0" x2="595" y2="230"/>
+                  <line x1="0" y1="45" x2="680" y2="45" />
+                  <line x1="0" y1="115" x2="680" y2="115" />
+                  <line x1="0" y1="185" x2="680" y2="185" />
+                  <line x1="110" y1="0" x2="110" y2="230" />
+                  <line x1="275" y1="0" x2="275" y2="230" />
+                  <line x1="445" y1="0" x2="445" y2="230" />
+                  <line x1="595" y1="0" x2="595" y2="230" />
                 </g>
                 <!-- Glowing Route Curve -->
-                <path d="M 76 156 C 165 130, 210 68, 286 72 C 365 76, 392 128, 456 120 C 520 112, 554 92, 608 86" stroke="rgba(200,16,46,0.28)" stroke-width="10" stroke-linecap="round"/>
-                <path d="M 76 156 C 165 130, 210 68, 286 72 C 365 76, 392 128, 456 120 C 520 112, 554 92, 608 86" stroke="#E31837" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <path d="M 76 156 C 165 130, 210 68, 286 72 C 365 76, 392 128, 456 120 C 520 112, 554 92, 608 86"
+                  stroke="rgba(200,16,46,0.28)" stroke-width="10" stroke-linecap="round" />
+                <path d="M 76 156 C 165 130, 210 68, 286 72 C 365 76, 392 128, 456 120 C 520 112, 554 92, 608 86"
+                  stroke="#E31837" stroke-width="2.5" stroke-dasharray="6 4" />
 
                 <!-- Moving Pulse Packet -->
                 <circle r="5" fill="#FFFFFF">
-                  <animateMotion dur="5.5s" repeatCount="indefinite" path="M 76 156 C 165 130, 210 68, 286 72 C 365 76, 392 128, 456 120 C 520 112, 554 92, 608 86" />
+                  <animateMotion dur="5.5s" repeatCount="indefinite"
+                    path="M 76 156 C 165 130, 210 68, 286 72 C 365 76, 392 128, 456 120 C 520 112, 554 92, 608 86" />
                 </circle>
 
                 <!-- Waypoints -->
                 <g>
-                  <circle cx="76" cy="156" r="8" fill="#C8102E" stroke="#FFFFFF" stroke-width="2"/>
-                  <text x="76" y="184" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">EDWARDSVILLE, KS</text>
-                  <text x="76" y="199" fill="#8B94A4" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">ORIGIN · KC HQ</text>
+                  <circle cx="76" cy="156" r="8" fill="#C8102E" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="76" y="184" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11"
+                    font-weight="700" text-anchor="middle">EDWARDSVILLE, KS</text>
+                  <text x="76" y="199" fill="#8B94A4" font-family="JetBrains Mono, monospace" font-size="9"
+                    text-anchor="middle">ORIGIN · KC HQ</text>
                 </g>
                 <g>
-                  <circle cx="286" cy="72" r="5" fill="#0C0E12" stroke="#D8DCE3" stroke-width="2"/>
-                  <text x="286" y="54" fill="#D8DCE3" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">CHICAGO, IL</text>
+                  <circle cx="286" cy="72" r="5" fill="#0C0E12" stroke="#D8DCE3" stroke-width="2" />
+                  <text x="286" y="54" fill="#D8DCE3" font-family="JetBrains Mono, monospace" font-size="10"
+                    text-anchor="middle">CHICAGO, IL</text>
                 </g>
                 <g>
-                  <circle cx="456" cy="120" r="5" fill="#0C0E12" stroke="#D8DCE3" stroke-width="2"/>
-                  <text x="456" y="148" fill="#D8DCE3" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">COLUMBUS, OH</text>
+                  <circle cx="456" cy="120" r="5" fill="#0C0E12" stroke="#D8DCE3" stroke-width="2" />
+                  <text x="456" y="148" fill="#D8DCE3" font-family="JetBrains Mono, monospace" font-size="10"
+                    text-anchor="middle">COLUMBUS, OH</text>
                 </g>
                 <g>
-                  <circle cx="608" cy="86" r="8" fill="#22C55E" stroke="#FFFFFF" stroke-width="2"/>
-                  <text x="608" y="62" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">HERSHEY, PA</text>
-                  <text x="608" y="114" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">✓ ON-TIME DELIVERED</text>
+                  <circle cx="608" cy="86" r="8" fill="#22C55E" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="608" y="62" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="11"
+                    font-weight="700" text-anchor="middle">HERSHEY, PA</text>
+                  <text x="608" y="114" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="9"
+                    text-anchor="middle">✓ ON-TIME DELIVERED</text>
                 </g>
               </svg>
             </div>
@@ -615,7 +568,8 @@
 
             <div class="integration-notice">
               LIVE TRACKING PORTAL: Active customer shipments receive a secure CTL Dispatch share link
-              (dashboard.ctldispatch.com). Visit our <a href="technology.html" style="color:#fff;text-decoration:underline" data-nav-transition>Technology Page</a>
+              (dashboard.ctldispatch.com). Visit our <a href="technology.html"
+                style="color:#fff;text-decoration:underline" data-nav-transition>Technology Page</a>
               to launch your load UUID or review integration setup.
             </div>
           </div>
@@ -631,8 +585,10 @@
             <div class="doc-preview-card">
               <div class="doc-preview-card__head">
                 <div>
-                  <div class="t-mono" style="font-size:0.64rem;color:var(--text-muted)" id="docCardId">pod_jst_hershey_2025_001</div>
-                  <h3 class="t-mono" style="font-size:0.94rem;color:#fff;margin-top:3px" id="docCardTitle">POD — Proof of Delivery</h3>
+                  <div class="t-mono" style="font-size:0.64rem;color:var(--text-muted)" id="docCardId">
+                    pod_jst_hershey_2025_001</div>
+                  <h3 class="t-mono" style="font-size:0.94rem;color:#fff;margin-top:3px" id="docCardTitle">POD — Proof
+                    of Delivery</h3>
                 </div>
                 <span class="doc-status-verified" id="docCardBadge">SIGNED &amp; VERIFIED</span>
               </div>
@@ -672,7 +628,7 @@
             <a href="technology.html" class="btn btn--primary" style="width:100%" data-nav-transition>
               <span>Open 3D Network &amp; Tracker Portal</span>
               <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
               </svg>
             </a>
           </div>
@@ -703,7 +659,8 @@
             <span class="why-card__num">/ 01</span>
             <h3 class="why-card__title">Family-Owned Since 2008</h3>
             <p class="why-card__desc">
-              Direct access to decision-makers who put their family name behind every load, every mile, and every promise.
+              Direct access to decision-makers who put their family name behind every load, every mile, and every
+              promise.
             </p>
           </article>
 
@@ -711,7 +668,8 @@
             <span class="why-card__num">/ 02</span>
             <h3 class="why-card__title">Driver-First Culture</h3>
             <p class="why-card__desc">
-              Built by drivers, for drivers. Zero micromanagement, honest dispatch, and high retention mean experienced hands on your freight.
+              Built by drivers, for drivers. Zero micromanagement, honest dispatch, and high retention mean experienced
+              hands on your freight.
             </p>
           </article>
 
@@ -719,7 +677,8 @@
             <span class="why-card__num">/ 03</span>
             <h3 class="why-card__title">In-House Maintenance</h3>
             <p class="why-card__desc">
-              Our Kansas City maintenance shop inspects and services our own trucks and trailers proactively — maximizing uptime and DOT safety.
+              Our Kansas City maintenance shop inspects and services our own trucks and trailers proactively —
+              maximizing uptime and DOT safety.
             </p>
           </article>
 
@@ -727,7 +686,8 @@
             <span class="why-card__num">/ 04</span>
             <h3 class="why-card__title">Experienced Team</h3>
             <p class="why-card__desc">
-              Seasoned dispatchers, safety leaders, and veteran drivers — many with over a decade behind the wheel for JS Transportation.
+              Seasoned dispatchers, safety leaders, and veteran drivers — many with over a decade behind the wheel for
+              JS Transportation.
             </p>
           </article>
 
@@ -735,7 +695,8 @@
             <span class="why-card__num">/ 05</span>
             <h3 class="why-card__title">Reliable Freight Operations</h3>
             <p class="why-card__desc">
-              98% on-time delivery performance across Animal Health, Food &amp; Beverage, Retail Distribution, Refrigerated, and Manufacturing sectors.
+              98% on-time delivery performance across Animal Health, Food &amp; Beverage, Retail Distribution,
+              Refrigerated, and Manufacturing sectors.
             </p>
           </article>
 
@@ -743,7 +704,8 @@
             <span class="why-card__num">/ 06</span>
             <h3 class="why-card__title">Long-Term Partnerships</h3>
             <p class="why-card__desc">
-              We don't chase one-off transactions. We build multi-year shipper relationships grounded in transparent pricing and straight communication.
+              We don't chase one-off transactions. We build multi-year shipper relationships grounded in transparent
+              pricing and straight communication.
             </p>
           </article>
         </div>
@@ -751,17 +713,17 @@
         <!-- Editorial Visual Proof + Official NMSDC MBE Certification -->
         <div class="why-visual-banner reveal-up">
           <div class="why-banner-photo">
-            <img
-              src="assets/images/service-fleet.jpg"
+            <img src="assets/images/service-fleet.jpg"
               alt="JS Transportation fleet lined up ready for overnight Midwest and East Coast dispatch"
-              loading="lazy"
-            />
+              loading="lazy" />
           </div>
 
           <div class="why-mbe-box">
             <div>
-              <img src="assets/images/mbe-certification.png" alt="NMSDC Minority Business Enterprise Certified" loading="lazy" />
-              <div class="t-mono" style="margin-top:16px;font-size:0.68rem;letter-spacing:0.18em;color:#e31837">SUPPLIER DIVERSITY CERTIFIED</div>
+              <img src="assets/images/mbe-certification.png" alt="NMSDC Minority Business Enterprise Certified"
+                loading="lazy" />
+              <div class="t-mono" style="margin-top:16px;font-size:0.68rem;letter-spacing:0.18em;color:#e31837">SUPPLIER
+                DIVERSITY CERTIFIED</div>
               <h3 class="t-display-md" style="margin-top:8px;color:#fff">NMSDC MBE CERTIFIED CARRIER</h3>
               <p style="margin-top:10px;font-size:0.9rem;color:var(--js-chrome-300)">
                 Partner with a certified Minority Business Enterprise asset-based carrier serving Animal Health,
@@ -806,7 +768,8 @@
             <div>
               <span class="path-card__code">PATH 01 // STEADY MILES</span>
               <h3 class="path-card__title">Company Drivers</h3>
-              <p class="path-card__lead">Steady miles, newer equipment, zero ownership headaches. You drive — we handle the rest.</p>
+              <p class="path-card__lead">Steady miles, newer equipment, zero ownership headaches. You drive — we handle
+                the rest.</p>
               <ul class="path-card__list">
                 <li>Consistent 3,000–3,500 miles weekly</li>
                 <li>Newer trucks &amp; well-maintained 53' trailers</li>
@@ -825,7 +788,8 @@
             <div>
               <span class="path-card__code">PATH 02 // ROAD TO OWNERSHIP</span>
               <h3 class="path-card__title">Lease To Purchase</h3>
-              <p class="path-card__lead">Drive it like it's yours — because it will be. A real, transparent road to truck ownership.</p>
+              <p class="path-card__lead">Drive it like it's yours — because it will be. A real, transparent road to
+                truck ownership.</p>
               <ul class="path-card__list">
                 <li>Walk away owning your own truck</li>
                 <li>Transparent terms — zero hidden balloons</li>
@@ -843,7 +807,8 @@
             <div>
               <span class="path-card__code">PATH 03 // FULL INDEPENDENCE</span>
               <h3 class="path-card__title">Owner Operators</h3>
-              <p class="path-card__lead">Your authority, your truck, our direct customer freight network keeping you loaded.</p>
+              <p class="path-card__lead">Your authority, your truck, our direct customer freight network keeping you
+                loaded.</p>
               <ul class="path-card__list">
                 <li>Bi-weekly settlements via direct deposit</li>
                 <li>Consistent freight from direct shipper accounts</li>
@@ -859,14 +824,13 @@
         </div>
 
         <!-- Driver Portrait & Verified Quote Strip -->
-        <div style="margin-top:40px;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch" class="reveal-up driver-highlight-split">
+        <div
+          style="margin-top:40px;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch"
+          class="reveal-up driver-highlight-split">
           <div style="position:relative;overflow:hidden;border:1px solid var(--border-mid);min-height:320px">
-            <img
-              src="assets/images/real-truck-6.webp"
+            <img src="assets/images/real-truck-6.webp"
               alt="JS Transportation driver standing beside Kenworth W900 Unit #45"
-              style="width:100%;height:100%;object-fit:cover;object-position:center 22%"
-              loading="lazy"
-            />
+              style="width:100%;height:100%;object-fit:cover;object-position:center 22%" loading="lazy" />
             <span class="story-frame-caption">UNIT #45 · REAL JS DRIVER</span>
           </div>
 
@@ -910,7 +874,7 @@
             <a href="quote.html" class="btn btn--primary" data-nav-transition>
               <span>Request Capacity</span>
               <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
               </svg>
             </a>
             <a href="tel:+19134226657" class="btn">
@@ -928,14 +892,16 @@
   <!-- Responsive helper for driver split on mobile -->
   <style>
     @media (max-width: 860px) {
-      .driver-highlight-split { grid-template-columns: 1fr !important; }
+      .driver-highlight-split {
+        grid-template-columns: 1fr !important;
+      }
     }
   </style>
 
-  <!-- Lenis + GSAP + ScrollTrigger CDN (lightweight, defer-safe) -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Lenis + GSAP + ScrollTrigger CDN (non-blocking defer) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
   <script type="module">
     import { initShell } from './js/shell.js';
@@ -968,7 +934,7 @@
     }
     skipBtn?.addEventListener('click', dismissPreloader);
 
-    // Launch Realistic 3D American Semi-Truck Hero Scene
+    // Launch Realistic 3D American Semi-Truck Locked in Highway Motion
     const heroSection = document.getElementById('heroSection');
     const canvasHost = document.getElementById('heroTruckCanvas');
     let truckScene = null;
@@ -986,25 +952,8 @@
       });
     }
 
-    // Bind interactive 3D camera angle presets
-    document.querySelectorAll('[data-cam-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-cam-preset]').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        truckScene?.setCameraPreset(btn.dataset.camPreset);
-      });
-    });
-
-    // Bind live Dry Van <-> Refrigerated Reefer 3D trailer toggle
-    const trailerBtn = document.getElementById('heroTrailerToggle');
-    let currentTrailer = 'dryvan';
-    trailerBtn?.addEventListener('click', () => {
-      currentTrailer = currentTrailer === 'dryvan' ? 'reefer' : 'dryvan';
-      truckScene?.setTrailerType(currentTrailer);
-      trailerBtn.textContent = currentTrailer === 'reefer' ? 'Reefer Active ⇄ Dry Van' : 'Dry Van ⇄ Reefer';
-    });
-
     initMotion({ truckScene });
   </script>
 </body>
+
 </html>
