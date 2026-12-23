@@ -12,11 +12,13 @@
 
 html {
   font-size: 16px;
+  color-scheme: dark;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
   overflow-x: clip;
   scroll-behavior: auto;
 }
@@ -27,6 +29,7 @@ body {
   line-height: 1.6;
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  overflow-x: hidden;
   overflow-x: clip;
   min-height: 100vh;
   max-width: 100%;
@@ -35,6 +38,7 @@ body {
 main,
 section {
   max-width: 100%;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 
@@ -648,7 +652,8 @@ a {
   gap: 8px;
   min-height: 42px;
   padding: 0 14px;
-  background: rgba(7, 8, 10, 0.86);
+  background: rgba(7, 8, 10, 0.88);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-hud);
@@ -749,7 +754,9 @@ a {
 }
 
 .hud-mobile-toggle {
+  -webkit-appearance: none;
   appearance: none;
+  border-radius: 0;
   width: 44px;
   height: 44px;
   background: rgba(7, 8, 10, 0.9);

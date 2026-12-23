@@ -7,10 +7,27 @@
 import { JS_CONFIG } from './config.js';
 
 export function initForms() {
+  initChoicePillSync();
   initQuoteForm();
   initContactForm();
   initDriverForm();
   initTrackingLookup();
+}
+
+// Cross-browser fallback for CSS :has(input:checked) on older Safari & Firefox
+function initChoicePillSync() {
+  const pills = document.querySelectorAll('.choice-pill');
+  if (!pills.length) return;
+  const syncAll = () => {
+    pills.forEach((pill) => {
+      const inp = pill.querySelector('input');
+      if (inp) pill.classList.toggle('is-checked', inp.checked);
+    });
+  };
+  pills.forEach((pill) => {
+    pill.querySelector('input')?.addEventListener('change', syncAll);
+  });
+  syncAll();
 }
 
 function validateForm(form) {

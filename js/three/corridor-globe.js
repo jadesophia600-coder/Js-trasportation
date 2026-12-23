@@ -4,7 +4,7 @@
  * across Midwest, Northeast, Southeast, and 48-state OTR lanes.
  */
 
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 const HUBS = [
   { name: 'Kansas City HQ', x: -0.4, z: 0.2, primary: true },

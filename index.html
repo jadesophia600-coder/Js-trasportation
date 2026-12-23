@@ -26,15 +26,7 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/sections.css" />
   <link rel="stylesheet" href="css/responsive.css" />
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
+  <noscript><style>#jsPreloader{display:none!important}</style></noscript>
 
   <script type="application/ld+json">
     {
@@ -78,6 +70,32 @@
     </div>
     <button type="button" class="js-preloader__skip" id="jsPreloaderSkip">Enter Experience →</button>
   </div>
+  <!-- Plain non-module failsafe: guarantees preloader always clears across Safari, Firefox, Edge & older mobile browsers -->
+  <script>
+    (function () {
+      var pre = document.getElementById('jsPreloader');
+      var bar = document.getElementById('jsPreloaderBar');
+      var skip = document.getElementById('jsPreloaderSkip');
+      function hide() {
+        if (!pre || pre.classList.contains('is-hidden')) return;
+        if (bar) bar.style.transform = 'scaleX(1)';
+        pre.classList.add('is-hidden');
+      }
+      if (skip) skip.addEventListener('click', hide);
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var skipParam = window.location.search.indexOf('skipIntro') !== -1;
+      var seen = false;
+      try { seen = !!sessionStorage.getItem('jst_intro_seen'); } catch (e) {}
+      if (reduced || skipParam || seen) {
+        hide();
+      } else {
+        try { sessionStorage.setItem('jst_intro_seen', '1'); } catch (e) {}
+        if (bar) setTimeout(function () { bar.style.transform = 'scaleX(0.75)'; }, 40);
+        setTimeout(hide, 900);
+      }
+      setTimeout(hide, 2200);
+    })();
+  </script>
 
   <!-- Shared Tactical 3-Column HUD Header -->
   <header id="site-header"></header>
@@ -905,54 +923,33 @@
 
   <script type="module">
     import { initShell } from './js/shell.js';
-    import { SemiTruckScene } from './js/three/truck-scene.js';
     import { initMotion } from './js/motion.js';
 
+    // Always initialize navigation, footer, and page motion immediately (independent of 3D CDN)
     initShell('home');
 
-    // Fast cinematic preloader with 1.1s max hold & instant skip
-    const preloader = document.getElementById('jsPreloader');
-    const preloaderBar = document.getElementById('jsPreloaderBar');
-    const skipBtn = document.getElementById('jsPreloaderSkip');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const dismissPreloader = () => {
-      if (!preloader || preloader.classList.contains('is-hidden')) return;
-      if (preloaderBar) preloaderBar.style.transform = 'scaleX(1)';
-      preloader.classList.add('is-hidden');
-    };
-
-    const skipIntroParam = new URLSearchParams(window.location.search).has('skipIntro');
-    if (reduced || skipIntroParam || sessionStorage.getItem('jst_intro_seen')) {
-      dismissPreloader();
-    } else {
-      sessionStorage.setItem('jst_intro_seen', '1');
-      requestAnimationFrame(() => {
-        if (preloaderBar) preloaderBar.style.transform = 'scaleX(0.72)';
-      });
-      setTimeout(dismissPreloader, 850);
-    }
-    skipBtn?.addEventListener('click', dismissPreloader);
-
-    // Launch Realistic 3D American Semi-Truck Locked in Highway Motion
     const heroSection = document.getElementById('heroSection');
     const canvasHost = document.getElementById('heroTruckCanvas');
-    let truckScene = null;
 
     if (canvasHost) {
-      truckScene = new SemiTruckScene(canvasHost, {
-        mode: 'hero',
-        trailerType: 'dryvan',
-        onReady: () => {
-          heroSection?.classList.add('is-3d-ready');
-        },
-        onError: () => {
+      import('./js/three/truck-scene.js')
+        .then(({ SemiTruckScene }) => {
+          const truckScene = new SemiTruckScene(canvasHost, {
+            mode: 'hero',
+            trailerType: 'dryvan',
+            onReady: () => heroSection?.classList.add('is-3d-ready'),
+            onError: () => heroSection?.classList.remove('is-3d-ready'),
+          });
+          initMotion({ truckScene });
+        })
+        .catch((err) => {
+          console.warn('[JS 3D Highway] Falling back to cinematic hero photography:', err);
           heroSection?.classList.remove('is-3d-ready');
-        },
-      });
+          initMotion();
+        });
+    } else {
+      initMotion();
     }
-
-    initMotion({ truckScene });
   </script>
 </body>
 

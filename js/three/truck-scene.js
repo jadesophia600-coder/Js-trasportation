@@ -9,7 +9,7 @@
  *  - Portrait-aware mobile framing (iPhone/Android) + automatic software-GPU scaling
  */
 
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 export class SemiTruckScene {
   constructor(container, options = {}) {
@@ -103,6 +103,14 @@ export class SemiTruckScene {
 
     this.container.innerHTML = '';
     this.container.appendChild(this.renderer.domElement);
+
+    // Graceful WebGL context-loss recovery (prevents black screen on iOS/macOS Safari background tab switches)
+    this._onContextLost = (e) => {
+      e.preventDefault();
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+      if (this.options.onError) this.options.onError(new Error('WebGL context lost'));
+    };
+    this.renderer.domElement.addEventListener('webglcontextlost', this._onContextLost, false);
 
     // Procedural midnight highway reflection environment for gleaming chrome & clearcoat paint
     const envCanvas = document.createElement('canvas');
@@ -900,6 +908,7 @@ export class SemiTruckScene {
     if (this.envTex) this.envTex.dispose();
     if (this.asphaltTex) this.asphaltTex.dispose();
     if (this.renderer) {
+      this.renderer.domElement?.removeEventListener('webglcontextlost', this._onContextLost);
       this.renderer.dispose();
       this.renderer.domElement?.remove();
     }

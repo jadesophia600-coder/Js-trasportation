@@ -214,10 +214,13 @@ label {
     font-size: 0.62rem;
   }
 
+  /* Mobile Hero Above-the-Fold Precision */
   /* Mobile Hero Above-the-Fold Precision (Showcases 3D Highway Truck Above Headline) */
   .hero {
+    min-height: 100vh;
     min-height: 100svh;
     min-height: 100dvh;
+    padding: calc(max(12px, env(safe-area-inset-top)) + 74px) 0 1.75rem;
     padding: calc(max(12px, env(safe-area-inset-top)) + 165px) 0 1.4rem;
     justify-content: flex-end;
   }
@@ -330,6 +333,7 @@ label {
 
   /* Subpage Hero on Phones */
   .page-hero {
+    min-height: 52vh;
     min-height: 52svh;
     padding: calc(max(12px, env(safe-area-inset-top)) + 86px) 0 2.5rem;
   }
