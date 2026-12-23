@@ -310,15 +310,20 @@ function bindShellInteractions() {
 
   const quickbar = document.getElementById('mobileQuickbar');
 
-  // Scroll header compaction + reveal mobile thumb quickbar after hero
+  // Hide floating header cleanly while scrolling; reappear at top of page (or when drawer/focus active)
   const onScroll = () => {
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 36);
+    const y = window.scrollY || window.pageYOffset || 0;
+    const drawerOpen = Boolean(document.getElementById('mobileDrawerPanel')?.classList.contains('is-open'));
+    if (header) {
+      header.classList.toggle('is-scrolled', y > 24);
+      header.classList.toggle('is-hidden', y > 40 && !drawerOpen);
+    }
     if (quickbar) {
-      const drawerOpen = document.getElementById('mobileDrawerPanel')?.classList.contains('is-open');
-      quickbar.classList.toggle('is-visible', window.scrollY > 260 && !drawerOpen);
+      quickbar.classList.toggle('is-visible', y > 260 && !drawerOpen);
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   onScroll();
 
   // Fallen-Breed rolling location preview on nav hover
@@ -349,6 +354,7 @@ function bindShellInteractions() {
     closeBtn.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
     document.body.style.overflow = open ? 'hidden' : '';
+    if (header) header.classList.toggle('is-hidden', !open && window.scrollY > 40);
     if (quickbar) quickbar.classList.toggle('is-visible', !open && window.scrollY > 260);
   };
 
