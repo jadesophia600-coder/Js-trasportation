@@ -169,9 +169,66 @@ label {
 
 @media (max-width: 768px) {
   :root {
-    --gutter: 1.1rem;
-    --section-pad: 3.75rem;
-    --nav-height: 64px;
+    --gutter: 1rem;
+    --section-pad: 2.85rem;
+    --nav-height: 58px;
+
+    /* Refined, Balanced Mobile Typography Scale */
+    --text-hero: clamp(1.95rem, 8.2vw, 2.65rem);
+    --text-display-xl: clamp(1.65rem, 6.8vw, 2.25rem);
+    --text-display-lg: clamp(1.38rem, 5.5vw, 1.85rem);
+    --text-display-md: clamp(1.16rem, 4.5vw, 1.48rem);
+    --text-heading: 1rem;
+    --text-body-lg: 0.86rem;
+    --text-body: 0.82rem;
+    --text-label: 0.6rem;
+    --text-micro: 0.56rem;
+  }
+
+  body {
+    font-size: var(--text-body);
+  }
+
+  .t-eyebrow {
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+  }
+
+  .section-header {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-header__lead,
+  .story-copy__body,
+  .story-copy__body p {
+    font-size: 0.84rem;
+    line-height: 1.58;
+  }
+
+  .btn {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+  }
+
+  .marquee-band {
+    padding: 10px 0;
+  }
+
+  .marquee-item {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+
+  .mobile-drawer__link {
+    font-size: 1.35rem;
+    padding: 12px 0;
+  }
+
+  .mobile-drawer__footer {
+    font-size: 0.62rem;
   }
 
   /* Prevent iOS Safari Auto-Zoom on Form Focus (requires >= 16px) */
@@ -248,13 +305,14 @@ label {
   }
 
   .hero__dock {
-    padding: 11px 14px;
-    gap: 10px;
+    padding: 9px 12px;
+    gap: 8px;
   }
 
-  .hero__dock-item {
-    font-size: 0.6rem;
-    gap: 7px;
+  .hero__dock-item,
+  .hero__dock-scroll {
+    font-size: 0.54rem;
+    gap: 6px;
   }
 
   .hero__dock-label {
@@ -262,40 +320,47 @@ label {
   }
 
   .hero__kicker {
-    font-size: 0.64rem;
-    letter-spacing: 0.12em;
-    gap: 8px;
-    margin-bottom: 12px;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    gap: 6px;
+    margin-bottom: 10px;
   }
 
   .hero__kicker-tag {
-    padding: 4px 8px;
+    padding: 3px 7px;
   }
 
-  .hero__title {
-    font-size: clamp(2.85rem, 12.2vw, 4.1rem);
-    line-height: 0.9;
+  .hero__title,
+  .hero__title--refined {
+    font-size: clamp(1.95rem, 8.2vw, 2.65rem);
+    line-height: 0.94;
   }
 
-  .hero__subtitle {
-    margin-top: 14px;
-    font-size: 0.95rem;
-    line-height: 1.55;
+  .hero__subtitle,
+  .hero__sub-row .hero__subtitle {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    line-height: 1.54;
   }
 
-  .hero__ctas {
-    margin-top: 20px;
+  .hero__sub-row .hero__subtitle {
+    margin-top: 0;
+  }
+
+  .hero__ctas,
+  .hero__sub-row .hero__ctas {
+    margin-top: 16px;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
   }
 
   .hero__ctas .btn {
     width: 100%;
-    min-height: 48px;
-    padding: 0 18px;
-    font-size: 0.72rem;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 0.64rem;
   }
 
   /* Mobile 3D Camera Controls: Clean 2x2 Touch Grid */
@@ -341,13 +406,29 @@ label {
 
   /* Subpage Hero on Phones */
   .page-hero {
-    min-height: 52vh;
-    min-height: 52svh;
-    padding: calc(max(12px, env(safe-area-inset-top)) + 86px) 0 2.5rem;
+    min-height: 46vh;
+    min-height: 46svh;
+    padding: calc(max(12px, env(safe-area-inset-top)) + 76px) 0 2rem;
   }
 
   .page-hero .t-hero {
-    font-size: clamp(2.7rem, 11.5vw, 3.8rem);
+    font-size: clamp(1.85rem, 7.6vw, 2.45rem);
+  }
+
+  .verified-metric-strip {
+    margin-top: 20px;
+  }
+
+  .verified-metric-strip__item {
+    padding: 10px 12px;
+  }
+
+  .verified-metric-strip__item strong {
+    font-size: 1.25rem;
+  }
+
+  .verified-metric-strip__item span {
+    font-size: 0.52rem;
   }
 
   /* Stats Grid: Punchy 2-Column Layout on Phones */
@@ -356,45 +437,63 @@ label {
   }
 
   .stat-cell {
-    padding: 1.35rem 1.1rem;
+    padding: 1.1rem 0.95rem;
+  }
+
+  .stat-cell__index {
+    font-size: 0.54rem;
   }
 
   .stat-cell__number {
-    font-size: clamp(2.5rem, 11vw, 3.4rem);
-    margin-top: 8px;
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+    margin-top: 6px;
   }
 
   .stat-cell__label {
-    font-size: 1.05rem;
-    margin-top: 8px;
+    font-size: 0.88rem;
+    margin-top: 6px;
   }
 
   .stat-cell__detail {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     line-height: 1.45;
   }
 
   /* Services Dossier on Mobile */
   .service-row {
-    grid-template-columns: 34px 1fr;
-    gap: 10px;
-    padding: 1rem 12px;
+    grid-template-columns: 30px 1fr;
+    gap: 8px;
+    padding: 0.85rem 10px;
+  }
+
+  .service-row__num {
+    font-size: 0.58rem;
   }
 
   .service-row__title {
-    font-size: 1.55rem;
+    font-size: 1.15rem;
   }
 
   .service-row__short {
-    font-size: 0.84rem;
+    font-size: 0.78rem;
   }
 
   .service-stage__body {
-    padding: 18px 16px;
+    padding: 16px 14px;
   }
 
   .service-stage__title {
-    font-size: 1.85rem;
+    font-size: 1.35rem;
+  }
+
+  .service-stage__desc {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .spec-chip {
+    font-size: 0.58rem;
+    padding: 4px 8px;
   }
 
   /* Technology Command Panel on Mobile */
@@ -449,32 +548,119 @@ label {
     top: 10px;
   }
 
-  /* Why Choose JS & Visual Banner */
-  .why-card {
-    padding: 1.5rem 1.25rem;
-    gap: 12px;
+  /* Why Choose JS, Industries, Owner-Ops, Blog & Testimonials on Mobile */
+  .why-card,
+  .industry-tile,
+  .oo-card {
+    padding: 1.2rem 1.05rem;
+    gap: 8px;
+  }
+
+  .why-card__title,
+  .industry-tile__title,
+  .oo-card__title,
+  .path-card__title,
+  .blog-card__title,
+  .mile-step__title {
+    font-size: 1.18rem;
+    line-height: 1.12;
+  }
+
+  .why-card__desc,
+  .industry-tile__desc,
+  .oo-card__desc,
+  .path-card__lead,
+  .path-card__list li,
+  .blog-card__excerpt,
+  .mile-step__desc {
+    font-size: 0.8rem;
+    line-height: 1.54;
+  }
+
+  .story-meta-item strong {
+    font-size: 0.88rem;
+  }
+
+  .story-meta-item span {
+    font-size: 0.56rem;
+  }
+
+  .story-year-stamp {
+    font-size: 1.5rem;
+    padding: 10px 14px;
   }
 
   .why-banner-photo {
-    min-height: 230px;
+    min-height: 210px;
   }
 
   .why-mbe-box {
-    padding: 1.5rem 1.25rem;
+    padding: 1.25rem 1.1rem;
   }
 
   /* Recruitment Path Cards & Testimonials */
   .path-card {
-    padding: 1.5rem 1.25rem;
-    gap: 18px;
+    padding: 1.25rem 1.1rem;
+    gap: 14px;
   }
 
   .quote-card {
-    padding: 1.5rem 1.25rem;
+    padding: 1.25rem 1.1rem;
+  }
+
+  .quote-card__text {
+    font-size: 0.9rem !important;
+    line-height: 1.55;
+  }
+
+  .quote-card__author strong {
+    font-size: 0.82rem;
+  }
+
+  .quote-card__author span {
+    font-size: 0.66rem;
   }
 
   .mile-step {
-    padding: 1.35rem 1.15rem;
+    padding: 1.15rem 1rem;
+  }
+
+  /* Blog & Legal Prose on Mobile */
+  .blog-card__body {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .article-block,
+  .legal-doc {
+    padding: 1.25rem 1.05rem;
+  }
+
+  .article-prose h3,
+  .legal-doc h2 {
+    font-size: 1.22rem;
+  }
+
+  .article-prose p,
+  .article-prose li,
+  .legal-doc p,
+  .legal-doc li,
+  .faq-item summary,
+  .faq-item p {
+    font-size: 0.82rem;
+    line-height: 1.58;
+  }
+
+  /* Tech Features & Footer Text Scale */
+  .tech-feature-item h4 {
+    font-size: 0.86rem;
+  }
+
+  .tech-feature-item p,
+  .footer-brand__desc,
+  .footer-links a,
+  .footer-contact-item a {
+    font-size: 0.8rem;
   }
 
   /* 3D Feature Box Overlay Controls */
@@ -534,7 +720,7 @@ label {
   }
 
   .site-footer__wordmark-text {
-    font-size: clamp(2.6rem, 11.2vw, 4.4rem);
+    font-size: clamp(1.9rem, 9.5vw, 3.2rem);
   }
 
   .footer-social {
@@ -573,8 +759,9 @@ label {
     font-size: 0.58rem;
   }
 
-  .hero__title {
-    font-size: clamp(2.55rem, 11.8vw, 3.1rem);
+  .hero__title,
+  .hero__title--refined {
+    font-size: clamp(1.78rem, 7.6vw, 2.15rem);
   }
 
   .hero-cam-controls {
@@ -586,11 +773,11 @@ label {
   }
 
   .stat-cell {
-    padding: 1.15rem 0.9rem;
+    padding: 0.95rem 0.8rem;
   }
 
   .stat-cell__number {
-    font-size: 2.35rem;
+    font-size: 1.72rem;
   }
 }
 
