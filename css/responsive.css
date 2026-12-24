@@ -290,6 +290,10 @@ label {
     justify-content: flex-end;
   }
 
+  .hero__video {
+    object-position: 24% 48%;
+  }
+
   .hero__vignette {
     background:
       linear-gradient(180deg, rgba(5, 7, 11, 0.54) 0%, rgba(5, 7, 11, 0.02) 15%, rgba(5, 7, 11, 0.05) 42%, rgba(5, 7, 11, 0.84) 55%, rgba(5, 7, 11, 0.97) 100%);

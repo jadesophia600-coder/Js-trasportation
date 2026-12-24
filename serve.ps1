@@ -19,6 +19,8 @@ $mimeTypes = @{
   ".jpeg" = "image/jpeg"
   ".webp" = "image/webp"
   ".ico"  = "image/x-icon"
+  ".mp4"  = "video/mp4"
+  ".webm" = "video/webm"
 }
 
 Write-Host "JS Transportation local server running at $prefix (Press Ctrl+C to stop)"

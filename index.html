@@ -121,12 +121,25 @@
          ==================================================================== -->
     <section class="hero" id="heroSection" aria-label="JS Transportation Hero">
       <div class="hero__stage">
-        <!-- High-resolution cinematic semi-truck fallback (always present, seamlessly blended) -->
+        <!-- High-resolution cinematic semi-truck fallback (seamless poster until video frames render) -->
         <img src="assets/images/hero-truck-fallback.jpg"
           alt="JS Transportation Class-8 American semi-truck on midnight asphalt" class="hero__fallback"
           fetchpriority="high" />
-        <!-- Live Interactive Three.js 3D American Semi-Truck Canvas -->
-        <div class="hero__canvas-wrap" id="heroTruckCanvas" aria-hidden="true"></div>
+        <!-- Live Full-Bleed Background Highway Truck Video (Safari, Chrome, iOS & Android autoplay-safe) -->
+        <video
+          class="hero__video"
+          id="heroTruckVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          poster="assets/images/hero-truck-fallback.jpg"
+          aria-hidden="true"
+        >
+          <source src="assets/video/hero-truck.mp4" type="video/mp4" />
+        </video>
         <div class="hero__vignette" aria-hidden="true"></div>
       </div>
 
@@ -1067,30 +1080,43 @@
     import { initShell } from './js/shell.js';
     import { initMotion } from './js/motion.js';
 
-    // Always initialize navigation, footer, and page motion immediately (independent of 3D CDN)
+    // Always initialize navigation, footer, and page motion immediately
     initShell('home');
+    initMotion();
 
+    // Resilient full-bleed Hero background video controller (Chrome, Safari, iOS Low Power Mode safe)
     const heroSection = document.getElementById('heroSection');
-    const canvasHost = document.getElementById('heroTruckCanvas');
+    const heroVideo = document.getElementById('heroTruckVideo');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (canvasHost) {
-      import('./js/three/truck-scene.js')
-        .then(({ SemiTruckScene }) => {
-          const truckScene = new SemiTruckScene(canvasHost, {
-            mode: 'hero',
-            trailerType: 'dryvan',
-            onReady: () => heroSection?.classList.add('is-3d-ready'),
-            onError: () => heroSection?.classList.remove('is-3d-ready'),
-          });
-          initMotion({ truckScene });
-        })
-        .catch((err) => {
-          console.warn('[JS 3D Highway] Falling back to cinematic hero photography:', err);
-          heroSection?.classList.remove('is-3d-ready');
-          initMotion();
-        });
-    } else {
-      initMotion();
+    if (heroVideo && heroSection) {
+      const markReady = () => heroSection.classList.add('is-video-ready');
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.playsInline = true;
+
+      if (heroVideo.readyState >= 2) markReady();
+      heroVideo.addEventListener('loadeddata', markReady, { once: true });
+      heroVideo.addEventListener('playing', markReady, { once: true });
+
+      const ensurePlay = () => {
+        if (reducedMotion) {
+          heroVideo.pause();
+          return;
+        }
+        const p = heroVideo.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {});
+        }
+      };
+
+      ensurePlay();
+      window.addEventListener('js-intro-dismissed', ensurePlay);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) ensurePlay();
+      });
+      window.addEventListener('touchstart', ensurePlay, { once: true, passive: true });
+      window.addEventListener('click', ensurePlay, { once: true, passive: true });
     }
   </script>
 </body>

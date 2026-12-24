@@ -44,6 +44,28 @@
   mix-blend-mode: luminosity;
 }
 
+.hero.is-video-ready .hero__fallback {
+  opacity: 0;
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  pointer-events: none;
+  filter: contrast(1.06) saturate(1.06) brightness(0.92);
+  transition: opacity 0.75s var(--ease-expo);
+}
+
+.hero.is-video-ready .hero__video {
+  opacity: 1;
+}
+
 .hero__canvas-wrap {
   position: absolute;
   inset: 0;
@@ -56,15 +78,15 @@
   display: block;
 }
 
-/* Atmospheric Mist & Dramatic Editorial Vignettes — Crisp Left Readability, Vivid Open Right Highway */
+/* Atmospheric Mist & Dramatic Editorial Vignettes — Crisp Left Readability, Vivid Open Highway Video */
 .hero__vignette {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(5, 7, 11, 0.72) 0%, rgba(5, 7, 11, 0.04) 24%, rgba(5, 7, 11, 0.08) 62%, rgba(5, 7, 11, 0.92) 100%),
-    linear-gradient(90deg, rgba(5, 7, 11, 0.94) 0%, rgba(5, 7, 11, 0.74) 30%, rgba(5, 7, 11, 0.12) 48%, rgba(5, 7, 11, 0.0) 64%);
+    linear-gradient(180deg, rgba(5, 7, 11, 0.62) 0%, rgba(5, 7, 11, 0.08) 26%, rgba(5, 7, 11, 0.16) 64%, rgba(5, 7, 11, 0.88) 100%),
+    linear-gradient(90deg, rgba(5, 7, 11, 0.88) 0%, rgba(5, 7, 11, 0.62) 32%, rgba(5, 7, 11, 0.16) 54%, rgba(5, 7, 11, 0.04) 100%);
 }
 
 .hero__container {
