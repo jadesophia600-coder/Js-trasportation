@@ -828,40 +828,45 @@
           </article>
         </div>
 
-        <!-- Editorial Visual Proof + Official NMSDC MBE Certification -->
-        <div class="why-visual-banner reveal-up">
-          <div class="why-banner-photo">
-            <video
-              class="why-banner-video"
-              id="whyFleetVideo"
-              autoplay
-              muted
-              loop
-              playsinline
-              webkit-playsinline
-              preload="auto"
-              poster="assets/images/service-fleet.jpg"
-              aria-label="JS Transportation fleet cruising on the highway"
-            >
-              <source src="assets/video/hero-truck.mp4" type="video/mp4" />
-            </video>
-          </div>
+        <!-- Editorial Full-Bleed Video Background + Official NMSDC MBE Certification -->
+        <div class="why-visual-banner why-visual-banner--video-bg reveal-up">
+          <video
+            class="why-visual-banner__bg-video"
+            id="whyFleetVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            poster="assets/images/service-fleet.jpg"
+            aria-hidden="true"
+          >
+            <source src="assets/video/mbe-bg.mp4" type="video/mp4" />
+          </video>
+          <div class="why-visual-banner__shade" aria-hidden="true"></div>
 
-          <div class="why-mbe-box">
-            <div>
+          <div class="why-mbe-overlay">
+            <div class="why-mbe-overlay__badge">
               <img src="assets/images/mbe-certification.png" alt="NMSDC Minority Business Enterprise Certified"
                 loading="lazy" />
-              <div class="t-mono" style="margin-top:16px;font-size:0.68rem;letter-spacing:0.18em;color:#e31837">SUPPLIER
-                DIVERSITY CERTIFIED</div>
-              <h3 class="t-display-md" style="margin-top:8px;color:#fff">NMSDC MBE CERTIFIED CARRIER</h3>
-              <p style="margin-top:10px;font-size:0.9rem;color:var(--js-chrome-300)">
-                Partner with a certified Minority Business Enterprise asset-based carrier serving Animal Health,
-                Food &amp; Beverage, Retail Distribution, and Manufacturing leaders nationwide.
-              </p>
+              <div>
+                <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.18em;color:#e31837">SUPPLIER DIVERSITY CERTIFIED</div>
+                <h3 class="t-display-md" style="margin-top:6px;color:#fff">NMSDC MBE CERTIFIED CARRIER</h3>
+              </div>
             </div>
-            <a href="quote.html" class="btn btn--primary" style="width:100%" data-nav-transition>
-              <span>Partner With Our Fleet</span>
-            </a>
+            <p class="why-mbe-overlay__desc">
+              Partner with a certified Minority Business Enterprise asset-based carrier serving Animal Health,
+              Food &amp; Beverage, Retail Distribution, and Manufacturing leaders nationwide.
+            </p>
+            <div class="why-mbe-overlay__actions">
+              <a href="quote.html" class="btn btn--primary" data-nav-transition>
+                <span>Partner With Our Fleet</span>
+              </a>
+              <a href="tel:+19134226657" class="btn">
+                <span>Call Dispatch · (913) 422-6657</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
