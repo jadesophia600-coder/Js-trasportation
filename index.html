@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/sections.css" />
   <link rel="stylesheet" href="css/responsive.css" />
-  <noscript><style>#jsPreloader{display:none!important}</style></noscript>
+  <noscript><style>#jsIntroGate{display:none!important}</style></noscript>
 
   <script type="application/ld+json">
     {
@@ -55,46 +55,57 @@
 </head>
 
 <body>
-  <!-- Cinematic Atmospheric Preloader (fast, skippable, reduced-motion safe) -->
-  <div class="js-preloader" id="jsPreloader" aria-label="Loading JS Transportation">
-    <div class="js-preloader__mark">
-      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0B0D11" stroke="#C8102E" stroke-width="2.5" />
-        <path d="M13 22.5L29 13.5V49.5L13 40.5V31.5L21 36V23.5L13 28V22.5Z" fill="#FFFFFF" />
-        <path d="M35 13.5L51 22.5V29L42 24V28.5L51 33.5V41.5L35 50.5V44L44 39V34.5L35 29.5V13.5Z" fill="#C8102E" />
-      </svg>
-      <div class="js-preloader__meta">JS TRANSPORTATION // KANSAS CITY EST. 2008</div>
-      <div class="js-loading-rail">
-        <div class="js-loading-rail__bar" id="jsPreloaderBar"></div>
+  <!-- Cinematic Interactive Semi-Truck & Trailer "PRESS TO START" Gate (Fallen-Breed Inspired) -->
+  <div class="js-intro-gate" id="jsIntroGate" role="dialog" aria-modal="true" aria-label="JS Transportation Highway Experience Intro">
+    <canvas class="js-intro-gate__canvas" id="jsIntroCanvas" aria-hidden="true"></canvas>
+
+    <!-- Top Cinema Letterbox Bar -->
+    <div class="js-intro-gate__bar js-intro-gate__bar--top">
+      <div class="js-intro-gate__meta">
+        <span class="js-intro-gate__dot" aria-hidden="true"></span>
+        <span>I-70 · KANSAS CITY INTERCHANGE · 48 STATES</span>
+      </div>
+      <button type="button" class="js-intro-gate__ctrl" id="jsIntroSkip">SKIP →</button>
+    </div>
+
+    <!-- Center Brand Mark & Interactive PRESS TO START Trigger -->
+    <div class="js-intro-gate__center">
+      <div class="js-intro-gate__emblem" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#07090D" stroke="#C8102E" stroke-width="2.5" />
+          <path d="M13 22.5L29 13.5V49.5L13 40.5V31.5L21 36V23.5L13 28V22.5Z" fill="#FFFFFF" />
+          <path d="M35 13.5L51 22.5V29L42 24V28.5L51 33.5V41.5L35 50.5V44L44 39V34.5L35 29.5V13.5Z" fill="#C8102E" />
+        </svg>
+      </div>
+      <div class="js-intro-gate__title">JS TRANSPORTATION</div>
+      <div class="js-intro-gate__tagline">BUILT TO MOVE · DRIVEN TO DELIVER · EST. 2008</div>
+
+      <button type="button" class="js-intro-gate__start" id="jsIntroStartBtn">
+        <span class="js-intro-gate__start-line" aria-hidden="true"></span>
+        <span>PRESS TO START</span>
+        <span class="js-intro-gate__start-line" aria-hidden="true"></span>
+      </button>
+
+      <div class="js-intro-gate__progress">
+        <div class="js-loading-rail">
+          <div class="js-loading-rail__bar" id="jsIntroBar"></div>
+        </div>
+        <div class="js-intro-gate__status" id="jsIntroStatus">LOADING HIGHWAY CORRIDOR...</div>
       </div>
     </div>
-    <button type="button" class="js-preloader__skip" id="jsPreloaderSkip">Enter Experience →</button>
+
+    <!-- Bottom Cinema Letterbox Bar -->
+    <div class="js-intro-gate__bar js-intro-gate__bar--bottom">
+      <span class="js-intro-gate__copy">&copy; 2026 JS Transportation LLC. All Rights Reserved.</span>
+      <button type="button" class="js-intro-gate__ctrl" id="jsIntroSound" aria-pressed="true">SOUND: ON</button>
+    </div>
   </div>
-  <!-- Plain non-module failsafe: guarantees preloader always clears across Safari, Firefox, Edge & older mobile browsers -->
+  <!-- Instant skip failsafe for ?skipIntro=1 before modules load -->
   <script>
-    (function () {
-      var pre = document.getElementById('jsPreloader');
-      var bar = document.getElementById('jsPreloaderBar');
-      var skip = document.getElementById('jsPreloaderSkip');
-      function hide() {
-        if (!pre || pre.classList.contains('is-hidden')) return;
-        if (bar) bar.style.transform = 'scaleX(1)';
-        pre.classList.add('is-hidden');
-      }
-      if (skip) skip.addEventListener('click', hide);
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var skipParam = window.location.search.indexOf('skipIntro') !== -1;
-      var seen = false;
-      try { seen = !!sessionStorage.getItem('jst_intro_seen'); } catch (e) {}
-      if (reduced || skipParam || seen) {
-        hide();
-      } else {
-        try { sessionStorage.setItem('jst_intro_seen', '1'); } catch (e) {}
-        if (bar) setTimeout(function () { bar.style.transform = 'scaleX(0.75)'; }, 40);
-        setTimeout(hide, 900);
-      }
-      setTimeout(hide, 2200);
-    })();
+    if (window.location.search.indexOf('skipIntro') !== -1) {
+      var g = document.getElementById('jsIntroGate');
+      if (g) g.classList.add('is-dismissed');
+    }
   </script>
 
   <!-- Shared Tactical 3-Column HUD Header -->
@@ -1049,8 +1060,12 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
   <script type="module">
+    import { initIntroGate } from './js/intro-gate.js';
     import { initShell } from './js/shell.js';
     import { initMotion } from './js/motion.js';
+
+    // Initialize interactive semi-truck pass-by "PRESS TO START" intro gate
+    initIntroGate();
 
     // Always initialize navigation, footer, and page motion immediately (independent of 3D CDN)
     initShell('home');
