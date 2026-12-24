@@ -56,16 +56,15 @@
   display: block;
 }
 
-/* Atmospheric Mist & Dramatic Editorial Vignettes — Keeps Right Highway View Open */
+/* Atmospheric Mist & Dramatic Editorial Vignettes — Crisp Left Readability, Vivid Open Right Highway */
 .hero__vignette {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(5, 6, 9, 0.72) 0%, rgba(5, 6, 9, 0.06) 28%, rgba(5, 6, 9, 0.12) 56%, rgba(5, 6, 9, 0.94) 100%),
-    linear-gradient(90deg, rgba(5, 6, 9, 0.88) 0%, rgba(5, 6, 9, 0.42) 38%, rgba(5, 6, 9, 0.04) 72%),
-    radial-gradient(circle at 72% 46%, rgba(200, 16, 46, 0.12) 0%, transparent 50%);
+    linear-gradient(180deg, rgba(5, 7, 11, 0.72) 0%, rgba(5, 7, 11, 0.04) 24%, rgba(5, 7, 11, 0.08) 62%, rgba(5, 7, 11, 0.92) 100%),
+    linear-gradient(90deg, rgba(5, 7, 11, 0.94) 0%, rgba(5, 7, 11, 0.74) 30%, rgba(5, 7, 11, 0.12) 48%, rgba(5, 7, 11, 0.0) 64%);
 }
 
 .hero__container {
@@ -74,22 +73,41 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: clamp(2.2rem, 4.8vh, 4rem);
+  gap: clamp(2.2rem, 5vh, 4.2rem);
 }
 
 .hero__editorial {
-  max-width: 740px;
+  max-width: 550px;
   min-width: 0;
+}
+
+.hero__title--refined {
+  font-size: clamp(2.95rem, 6.2vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.85);
+}
+
+.hero__title-silver {
+  color: #dce2ec;
+}
+
+.hero__title-accent {
+  color: var(--js-crimson-bright);
 }
 
 .hero__sub-row {
   margin-top: 22px;
-  padding-left: 20px;
-  border-left: 2px solid var(--js-crimson);
+  padding-left: 18px;
+  border-left: 2px solid var(--js-crimson-bright);
 }
 
 .hero__sub-row .hero__subtitle {
   margin-top: 0;
+  max-width: 44ch;
+  font-size: clamp(0.96rem, 1.05vw, 1.08rem);
+  color: #d8dee8;
+  line-height: 1.65;
 }
 
 .hero__sub-row .hero__ctas {

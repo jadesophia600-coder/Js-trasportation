@@ -214,20 +214,18 @@ label {
     font-size: 0.62rem;
   }
 
-  /* Mobile Hero Above-the-Fold Precision */
-  /* Mobile Hero Above-the-Fold Precision (Showcases 3D Highway Truck Above Headline) */
+  /* Mobile Hero Above-the-Fold Precision (Showcases 3D Highway Truck Cleanly Above Headline) */
   .hero {
     min-height: 100vh;
     min-height: 100svh;
     min-height: 100dvh;
-    padding: calc(max(12px, env(safe-area-inset-top)) + 74px) 0 1.75rem;
     padding: calc(max(12px, env(safe-area-inset-top)) + 165px) 0 1.4rem;
     justify-content: flex-end;
   }
 
   .hero__vignette {
     background:
-      linear-gradient(180deg, rgba(5, 6, 9, 0.62) 0%, rgba(5, 6, 9, 0.05) 22%, rgba(5, 6, 9, 0.46) 54%, rgba(5, 6, 9, 0.96) 100%);
+      linear-gradient(180deg, rgba(5, 7, 11, 0.54) 0%, rgba(5, 7, 11, 0.02) 15%, rgba(5, 7, 11, 0.05) 42%, rgba(5, 7, 11, 0.84) 55%, rgba(5, 7, 11, 0.97) 100%);
   }
 
   .hero__container {
