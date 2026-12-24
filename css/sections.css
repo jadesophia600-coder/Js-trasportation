@@ -2120,27 +2120,75 @@
   }
 }
 
-/* Core Industries 6-Tile Grid */
+/* Core Industries 6-Tile Grid with Authentic Background Photography */
 .industries-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border-subtle);
-  border: 1px solid var(--border-subtle);
+  gap: 14px;
   margin-top: 32px;
 }
 
 .industry-tile {
-  padding: 28px 26px;
+  position: relative;
+  min-height: 240px;
+  padding: 26px 24px;
   background: var(--js-obsidian);
+  border: 1px solid var(--border-mid);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: background-color 0.25s ease;
+  justify-content: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.25s ease;
 }
 
 .industry-tile:hover {
-  background: var(--js-steel-900);
+  border-color: var(--js-crimson);
+}
+
+.industry-tile--logo {
+  background: #edf0f5;
+}
+
+.industry-tile__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.65s var(--ease-expo);
+}
+
+.industry-tile__bg--contain {
+  object-fit: contain;
+  object-position: center 22%;
+  padding: 20px 32px 72px;
+}
+
+.industry-tile:hover .industry-tile__bg {
+  transform: scale(1.06);
+}
+
+.industry-tile__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(7, 8, 10, 0.22) 0%, rgba(7, 8, 10, 0.62) 48%, rgba(7, 8, 10, 0.94) 100%);
+  pointer-events: none;
+}
+
+.industry-tile--logo .industry-tile__shade {
+  background: linear-gradient(180deg, rgba(7, 8, 10, 0.04) 0%, rgba(7, 8, 10, 0.52) 48%, rgba(7, 8, 10, 0.95) 86%);
+}
+
+.industry-tile__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .industry-tile__idx {
@@ -2152,16 +2200,17 @@
 
 .industry-tile__title {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.65rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--js-white);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
 }
 
 .industry-tile__desc {
   font-size: 0.88rem;
-  color: var(--js-chrome-300);
-  line-height: 1.6;
+  color: var(--js-chrome-100);
+  line-height: 1.55;
 }
 
 @media (max-width: 900px) {
