@@ -9,9 +9,9 @@ import { JS_CONFIG } from './config.js';
 export function getJsLogoSvg(className = 'hud-logo-svg') {
   return `
     <svg class="${className}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0B0D11" stroke="#C8102E" stroke-width="2.5"/>
+      <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0b192c" stroke="#EA580C" stroke-width="2.5"/>
       <path d="M13 22.5L29 13.5V49.5L13 40.5V31.5L21 36V23.5L13 28V22.5Z" fill="#FFFFFF"/>
-      <path d="M35 13.5L51 22.5V29L42 24V28.5L51 33.5V41.5L35 50.5V44L44 39V34.5L35 29.5V13.5Z" fill="#C8102E"/>
+      <path d="M35 13.5L51 22.5V29L42 24V28.5L51 33.5V41.5L35 50.5V44L44 39V34.5L35 29.5V13.5Z" fill="#EA580C"/>
     </svg>
   `;
 }

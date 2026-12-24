@@ -142,7 +142,7 @@ export class SemiTruckScene {
     this.glowTexWarm = this.createGlowTexture('#fff0cc', '#ffaa33');
     this.glowTexWhite = this.createGlowTexture('#ffffff', '#9ec5ff');
     this.glowTexAmber = this.createGlowTexture('#ffd97d', '#ff8800');
-    this.glowTexRed = this.createGlowTexture('#ff667a', '#c8102e');
+    this.glowTexRed = this.createGlowTexture('#ff667a', '#EA580C');
 
     this.buildMaterials();
     this.buildLighting();
@@ -209,7 +209,7 @@ export class SemiTruckScene {
       }),
       // Crisp JS signature crimson accent stripes ONLY
       crimsonPaint: new THREE.MeshPhysicalMaterial({
-        color: 0xc8102e,
+        color: 0xea580c,
         metalness: 0.35,
         roughness: 0.24,
         clearcoat: 1.0,
@@ -370,7 +370,7 @@ export class SemiTruckScene {
     // Rushing dashed white interstate lane lines (both near & far lanes for clear high-speed motion!)
     const dashGeo = new THREE.PlaneGeometry(0.16, 3.8);
     const dashWhiteMat = new THREE.MeshBasicMaterial({ color: 0xf4f7fb, transparent: true, opacity: 0.72 });
-    const catEyeMat = new THREE.MeshBasicMaterial({ color: 0xe31837, transparent: true, opacity: 0.78 });
+    const catEyeMat = new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.78 });
 
     const dashCount = 17;
     const dashSpacing = this.loopSpan / dashCount;
@@ -552,7 +552,7 @@ export class SemiTruckScene {
     ctx.fillRect(0, 728, 2048, 40);
 
     // Signature JS Crimson architectural livery band
-    ctx.fillStyle = '#C8102E';
+    ctx.fillStyle = '#EA580C';
     ctx.fillRect(0, 520, 2048, 68);
     ctx.fillStyle = '#0B0E14';
     ctx.fillRect(0, 588, 2048, 34);
@@ -572,7 +572,7 @@ export class SemiTruckScene {
     ctx.fillStyle = '#0B0E14';
     ctx.fill();
     ctx.lineWidth = 10;
-    ctx.strokeStyle = '#C8102E';
+    ctx.strokeStyle = '#EA580C';
     ctx.stroke();
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '800 102px "Barlow Condensed", Impact, sans-serif';
@@ -586,7 +586,7 @@ export class SemiTruckScene {
     ctx.font = '800 154px "Barlow Condensed", Impact, sans-serif';
     ctx.fillText('JS TRANSPORTATION', 370, 310);
 
-    ctx.fillStyle = '#C8102E';
+    ctx.fillStyle = '#EA580C';
     ctx.font = '700 38px monospace';
     ctx.fillText('KANSAS CITY, KS   //   48 STATES   //   EST. 2008', 376, 392);
 
@@ -596,7 +596,7 @@ export class SemiTruckScene {
 
     // Authentic DOT Red/White reflective conspicuity tape along bottom rail
     for (let x = 32; x < 2016; x += 96) {
-      ctx.fillStyle = (x / 96) % 2 === 0 ? '#E31837' : '#FFFFFF';
+      ctx.fillStyle = (x / 96) % 2 === 0 ? '#F97316' : '#FFFFFF';
       ctx.fillRect(x, 704, 72, 18);
     }
 

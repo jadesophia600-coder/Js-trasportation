@@ -1,27 +1,26 @@
 /* ==========================================================================
    JS TRANSPORTATION — MASTER DESIGN TOKENS
-   Original Identity: Obsidian Asphalt + JS Crimson (#C8102E) + Highway Chrome
-   Editorial Precision inspired by tactile HUD & brutalist luxury craft
+   Palette: Deep Midnight Navy (#0B192C) + Logistics Orange (#EA580C / #F97316) + Crisp White (#FFFFFF)
    ========================================================================== */
 
 :root {
-  /* Brand Palette — Distinctly JS Transportation */
-  --js-obsidian: #07080a;
-  --js-asphalt: #0c0e12;
-  --js-steel-900: #13161c;
-  --js-steel-800: #1b2029;
-  --js-steel-700: #262d38;
-  --js-steel-500: #6b7280;
-  --js-chrome-300: #a8b0bc;
-  --js-chrome-100: #d8dce3;
-  --js-chalk: #f4f5f7;
+  /* Brand Palette — Deep Navy, Slate & Crisp White */
+  --js-obsidian: #0b192c;
+  --js-asphalt: #11223a;
+  --js-steel-900: #162b47;
+  --js-steel-800: #1e3758;
+  --js-steel-700: #29466e;
+  --js-steel-500: #64748b;
+  --js-chrome-300: #94a3b8;
+  --js-chrome-100: #e2e8f0;
+  --js-chalk: #f8fafc;
   --js-white: #ffffff;
 
-  /* Verified JS Transportation Signature Crimson */
-  --js-crimson: #c8102e;
-  --js-crimson-bright: #e31837;
-  --js-crimson-dark: #8f0a20;
-  --js-crimson-glow: rgba(200, 16, 46, 0.32);
+  /* Primary Brand Accent — Executive Logistics Orange */
+  --js-crimson: #ea580c;
+  --js-crimson-bright: #f97316;
+  --js-crimson-dark: #c2410c;
+  --js-crimson-glow: rgba(234, 88, 12, 0.34);
 
   /* Telemetry & Functional Accents */
   --js-emerald: #22c55e;
@@ -35,16 +34,16 @@
   --bg-light: var(--js-chalk);
   --text-primary: var(--js-chalk);
   --text-secondary: var(--js-chrome-300);
-  --text-muted: #78818f;
-  --text-dark: #0a0c10;
-  --text-dark-muted: #4b5563;
+  --text-muted: #8ca0b8;
+  --text-dark: #0f172a;
+  --text-dark-muted: #475569;
 
   /* Architectural Hairlines (Sharp 0px geometry) */
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-mid: rgba(255, 255, 255, 0.18);
-  --border-strong: rgba(255, 255, 255, 0.42);
-  --border-dark-subtle: rgba(10, 12, 16, 0.12);
-  --border-dark-strong: rgba(10, 12, 16, 0.32);
+  --border-subtle: rgba(226, 232, 240, 0.12);
+  --border-mid: rgba(226, 232, 240, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.45);
+  --border-dark-subtle: rgba(15, 23, 42, 0.12);
+  --border-dark-strong: rgba(15, 23, 42, 0.28);
 
   /* Typography */
   --font-display: 'Bebas Neue', 'Barlow Condensed', Impact, sans-serif;
@@ -74,8 +73,8 @@
   --radius-xs: 2px;
 
   /* Shadows & Depth */
-  --shadow-hud: 0 12px 34px rgba(0, 0, 0, 0.65);
-  --shadow-card: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --shadow-hud: 0 12px 34px rgba(7, 17, 32, 0.62);
+  --shadow-card: 0 24px 64px rgba(7, 17, 32, 0.52);
 
   /* Easing Curves */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);

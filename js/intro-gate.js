@@ -299,8 +299,8 @@ export function initIntroGate() {
 
     // Glowing crimson taillight trail behind trailer (-X)
     const tailGrad = ctx.createLinearGradient(-len * 0.5, 0, -len * 0.5 - 48, 0);
-    tailGrad.addColorStop(0, 'rgba(227, 24, 55, 0.55)');
-    tailGrad.addColorStop(1, 'rgba(227, 24, 55, 0)');
+    tailGrad.addColorStop(0, 'rgba(249, 115, 22, 0.55)');
+    tailGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
     ctx.fillStyle = tailGrad;
     ctx.fillRect(-len * 0.5 - 48, -w * 0.45, 48, w * 0.9);
 
@@ -310,7 +310,7 @@ export function initIntroGate() {
 
     // Signature JS Crimson Livery Stripe along trailer roof edges
     if (rig.isBranded) {
-      ctx.fillStyle = '#c8102e';
+      ctx.fillStyle = '#EA580C';
       ctx.fillRect(-len * 0.5 + 3, -w * 0.5, len - 6, 1.5);
       ctx.fillRect(-len * 0.5 + 3, w * 0.5 - 1.5, len - 6, 1.5);
     }
@@ -362,7 +362,7 @@ export function initIntroGate() {
 
     // Glowing wet-asphalt reflection underneath full 18-wheeler
     const underGrad = ctx.createLinearGradient(-340, 0, 125, 0);
-    underGrad.addColorStop(0, 'rgba(227, 24, 55, 0.25)');
+    underGrad.addColorStop(0, 'rgba(249, 115, 22, 0.25)');
     underGrad.addColorStop(0.7, 'rgba(15, 20, 30, 0.45)');
     underGrad.addColorStop(1, 'rgba(255, 240, 200, 0.32)');
     ctx.fillStyle = underGrad;
@@ -370,8 +370,8 @@ export function initIntroGate() {
 
     // Crimson taillight glow streak behind rear of 53' trailer (-330)
     const tailGlow = ctx.createLinearGradient(-330, -26, -455, -26);
-    tailGlow.addColorStop(0, 'rgba(227, 24, 55, 0.58)');
-    tailGlow.addColorStop(1, 'rgba(227, 24, 55, 0)');
+    tailGlow.addColorStop(0, 'rgba(249, 115, 22, 0.58)');
+    tailGlow.addColorStop(1, 'rgba(249, 115, 22, 0)');
     ctx.fillStyle = tailGlow;
     ctx.fillRect(-455, -36, 125, 22);
 
@@ -394,9 +394,9 @@ export function initIntroGate() {
     }
 
     // JS Signature Crimson + Obsidian Livery Band
-    ctx.fillStyle = '#c8102e';
+    ctx.fillStyle = '#EA580C';
     ctx.fillRect(-330, -48, 314, 11);
-    ctx.fillStyle = '#090c12';
+    ctx.fillStyle = '#0b192c';
     ctx.fillRect(-330, -37, 314, 6);
 
     // Crisp Brand Wordmark on 53' Trailer Side
@@ -407,14 +407,14 @@ export function initIntroGate() {
       ctx.fillStyle = '#0a0d14';
       ctx.font = '800 22px "Barlow Condensed", Impact, sans-serif';
       ctx.fillText('JS TRANSPORTATION', 78, -68);
-      ctx.fillStyle = '#c8102e';
+      ctx.fillStyle = '#EA580C';
       ctx.font = '700 8px monospace';
       ctx.fillText('KANSAS CITY · 48 STATES · EST. 2008', 78, -56);
     } else {
       ctx.fillStyle = '#0a0d14';
       ctx.font = '800 22px "Barlow Condensed", Impact, sans-serif';
       ctx.fillText('JS TRANSPORTATION', -285, -68);
-      ctx.fillStyle = '#c8102e';
+      ctx.fillStyle = '#EA580C';
       ctx.font = '700 8px monospace';
       ctx.fillText('KANSAS CITY · 48 STATES · EST. 2008', -285, -56);
     }
@@ -453,7 +453,7 @@ export function initIntroGate() {
     // Chrome + Crimson hood pinstripe
     ctx.fillStyle = '#e6edf7';
     ctx.fillRect(-10, -52, 118, 2);
-    ctx.fillStyle = '#c8102e';
+    ctx.fillStyle = '#EA580C';
     ctx.fillRect(-10, -49, 118, 3);
 
     // Tinted cab windshield + side window
@@ -555,9 +555,9 @@ export function initIntroGate() {
 
     // 1. High-speed crimson + white aerodynamic slipstream curtain trailing the rear bumper (blends wipe seam!)
     const wakeGrad = ctx.createLinearGradient(-330, 0, -430, 0);
-    wakeGrad.addColorStop(0, 'rgba(200, 16, 46, 0.48)');
-    wakeGrad.addColorStop(0.35, 'rgba(227, 24, 55, 0.16)');
-    wakeGrad.addColorStop(1, 'rgba(227, 24, 55, 0)');
+    wakeGrad.addColorStop(0, 'rgba(234, 88, 12, 0.48)');
+    wakeGrad.addColorStop(0.35, 'rgba(249, 115, 22, 0.16)');
+    wakeGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
     ctx.fillStyle = wakeGrad;
     ctx.fillRect(-430, -H / scale, 106, (H * 2) / scale);
 
@@ -609,9 +609,9 @@ export function initIntroGate() {
     }
 
     // Bold JS Crimson + Obsidian Livery Band
-    ctx.fillStyle = '#c8102e';
+    ctx.fillStyle = '#EA580C';
     ctx.fillRect(-330, -52, 316, 13);
-    ctx.fillStyle = '#090c12';
+    ctx.fillStyle = '#0b192c';
     ctx.fillRect(-330, -39, 316, 7);
 
     // Hexagonal JS Emblem on Trailer Front Quarter
@@ -626,10 +626,10 @@ export function initIntroGate() {
       else ctx.lineTo(hx, hy);
     }
     ctx.closePath();
-    ctx.fillStyle = '#090c12';
+    ctx.fillStyle = '#0b192c';
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = '#c8102e';
+    ctx.strokeStyle = '#EA580C';
     ctx.stroke();
     ctx.fillStyle = '#ffffff';
     ctx.font = '800 15px "Barlow Condensed", Impact, sans-serif';
@@ -639,10 +639,10 @@ export function initIntroGate() {
     ctx.restore();
 
     // Crisp Brand Wordmark & DOT Authority on Trailer Side
-    ctx.fillStyle = '#090c12';
+    ctx.fillStyle = '#0b192c';
     ctx.font = '800 25px "Barlow Condensed", Impact, sans-serif';
     ctx.fillText('JS TRANSPORTATION', -266, -77);
-    ctx.fillStyle = '#c8102e';
+    ctx.fillStyle = '#EA580C';
     ctx.font = '700 8.2px monospace';
     ctx.fillText('KANSAS CITY, KS  //  48 STATES  //  EST. 2008', -266, -63);
     ctx.fillStyle = '#ffffff';
@@ -651,7 +651,7 @@ export function initIntroGate() {
 
     // DOT Red/White Reflective Conspicuity Tape + Aero Skirt + Amber Markers + Red Tail LEDs
     for (let tx = -324; tx < -20; tx += 18) {
-      ctx.fillStyle = ((tx / 18) & 1) === 0 ? '#e31837' : '#ffffff';
+      ctx.fillStyle = ((tx / 18) & 1) === 0 ? '#F97316' : '#ffffff';
       ctx.fillRect(tx, -31, 11, 2.5);
     }
     ctx.fillStyle = '#0d1017';
@@ -681,7 +681,7 @@ export function initIntroGate() {
     ctx.fillRect(56, -68, 56, 44);
     ctx.fillStyle = '#eef4fb';
     ctx.fillRect(-10, -54, 120, 2.2);
-    ctx.fillStyle = '#c8102e';
+    ctx.fillStyle = '#EA580C';
     ctx.fillRect(-10, -51, 120, 3.5);
 
     // Tinted Cab Glass + Chrome Sun Visor + West Coast Mirror
@@ -776,7 +776,7 @@ export function initIntroGate() {
     const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.48, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
     bgGrad.addColorStop(0, '#0c111b');
     bgGrad.addColorStop(0.55, '#07090e');
-    bgGrad.addColorStop(1, '#030406');
+    bgGrad.addColorStop(1, '#071120');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
@@ -805,7 +805,7 @@ export function initIntroGate() {
       // Warm ambient highway corridor glow
       const glowGrad = ctx.createLinearGradient(0, -roadWidth * 1.4, 0, roadWidth * 1.4);
       glowGrad.addColorStop(0, 'rgba(245, 158, 11, 0)');
-      glowGrad.addColorStop(0.5, isMain ? 'rgba(200, 16, 46, 0.14)' : 'rgba(245, 158, 11, 0.10)');
+      glowGrad.addColorStop(0.5, isMain ? 'rgba(234, 88, 12, 0.14)' : 'rgba(245, 158, 11, 0.10)');
       glowGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
       ctx.fillStyle = glowGrad;
       ctx.fillRect(-span * 0.5, -roadWidth * 1.4, span, roadWidth * 2.8);
@@ -874,9 +874,9 @@ export function initIntroGate() {
     const groundY = H * (heroPassRig ? heroPassRig.yRatio : 0.76);
     const roadRibbon = ctx.createLinearGradient(0, groundY - 12, 0, groundY + 34);
     roadRibbon.addColorStop(0, 'rgba(255,255,255,0)');
-    roadRibbon.addColorStop(0.35, 'rgba(200, 16, 46, 0.14)');
+    roadRibbon.addColorStop(0.35, 'rgba(234, 88, 12, 0.14)');
     roadRibbon.addColorStop(0.42, 'rgba(255, 255, 255, 0.16)');
-    roadRibbon.addColorStop(1, 'rgba(4, 6, 10, 0)');
+    roadRibbon.addColorStop(1, 'rgba(11, 25, 44, 0)');
     ctx.fillStyle = roadRibbon;
     ctx.fillRect(0, groundY - 12, W, 46);
 
@@ -905,9 +905,9 @@ export function initIntroGate() {
 
     // 5. Dramatic radial cinema vignette focusing attention onto center JS brand & PRESS TO START
     const vig = ctx.createRadialGradient(W * 0.5, H * 0.46, Math.min(W, H) * 0.18, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
-    vig.addColorStop(0, 'rgba(4, 6, 10, 0.28)');
-    vig.addColorStop(0.65, 'rgba(4, 6, 10, 0.55)');
-    vig.addColorStop(1, 'rgba(3, 4, 6, 0.92)');
+    vig.addColorStop(0, 'rgba(11, 25, 44, 0.28)');
+    vig.addColorStop(0.65, 'rgba(11, 25, 44, 0.55)');
+    vig.addColorStop(1, 'rgba(7, 17, 32, 0.92)');
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
 

@@ -85,7 +85,7 @@ export class FreightCorridorScene {
     // Pulsing KC HQ Beacon Ring
     this.hqRing = new THREE.Mesh(
       new THREE.RingGeometry(0.22, 0.34, 32),
-      new THREE.MeshBasicMaterial({ color: 0xe31837, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+      new THREE.MeshBasicMaterial({ color: 0xf97316, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
     );
     this.hqRing.rotation.x = -Math.PI / 2;
     this.hqRing.position.set(kc.x, 0.08, kc.z);
@@ -94,7 +94,7 @@ export class FreightCorridorScene {
     HUBS.forEach((hub, idx) => {
       const node = new THREE.Mesh(
         new THREE.SphereGeometry(hub.primary ? 0.16 : 0.09, 16, 16),
-        new THREE.MeshBasicMaterial({ color: hub.primary ? 0xe31837 : 0xd8dce3 })
+        new THREE.MeshBasicMaterial({ color: hub.primary ? 0xf97316 : 0xd8dce3 })
       );
       node.position.set(hub.x, 0.12, hub.z);
       this.networkGroup.add(node);
@@ -109,7 +109,7 @@ export class FreightCorridorScene {
         const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
         const isCoreLane = idx <= 5;
         const lineMat = new THREE.LineBasicMaterial({
-          color: isCoreLane ? 0xc8102e : 0x5c687c,
+          color: isCoreLane ? 0xea580c : 0x5c687c,
           transparent: true,
           opacity: isCoreLane ? 0.82 : 0.42,
         });

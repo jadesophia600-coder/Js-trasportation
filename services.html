@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#07080a" />
+  <meta name="theme-color" content="#0b192c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Transportation Services | JS Transportation — Dry Van, Reefer, FTL &amp; Dedicated</title>
@@ -72,10 +72,10 @@
           <div id="servicesRigCanvas" style="width:100%;height:100%"></div>
           <div class="canvas-feature-overlay">
             <button type="button" class="hero-cam-btn is-active" data-insp-trailer="dryvan" style="background:var(--js-crimson);color:#fff">53' Dry Van Mode</button>
-            <button type="button" class="hero-cam-btn" data-insp-trailer="reefer" style="background:rgba(7,8,10,0.88);border-color:var(--border-mid)">53' Reefer Unit (-10°F–+65°F)</button>
-            <button type="button" class="hero-cam-btn" data-insp-cam="profile" style="background:rgba(7,8,10,0.88);border-color:var(--border-mid)">Full Profile</button>
-            <button type="button" class="hero-cam-btn" data-insp-cam="cab" style="background:rgba(7,8,10,0.88);border-color:var(--border-mid)">Tractor Cab</button>
-            <button type="button" class="hero-cam-btn" data-insp-cam="hero" style="background:rgba(7,8,10,0.88);border-color:var(--border-mid)">Front 3/4</button>
+            <button type="button" class="hero-cam-btn" data-insp-trailer="reefer" style="background:rgba(11, 25, 44,0.88);border-color:var(--border-mid)">53' Reefer Unit (-10°F–+65°F)</button>
+            <button type="button" class="hero-cam-btn" data-insp-cam="profile" style="background:rgba(11, 25, 44,0.88);border-color:var(--border-mid)">Full Profile</button>
+            <button type="button" class="hero-cam-btn" data-insp-cam="cab" style="background:rgba(11, 25, 44,0.88);border-color:var(--border-mid)">Tractor Cab</button>
+            <button type="button" class="hero-cam-btn" data-insp-cam="hero" style="background:rgba(11, 25, 44,0.88);border-color:var(--border-mid)">Front 3/4</button>
           </div>
         </div>
       </div>
@@ -347,7 +347,7 @@
     document.querySelectorAll('[data-insp-trailer]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('[data-insp-trailer]').forEach((b) => {
-          b.style.background = 'rgba(7,8,10,0.88)';
+          b.style.background = 'rgba(11, 25, 44,0.88)';
           b.style.color = '#a8b0bc';
         });
         btn.style.background = 'var(--js-crimson)';

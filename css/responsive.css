@@ -8,7 +8,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  -webkit-tap-highlight-color: rgba(200, 16, 46, 0.28);
+  -webkit-tap-highlight-color: rgba(234, 88, 12, 0.28);
 }
 
 a,
@@ -96,7 +96,7 @@ label {
     background: var(--border-mid);
     border-top: 1px solid var(--border-mid);
     padding-bottom: env(safe-area-inset-bottom);
-    background-color: rgba(7, 8, 10, 0.96);
+    background-color: rgba(11, 25, 44, 0.96);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     transform: translateY(110%);
@@ -115,7 +115,7 @@ label {
     gap: 3px;
     min-height: 54px;
     padding: 8px 6px;
-    background: rgba(11, 13, 17, 0.96);
+    background: rgba(17, 34, 58, 0.96);
     color: var(--js-chrome-100);
     font-family: var(--font-mono);
     font-size: 0.62rem;
@@ -296,7 +296,7 @@ label {
 
   .hero__vignette {
     background:
-      linear-gradient(180deg, rgba(5, 7, 11, 0.54) 0%, rgba(5, 7, 11, 0.02) 15%, rgba(5, 7, 11, 0.05) 42%, rgba(5, 7, 11, 0.84) 55%, rgba(5, 7, 11, 0.97) 100%);
+      linear-gradient(180deg, rgba(11, 25, 44, 0.54) 0%, rgba(11, 25, 44, 0.02) 15%, rgba(11, 25, 44, 0.05) 42%, rgba(11, 25, 44, 0.84) 55%, rgba(11, 25, 44, 0.97) 100%);
   }
 
   .hero__container {

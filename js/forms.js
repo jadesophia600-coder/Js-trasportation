@@ -59,7 +59,7 @@ function validateForm(form) {
       if (fieldWrap) {
         fieldWrap.classList.add('has-error');
         if (fieldWrap.classList.contains('consent-box')) {
-          fieldWrap.style.borderColor = '#e31837';
+          fieldWrap.style.borderColor = '#F97316';
         }
       }
     } else if (fieldWrap?.classList.contains('consent-box')) {
