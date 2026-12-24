@@ -831,9 +831,20 @@
         <!-- Editorial Visual Proof + Official NMSDC MBE Certification -->
         <div class="why-visual-banner reveal-up">
           <div class="why-banner-photo">
-            <img src="assets/images/service-fleet.jpg"
-              alt="JS Transportation fleet lined up ready for overnight Midwest and East Coast dispatch"
-              loading="lazy" />
+            <video
+              class="why-banner-video"
+              id="whyFleetVideo"
+              autoplay
+              muted
+              loop
+              playsinline
+              webkit-playsinline
+              preload="auto"
+              poster="assets/images/service-fleet.jpg"
+              aria-label="JS Transportation fleet cruising on the highway"
+            >
+              <source src="assets/video/hero-truck.mp4" type="video/mp4" />
+            </video>
           </div>
 
           <div class="why-mbe-box">
@@ -1084,30 +1095,36 @@
     initShell('home');
     initMotion();
 
-    // Resilient full-bleed Hero background video controller (Chrome, Safari, iOS Low Power Mode safe)
+    // Resilient autoplay controller for Hero & Why-JS Fleet background videos (Chrome, Safari, iOS safe)
     const heroSection = document.getElementById('heroSection');
     const heroVideo = document.getElementById('heroTruckVideo');
+    const fleetVideo = document.getElementById('whyFleetVideo');
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const allVideos = [heroVideo, fleetVideo].filter(Boolean);
 
     if (heroVideo && heroSection) {
       const markReady = () => heroSection.classList.add('is-video-ready');
-      heroVideo.muted = true;
-      heroVideo.defaultMuted = true;
-      heroVideo.playsInline = true;
-
       if (heroVideo.readyState >= 2) markReady();
       heroVideo.addEventListener('loadeddata', markReady, { once: true });
       heroVideo.addEventListener('playing', markReady, { once: true });
+    }
+
+    if (allVideos.length) {
+      allVideos.forEach((v) => {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+      });
 
       const ensurePlay = () => {
-        if (reducedMotion) {
-          heroVideo.pause();
-          return;
-        }
-        const p = heroVideo.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {});
-        }
+        allVideos.forEach((v) => {
+          if (reducedMotion) {
+            v.pause();
+            return;
+          }
+          const p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        });
       };
 
       ensurePlay();
