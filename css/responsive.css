@@ -404,6 +404,46 @@ label {
     letter-spacing: 0.12em;
   }
 
+  /* Zero Horizontal Overflow Protection Across All Mobile Subpages */
+  .page-hero,
+  .page-hero__bg,
+  section {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .page-hero__bg img {
+    transform: none;
+  }
+
+  .story-year-stamp {
+    left: 10px;
+    bottom: 10px;
+    font-size: 1.45rem;
+    padding: 8px 12px;
+  }
+
+  .story-meta-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .path-card__badge {
+    position: static;
+    display: inline-block;
+    align-self: flex-start;
+    margin-bottom: -4px;
+    font-size: 0.56rem;
+    padding: 3px 8px;
+  }
+
+  .data-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   /* Subpage Hero on Phones */
   .page-hero {
     min-height: 46vh;

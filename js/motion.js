@@ -63,20 +63,29 @@ export function initMotion({ truckScene = null } = {}) {
       });
     }
 
-    // Scroll reveal blocks
-    gsap.utils.toArray('.reveal-up').forEach((el) => {
-      gsap.from(el, {
-        y: 36,
-        opacity: 0,
-        duration: 0.85,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
-          once: true,
-        },
+    // Scroll reveal blocks (on mobile phones, keep full opacity so dynamic toolbars never leave sections faded!)
+    const isMobileViewport = window.innerWidth <= 768;
+    if (!isMobileViewport) {
+      gsap.utils.toArray('.reveal-up').forEach((el) => {
+        gsap.from(el, {
+          y: 32,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true,
+          },
+        });
       });
-    });
+    }
+
+    // Recalculate ScrollTrigger cleanly after intro dismissal, load, or phone orientation changes
+    const refreshST = () => ScrollTrigger.refresh();
+    window.addEventListener('js-intro-dismissed', refreshST);
+    window.addEventListener('load', refreshST);
+    window.addEventListener('orientationchange', () => setTimeout(refreshST, 250));
 
     // 3D Depth Parallax Layers on Story Visuals
     document.querySelectorAll('[data-parallax-depth]').forEach((el) => {

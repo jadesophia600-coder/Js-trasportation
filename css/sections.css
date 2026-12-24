@@ -2518,6 +2518,10 @@ html.intro-locked body {
 .js-intro-gate {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
   z-index: 9995;
   background: transparent;
   display: flex;
@@ -2525,10 +2529,12 @@ html.intro-locked body {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   opacity: 1;
   visibility: visible;
+  overflow: hidden;
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 

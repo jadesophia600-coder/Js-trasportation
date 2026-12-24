@@ -121,7 +121,8 @@ export function initIntroGate() {
     gate.classList.add('is-launching');
     if (statusEl) statusEl.textContent = 'DISPATCH ENGAGED · ROLLING OUT';
 
-    const delay = immediate || reducedMotion ? 220 : 1900;
+    const durationMs = W < 640 ? 1320 : 1680;
+    const delay = immediate || reducedMotion ? 180 : durationMs + 60;
     setTimeout(() => {
       disposed = true;
       if (rafId) cancelAnimationFrame(rafId);
@@ -130,24 +131,47 @@ export function initIntroGate() {
       document.documentElement.classList.remove('intro-locked');
       window.removeEventListener('resize', resize);
       window.removeEventListener('keydown', onKeyDown);
+      // Ensure GSAP ScrollTrigger & layout recalculate cleanly once scroll unlocks
+      window.dispatchEvent(new CustomEvent('js-intro-dismissed'));
+      if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
+        window.ScrollTrigger.refresh();
+      }
     }, delay);
   }
 
-  startBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    triggerStart(false);
-  });
+  // Responsive instant tap handler for mobile touchscreens (iOS Safari / Android Chrome) + desktop click
+  let touchStartPt = null;
+  function bindInstantActivate(el, immediate = false) {
+    if (!el) return;
+    el.addEventListener('pointerdown', (e) => {
+      touchStartPt = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    el.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'touch') return;
+      if (touchStartPt && Math.hypot(e.clientX - touchStartPt.x, e.clientY - touchStartPt.y) < 18) {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerStart(immediate);
+      }
+    });
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerStart(immediate);
+    });
+  }
 
-  skipBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    triggerStart(true);
-  });
+  bindInstantActivate(startBtn, false);
+  bindInstantActivate(skipBtn, true);
 
-  // Clicking anywhere on the intro stage also starts the experience cleanly
+  // Tapping or clicking anywhere on the intro stage also starts cleanly
   gate.addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
     triggerStart(false);
   });
+  gate.addEventListener('touchend', (e) => {
+    if (e.target.closest('button')) return;
+    triggerStart(false);
+  }, { passive: true });
 
   const onKeyDown = (e) => {
     if (launched) return;
@@ -495,27 +519,25 @@ export function initIntroGate() {
 
   // Draw the HUGE cinematic Transition 18-Wheeler & 53' JS Trailer that physically pulls open the website!
   function drawTransitionCarrierTruck(progress, elapsed) {
-    // Ease curve: strong torque launch from left, blasting fast across the viewport to the right
-    const ease = progress < 0.5
-      ? 2 * progress * progress
-      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+    // Fast-response torque launch so the truck & website reveal begin moving immediately on tap!
+    const ease = 1 - Math.pow(1 - progress, 2.35);
 
     const scale = W < 640
-      ? Math.max(1.25, H / 430)
-      : Math.max(1.85, Math.min(2.75, H / 340));
+      ? Math.max(0.76, Math.min(1.05, W / 390))
+      : Math.max(1.75, Math.min(2.55, H / 360));
 
     // Trailer local span is [-330 .. +120] => total length 450 * scale
     const trailerRearLocal = -330;
     const truckNoseLocal = 120;
     const totalSpanPx = (truckNoseLocal - trailerRearLocal) * scale;
 
-    // Move truck from completely off-left (nose entering x = -40) to completely off-right (rear exiting x = W + 90)
-    const startCenterX = -truckNoseLocal * scale - 30;
-    const endCenterX = W - trailerRearLocal * scale + 90;
+    // Start with front cab already bursting onto the left edge so movement is immediate on mobile & desktop
+    const startCenterX = -truckNoseLocal * scale + 35;
+    const endCenterX = W - trailerRearLocal * scale + 60;
     const truckX = startCenterX + (endCenterX - startCenterX) * ease;
 
     // The exact vertical reveal seam follows right behind the trailer's rear tail-lights!
-    const revealX = Math.max(0, Math.min(W + 40, truckX + trailerRearLocal * scale + 18 * scale));
+    const revealX = Math.max(0, Math.min(W + 40, truckX + trailerRearLocal * scale + 24 * scale));
 
     return { truckX, scale, revealX, totalSpanPx };
   }
@@ -731,7 +753,8 @@ export function initIntroGate() {
     const dt = Math.min((now - prevTs) / 1000, 0.05);
     prevTs = now;
     const elapsed = (now - startTs) / 1000;
-    const launchProgress = launched ? Math.min(1, (now - launchTime) / 1820) : 0;
+    const wipeDuration = W < 640 ? 1280 : 1640;
+    const launchProgress = launched ? Math.min(1, (now - launchTime) / wipeDuration) : 0;
     const speedBoost = launched ? 1 + launchProgress * 3.2 : 1;
 
     // Clear entire canvas so area behind the passing transition truck reveals the REAL website underneath!
