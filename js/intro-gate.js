@@ -119,9 +119,9 @@ export function initIntroGate() {
     if (!immediate) playLaunchAudio();
 
     gate.classList.add('is-launching');
-    if (statusEl) statusEl.textContent = 'DISPATCH ENGAGED · ENTERING CORRIDOR';
+    if (statusEl) statusEl.textContent = 'DISPATCH ENGAGED · ROLLING OUT';
 
-    const delay = immediate || reducedMotion ? 220 : 880;
+    const delay = immediate || reducedMotion ? 220 : 1900;
     setTimeout(() => {
       disposed = true;
       if (rafId) cancelAnimationFrame(rafId);
@@ -493,6 +493,235 @@ export function initIntroGate() {
     ctx.restore();
   }
 
+  // Draw the HUGE cinematic Transition 18-Wheeler & 53' JS Trailer that physically pulls open the website!
+  function drawTransitionCarrierTruck(progress, elapsed) {
+    // Ease curve: strong torque launch from left, blasting fast across the viewport to the right
+    const ease = progress < 0.5
+      ? 2 * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+    const scale = W < 640
+      ? Math.max(1.25, H / 430)
+      : Math.max(1.85, Math.min(2.75, H / 340));
+
+    // Trailer local span is [-330 .. +120] => total length 450 * scale
+    const trailerRearLocal = -330;
+    const truckNoseLocal = 120;
+    const totalSpanPx = (truckNoseLocal - trailerRearLocal) * scale;
+
+    // Move truck from completely off-left (nose entering x = -40) to completely off-right (rear exiting x = W + 90)
+    const startCenterX = -truckNoseLocal * scale - 30;
+    const endCenterX = W - trailerRearLocal * scale + 90;
+    const truckX = startCenterX + (endCenterX - startCenterX) * ease;
+
+    // The exact vertical reveal seam follows right behind the trailer's rear tail-lights!
+    const revealX = Math.max(0, Math.min(W + 40, truckX + trailerRearLocal * scale + 18 * scale));
+
+    return { truckX, scale, revealX, totalSpanPx };
+  }
+
+  function paintTransitionTruckSprite(truckX, scale, elapsed) {
+    const groundY = H * 0.67;
+
+    ctx.save();
+    ctx.translate(truckX, groundY);
+    ctx.scale(scale, scale);
+
+    // Subtle heavy-torque diesel engine vibration
+    const rumble = Math.sin(elapsed * 42) * 0.45;
+    ctx.translate(0, rumble);
+
+    // 1. High-speed crimson + white aerodynamic slipstream curtain trailing the rear bumper (blends wipe seam!)
+    const wakeGrad = ctx.createLinearGradient(-330, 0, -430, 0);
+    wakeGrad.addColorStop(0, 'rgba(200, 16, 46, 0.48)');
+    wakeGrad.addColorStop(0.35, 'rgba(227, 24, 55, 0.16)');
+    wakeGrad.addColorStop(1, 'rgba(227, 24, 55, 0)');
+    ctx.fillStyle = wakeGrad;
+    ctx.fillRect(-430, -H / scale, 106, (H * 2) / scale);
+
+    // Horizontal wind-speed streaks trailing off top & bottom of 53' trailer
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    [-108, -94, -52, -24, -10].forEach((sy, idx) => {
+      const len = 65 + (idx % 3) * 35;
+      ctx.fillRect(-330 - len, sy, len, 1.3);
+    });
+
+    // 2. Massive blazing twin LED headlight beams slicing far ahead into the intro sky (+X)
+    const beamX = 114;
+    const beamGrad = ctx.createLinearGradient(beamX, -32, beamX + 260, -24);
+    beamGrad.addColorStop(0, 'rgba(255, 252, 238, 0.72)');
+    beamGrad.addColorStop(0.35, 'rgba(205, 226, 255, 0.24)');
+    beamGrad.addColorStop(1, 'rgba(205, 226, 255, 0)');
+    ctx.fillStyle = beamGrad;
+    ctx.beginPath();
+    ctx.moveTo(beamX, -38);
+    ctx.lineTo(beamX + 260, -96);
+    ctx.lineTo(beamX + 260, 28);
+    ctx.lineTo(beamX, -14);
+    ctx.closePath();
+    ctx.fill();
+
+    // Dark grounded shadow under entire 18-wheeler
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+    ctx.fillRect(-335, -3, 460, 11);
+
+    // 3. GIANT 53-FOOT JS TRANSPORTATION TRAILER (-330 to -14)
+    const tGrad = ctx.createLinearGradient(0, -114, 0, -24);
+    tGrad.addColorStop(0, '#eef2f7');
+    tGrad.addColorStop(0.55, '#d5dde8');
+    tGrad.addColorStop(1, '#aeb8c7');
+    ctx.fillStyle = tGrad;
+    ctx.fillRect(-330, -114, 316, 90);
+
+    // Aluminum top/bottom rub rails & panel ribs
+    ctx.fillStyle = '#9aa4b4';
+    ctx.fillRect(-330, -114, 316, 4);
+    ctx.fillRect(-330, -28, 316, 4);
+    ctx.strokeStyle = 'rgba(10, 14, 22, 0.08)';
+    ctx.lineWidth = 1;
+    for (let px = -316; px < -18; px += 16) {
+      ctx.beginPath();
+      ctx.moveTo(px, -114);
+      ctx.lineTo(px, -24);
+      ctx.stroke();
+    }
+
+    // Bold JS Crimson + Obsidian Livery Band
+    ctx.fillStyle = '#c8102e';
+    ctx.fillRect(-330, -52, 316, 13);
+    ctx.fillStyle = '#090c12';
+    ctx.fillRect(-330, -39, 316, 7);
+
+    // Hexagonal JS Emblem on Trailer Front Quarter
+    ctx.save();
+    ctx.translate(-292, -80);
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i - Math.PI / 6;
+      const hx = Math.cos(a) * 16;
+      const hy = Math.sin(a) * 16;
+      if (i === 0) ctx.moveTo(hx, hy);
+      else ctx.lineTo(hx, hy);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#090c12';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#c8102e';
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 15px "Barlow Condensed", Impact, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('JS', 0, 1);
+    ctx.restore();
+
+    // Crisp Brand Wordmark & DOT Authority on Trailer Side
+    ctx.fillStyle = '#090c12';
+    ctx.font = '800 25px "Barlow Condensed", Impact, sans-serif';
+    ctx.fillText('JS TRANSPORTATION', -266, -77);
+    ctx.fillStyle = '#c8102e';
+    ctx.font = '700 8.2px monospace';
+    ctx.fillText('KANSAS CITY, KS  //  48 STATES  //  EST. 2008', -266, -63);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 6.8px monospace';
+    ctx.fillText('USDOT 1721987  •  MC 633631  •  (913) 422-6657', -266, -43.5);
+
+    // DOT Red/White Reflective Conspicuity Tape + Aero Skirt + Amber Markers + Red Tail LEDs
+    for (let tx = -324; tx < -20; tx += 18) {
+      ctx.fillStyle = ((tx / 18) & 1) === 0 ? '#e31837' : '#ffffff';
+      ctx.fillRect(tx, -31, 11, 2.5);
+    }
+    ctx.fillStyle = '#0d1017';
+    ctx.fillRect(-252, -24, 170, 14);
+    ctx.fillStyle = '#ffb020';
+    [-324, -176, -24].forEach((mx) => ctx.fillRect(mx, -26, 4.5, 2.5));
+    ctx.fillStyle = '#ff223c';
+    ctx.fillRect(-333, -36, 4, 9);
+
+    // 4. GIANT CLASS-8 PETERBILT LONG-NOSE TRACTOR (-12 to +120)
+    ctx.fillStyle = '#0c0f16';
+    ctx.fillRect(-44, -22, 160, 10);
+
+    // Sleeper Cab + Curved Aero Fairing
+    ctx.fillStyle = '#111620';
+    ctx.beginPath();
+    ctx.moveTo(-12, -24);
+    ctx.lineTo(-12, -112);
+    ctx.quadraticCurveTo(20, -108, 50, -86);
+    ctx.lineTo(56, -86);
+    ctx.lineTo(56, -24);
+    ctx.closePath();
+    ctx.fill();
+
+    // Sculpted Long Hood + Wheel Arch
+    ctx.fillStyle = '#0d111a';
+    ctx.fillRect(56, -68, 56, 44);
+    ctx.fillStyle = '#eef4fb';
+    ctx.fillRect(-10, -54, 120, 2.2);
+    ctx.fillStyle = '#c8102e';
+    ctx.fillRect(-10, -51, 120, 3.5);
+
+    // Tinted Cab Glass + Chrome Sun Visor + West Coast Mirror
+    ctx.fillStyle = '#1c2b44';
+    ctx.fillRect(28, -80, 24, 20);
+    ctx.fillStyle = '#e5edf7';
+    ctx.fillRect(48, -85, 11, 4.5);
+    ctx.fillRect(49, -76, 2.5, 16);
+
+    // Tall Polished Chrome Exhaust Stack + Miter Tip
+    ctx.fillStyle = '#f1f5f9';
+    ctx.fillRect(20, -124, 5, 98);
+    ctx.fillRect(18, -128, 5.5, 4.5);
+
+    // Polished Cylindrical Aluminum Fuel Tank + Straps
+    const tankGrad = ctx.createLinearGradient(0, -26, 0, -9);
+    tankGrad.addColorStop(0, '#f4f7fb');
+    tankGrad.addColorStop(0.5, '#9aa5b6');
+    tankGrad.addColorStop(1, '#3f4756');
+    ctx.fillStyle = tankGrad;
+    ctx.fillRect(14, -26, 50, 15);
+    ctx.fillStyle = '#ffffff';
+    [22, 40, 56].forEach((sx) => ctx.fillRect(sx, -26, 2, 15));
+
+    // Iconic Chrome Grille + Heavy Front Bumper + Blazing LED Headlight
+    ctx.fillStyle = '#f4f7fb';
+    ctx.fillRect(110, -70, 7, 46);
+    ctx.fillRect(108, -24, 15, 13);
+    ctx.fillStyle = '#fff9e6';
+    ctx.fillRect(113, -36, 6, 7);
+    ctx.fillStyle = '#ffb020';
+    ctx.fillRect(50, -88, 6, 3);
+
+    // High-Speed Spinning Polished Silver Alcoa Wheels
+    const wheelXs = [-306, -278, -36, -8, 92];
+    const spin = elapsed * 36;
+    wheelXs.forEach((wx) => {
+      ctx.save();
+      ctx.translate(wx, -11);
+      ctx.beginPath();
+      ctx.arc(0, 0, 13, 0, Math.PI * 2);
+      ctx.fillStyle = '#0c0e13';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, 7.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#e5ecf5';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = '#1f2937';
+      ctx.fill();
+      ctx.fillStyle = '#1f2937';
+      for (let k = 0; k < 6; k++) {
+        const a = spin + (k / 6) * Math.PI * 2;
+        ctx.fillRect(Math.cos(a) * 5 - 0.9, Math.sin(a) * 5 - 0.9, 1.8, 1.8);
+      }
+      ctx.restore();
+    });
+
+    ctx.restore();
+  }
+
   let prevTs = performance.now();
 
   function render(now) {
@@ -502,7 +731,23 @@ export function initIntroGate() {
     const dt = Math.min((now - prevTs) / 1000, 0.05);
     prevTs = now;
     const elapsed = (now - startTs) / 1000;
-    const speedBoost = launched ? 1 + Math.min(3.5, ((now - launchTime) / 1000) * 5.2) : 1;
+    const launchProgress = launched ? Math.min(1, (now - launchTime) / 1820) : 0;
+    const speedBoost = launched ? 1 + launchProgress * 3.2 : 1;
+
+    // Clear entire canvas so area behind the passing transition truck reveals the REAL website underneath!
+    ctx.clearRect(0, 0, W, H);
+
+    // Compute live truck-wipe reveal boundary when PRESS TO START has been clicked
+    const transitionState = launched && !reducedMotion
+      ? drawTransitionCarrierTruck(launchProgress, elapsed)
+      : null;
+    const revealX = transitionState ? transitionState.revealX : 0;
+
+    // Clip the midnight aerial intro backdrop to [revealX .. W] so everything behind the truck shows the live site!
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(revealX, 0, Math.max(0, W - revealX), H);
+    ctx.clip();
 
     // 1. Deep midnight obsidian sky-to-asphalt backdrop
     const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.48, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
@@ -642,6 +887,14 @@ export function initIntroGate() {
     vig.addColorStop(1, 'rgba(3, 4, 6, 0.92)');
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
+
+    // End intro backdrop clip
+    ctx.restore();
+
+    // 6. On PRESS TO START: render the GIANT 18-Wheeler & 53' JS Trailer roaring across the wipe seam!
+    if (transitionState) {
+      paintTransitionTruckSprite(transitionState.truckX, transitionState.scale, elapsed);
+    }
   }
 
   resize();

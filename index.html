@@ -100,12 +100,16 @@
       <button type="button" class="js-intro-gate__ctrl" id="jsIntroSound" aria-pressed="true">SOUND: ON</button>
     </div>
   </div>
-  <!-- Instant skip failsafe for ?skipIntro=1 before modules load -->
+  <!-- Instant intro gate boot (zero wait on external CDN scripts) -->
   <script>
     if (window.location.search.indexOf('skipIntro') !== -1) {
       var g = document.getElementById('jsIntroGate');
       if (g) g.classList.add('is-dismissed');
     }
+  </script>
+  <script type="module">
+    import { initIntroGate } from './js/intro-gate.js';
+    initIntroGate();
   </script>
 
   <!-- Shared Tactical 3-Column HUD Header -->
@@ -1060,12 +1064,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
   <script type="module">
-    import { initIntroGate } from './js/intro-gate.js';
     import { initShell } from './js/shell.js';
     import { initMotion } from './js/motion.js';
-
-    // Initialize interactive semi-truck pass-by "PRESS TO START" intro gate
-    initIntroGate();
 
     // Always initialize navigation, footer, and page motion immediately (independent of 3D CDN)
     initShell('home');

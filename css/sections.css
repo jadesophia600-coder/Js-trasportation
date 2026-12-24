@@ -2519,7 +2519,7 @@ html.intro-locked body {
   position: fixed;
   inset: 0;
   z-index: 9995;
-  background: #030406;
+  background: transparent;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2529,7 +2529,7 @@ html.intro-locked body {
   -webkit-user-select: none;
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.85s var(--ease-expo), visibility 0.85s var(--ease-expo);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
 .js-intro-gate.is-launching {
@@ -2538,20 +2538,18 @@ html.intro-locked body {
 
 .js-intro-gate.is-launching .js-intro-gate__center {
   opacity: 0;
-  transform: scale(1.07);
+  transform: scale(0.96);
+  transition: opacity 0.26s ease, transform 0.32s var(--ease-expo);
 }
 
 .js-intro-gate.is-launching .js-intro-gate__bar--top {
   transform: translateY(-105%);
+  transition: transform 0.75s var(--ease-expo) 0.55s;
 }
 
 .js-intro-gate.is-launching .js-intro-gate__bar--bottom {
   transform: translateY(105%);
-}
-
-.js-intro-gate.is-launching .js-intro-gate__canvas {
-  opacity: 0;
-  transform: scale(1.06);
+  transition: transform 0.75s var(--ease-expo) 0.55s;
 }
 
 .js-intro-gate.is-dismissed {
