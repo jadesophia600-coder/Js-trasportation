@@ -210,14 +210,14 @@ function initDocumentSwitcher() {
   const DOCS = {
     pod: {
       title: 'POD — Proof of Delivery',
-      id: 'pod_jst_hershey_2025_001',
+      id: 'pod_1776795596434',
       badge: 'SIGNED & VERIFIED',
       rows: [
-        ['Shipper / Load', 'Load #Hershey · Midwest–East'],
-        ['Origin', 'Edwardsville, KS (KC HQ)'],
+        ['Shipper / Load', 'Load #Hershey Load · Hershey Foods Corp'],
+        ['Origin', 'Edwardsville, KS (Kansas City HQ)'],
         ['Destination', 'Hershey, PA'],
-        ['Delivery Status', 'On-Time Confirmed'],
-        ['Document Access', 'Instant Digital Download'],
+        ['Delivered', 'May 30, 2025 · 11:32 PM EST'],
+        ['Bill of Lading', 'bol_jst_hershey_2025_001 · Verified'],
       ],
     },
     bol: {

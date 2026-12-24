@@ -1,12 +1,14 @@
 /**
  * JS TRANSPORTATION — CENTRAL VERIFIED BUSINESS & INTEGRATION CONFIG
- * All business facts verified from https://jstranskc.com
+ * All business facts, metrics, partner brands, and legal details verified from https://jstranskc.com
  */
 
 export const JS_CONFIG = {
   company: {
     name: 'JS Transportation',
+    legalName: 'JS Transportation LLC',
     tagline: 'Visibility. Reliability. Trust.',
+    motto: 'Old School Trucking. Built By Drivers. Proven By Miles.',
     foundedYear: 2008,
     headquarters: {
       street: '9327 Woodend Rd',
@@ -34,34 +36,61 @@ export const JS_CONFIG = {
       facebook: 'https://www.facebook.com/JSTKC2008/',
       linkedin: 'https://www.linkedin.com/company/jstranskc/',
     },
-    privacyUrl: 'https://jstranskc.com/privacy-policy/',
+    privacyUrl: 'privacy.html',
   },
 
   /**
-   * Verified company statistics (strictly matching original website & brief)
+   * Verified company statistics (strictly matching https://jstranskc.com)
    */
   stats: [
     { value: 17, suffix: '+', label: 'Years in Operation', detail: 'Family-owned since 2008' },
     { value: 48, suffix: '', label: 'States Covered', detail: 'Nationwide OTR reach' },
     { value: 40, suffix: '+', label: 'Trucks', detail: 'Modern asset-based fleet' },
     { value: 75, suffix: '+', label: 'Trailers', detail: '53ft Dry Van & Reefer' },
-    { value: 40, suffix: '+', label: 'Drivers', detail: 'Experienced professionals' },
-    { value: 100, suffix: 'M+', label: 'Miles Driven', detail: 'Proven across America' },
+    { value: 40, suffix: '+', label: 'Drivers', detail: '90% driver retention' },
+    { value: 100, suffix: 'M+', label: 'Miles Driven', detail: '4M+ miles hauled yearly · 98% on-time' },
+  ],
+
+  /**
+   * Verified enterprise shipper & partner brand logos featured on jstranskc.com
+   */
+  partners: [
+    { name: 'FedEx', logo: 'assets/images/partners/logo-fedex.svg' },
+    { name: 'Ford', logo: 'assets/images/partners/logo-ford.svg' },
+    { name: 'General Mills', logo: 'assets/images/partners/logo-general-mills.svg' },
+    { name: 'Georgia-Pacific', logo: 'assets/images/partners/logo-georgia-pacific.svg' },
+    { name: 'Goodyear', logo: 'assets/images/partners/logo-goodyear.svg' },
+    { name: 'Grainger', logo: 'assets/images/partners/logo-grainger.svg' },
+    { name: 'Haribo', logo: 'assets/images/partners/logo-haribo.svg' },
+    { name: 'Whirlpool', logo: 'assets/images/partners/logo-whirlpool.svg' },
+    { name: 'Volvo', logo: 'assets/images/partners/logo-volvo.svg' },
+    { name: 'Unilever', logo: 'assets/images/partners/logo-unilever.svg' },
+    { name: 'Ulta Beauty', logo: 'assets/images/partners/logo-ulta.svg' },
+    { name: 'Alcon', logo: 'assets/images/partners/logo-alcon.svg' },
+  ],
+
+  /**
+   * Verified core industries served on jstranskc.com
+   */
+  industries: [
+    'Animal Health',
+    'Food & Beverage',
+    'Retail Distribution',
+    'Refrigerated Freight',
+    'Manufacturing',
+    'Asset-Based 3PL',
   ],
 
   /**
    * External Integration Endpoints
    * Preserves original jstranskc.com submission architecture.
-   * To connect live production form delivery or CTL Dispatch tracking API:
-   *  - Set `mode: 'endpoint'` and supply your live WordPress/Webhook/Formspree URL.
-   *  - Never commit private API keys to client-side files; proxy authenticated calls server-side.
    */
   integrations: {
     forms: {
-      mode: 'hybrid', // 'hybrid' validates & attempts configured endpoint or confirms via structured mailto fallback
-      quoteEndpoint: '', // e.g. 'https://jstranskc.com/wp-json/jst/v1/quote' (original HTML posted to https://jstranskc.com/contact/)
-      contactEndpoint: '', // e.g. 'https://jstranskc.com/wp-json/jst/v1/contact'
-      driverEndpoint: '', // e.g. 'https://jstranskc.com/wp-json/jst/v1/driver-application'
+      mode: 'hybrid',
+      quoteEndpoint: '',
+      contactEndpoint: '',
+      driverEndpoint: '',
       recipientEmail: 'info@jstranskc.com',
     },
     tracking: {
@@ -72,7 +101,7 @@ export const JS_CONFIG = {
   },
 
   /**
-   * Primary Navigation Routes
+   * Primary Navigation Routes (matching jstranskc.com + Technology visibility portal)
    */
   nav: [
     { id: 'home', label: 'Home', href: 'index.html', hudName: 'HOME // KANSAS CITY HQ' },
@@ -80,6 +109,7 @@ export const JS_CONFIG = {
     { id: 'services', label: 'Services', href: 'services.html', hudName: 'SERVICES // 48 STATES' },
     { id: 'technology', label: 'Technology', href: 'technology.html', hudName: 'VISIBILITY // LIVE GPS' },
     { id: 'drive', label: 'Drive With Us', href: 'drive.html', hudName: 'RECRUITING // 3 PATHS' },
+    { id: 'blog', label: 'Blog', href: 'blog.html', hudName: 'INSIGHTS // KC FREIGHT' },
     { id: 'contact', label: 'Contact', href: 'contact.html', hudName: 'DISPATCH // 24/7 LIVE' },
   ],
 };

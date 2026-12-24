@@ -135,6 +135,86 @@
       </div>
     </section>
 
+    <!-- Corridor Lanes Strip (from jstranskc.com/drive-for-js) -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">KANSAS CITY HQ</span>
+        <span class="marquee-item">MIDWEST CORRIDOR</span>
+        <span class="marquee-item">NORTHEAST LANES</span>
+        <span class="marquee-item">SOUTHEAST FREIGHT</span>
+        <span class="marquee-item">EAST COAST DEDICATED</span>
+        <span class="marquee-item">REGIONAL &amp; 48-STATE OTR</span>
+        <span class="marquee-item">HOME WEEKLY · NO-TOUCH · DROP &amp; HOOK</span>
+        <span class="marquee-item">KANSAS CITY HQ</span>
+        <span class="marquee-item">MIDWEST CORRIDOR</span>
+        <span class="marquee-item">NORTHEAST LANES</span>
+        <span class="marquee-item">SOUTHEAST FREIGHT</span>
+        <span class="marquee-item">EAST COAST DEDICATED</span>
+        <span class="marquee-item">REGIONAL &amp; 48-STATE OTR</span>
+        <span class="marquee-item">HOME WEEKLY · NO-TOUCH · DROP &amp; HOOK</span>
+      </div>
+    </div>
+
+    <!-- Owner-Operator Program & 7 Advantages ("Talk To Mr. JS" — from jstranskc.com/owner-opeeators) -->
+    <section class="section section--elevated" id="owner-operators">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="t-eyebrow">OWNER OPERATORS · TALK TO MR. JS</span>
+            <h2 class="t-display-xl" style="margin-top:14px">
+              OWNER-OPERATOR <span class="t-crimson">ADVANTAGES.</span>
+            </h2>
+          </div>
+          <p class="section-header__lead">
+            At JS Transportation, we keep things simple, transparent, and driver-focused. Operate independently
+            while gaining steady repeat freight, back-office support, fuel discounts, and our in-house Kansas City shop.
+          </p>
+        </div>
+
+        <div class="oo-advantages-grid reveal-up">
+          <article class="oo-card">
+            <span class="oo-card__code">ADVANTAGE 01</span>
+            <h3 class="oo-card__title">Network Sourcing</h3>
+            <p class="oo-card__desc">Tap into our vetted network of reliable direct shipper partners across the Midwest and East Coast.</p>
+          </article>
+          <article class="oo-card">
+            <span class="oo-card__code">ADVANTAGE 02</span>
+            <h3 class="oo-card__title">Fuel Card Program with Discounts</h3>
+            <p class="oo-card__desc">Access fleet fuel cards with competitive pump discounts to lower operating costs and protect your bottom line.</p>
+          </article>
+          <article class="oo-card">
+            <span class="oo-card__code">ADVANTAGE 03</span>
+            <h3 class="oo-card__title">Consistent Miles &amp; Freight</h3>
+            <p class="oo-card__desc">Steady, repeat contract freight — not spot-market chaos — so you can plan your weeks and keep your wheels turning.</p>
+          </article>
+          <article class="oo-card">
+            <span class="oo-card__code">ADVANTAGE 04</span>
+            <h3 class="oo-card__title">Newer, Well-Maintained Trailers</h3>
+            <p class="oo-card__desc">Run with newer 53' dry van and reefer trailers to cut downtime, maintenance headaches, and roadside surprises.</p>
+          </article>
+          <article class="oo-card">
+            <span class="oo-card__code">ADVANTAGE 05</span>
+            <h3 class="oo-card__title">Documentation &amp; Compliance</h3>
+            <p class="oo-card__desc">Logs, paperwork, and DOT audits — we help keep everything clean and compliant so you focus on driving, not admin work.</p>
+          </article>
+          <article class="oo-card">
+            <span class="oo-card__code">ADVANTAGE 06</span>
+            <h3 class="oo-card__title">Safety &amp; Performance Incentives</h3>
+            <p class="oo-card__desc">Run safe, stay DOT compliant, and earn additional incentive pay through our driver performance programs.</p>
+          </article>
+          <article class="oo-card oo-card--featured">
+            <span class="oo-card__code">ADVANTAGE 07 // KANSAS CITY SHOP</span>
+            <h3 class="oo-card__title">In-House Maintenance Support</h3>
+            <p class="oo-card__desc">Direct access to our Edwardsville, KS in-house maintenance facility helps owner-operators save significantly on shop labor compared to outside repair centers — getting you back on the interstate faster.</p>
+            <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px">
+              <button type="button" class="btn btn--primary" data-select-driver-path="Owner Operator"><span>Apply As Owner Operator ↓</span></button>
+              <a href="tel:+19134226657" class="btn"><span>Talk To Mr. JS · (913) 422-6657</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Why Drivers Stay (Light Editorial Section) -->
     <section class="section section--light">
       <div class="container">
@@ -362,6 +442,52 @@
                 </div>
 
                 <div class="field field--full">
+                  <div class="conditional-block" id="ownerOperatorFields">
+                    <div class="t-mono" style="font-size:0.68rem;letter-spacing:0.14em;color:#fff;margin-bottom:14px">OWNER-OPERATOR EQUIPMENT &amp; HOME BASE DETAILS</div>
+                    <div class="form-grid">
+                      <div class="field">
+                        <label for="ooTruckType">Truck Type</label>
+                        <select id="ooTruckType" name="truck_type">
+                          <option value="">— Select —</option>
+                          <option value="Dry Van">Dry Van Tractor</option>
+                          <option value="Reefer">Reefer Tractor</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="ooTrailerType">Trailer Type</label>
+                        <select id="ooTrailerType" name="trailer_type">
+                          <option value="">— Select —</option>
+                          <option value="Dry Van">Dry Van</option>
+                          <option value="Reefer">Reefer</option>
+                          <option value="Power Only / Need JS Trailer">Power Only (Need JS Trailer)</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="ooTruckYear">Truck Year</label>
+                        <input type="text" id="ooTruckYear" name="truck_year" placeholder="e.g. 2022" />
+                      </div>
+                      <div class="field">
+                        <label for="ooStart">When Can You Start?</label>
+                        <select id="ooStart" name="start_availability">
+                          <option value="">— Select —</option>
+                          <option value="Immediately">Immediately</option>
+                          <option value="1-2 weeks">1–2 weeks</option>
+                          <option value="30+ days">30+ days</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="ooHomeBase">Home Base (City, State)</label>
+                        <input type="text" id="ooHomeBase" name="home_base" placeholder="e.g. Kansas City, KS" />
+                      </div>
+                      <div class="field">
+                        <label for="ooLanes">Preferred Lanes</label>
+                        <input type="text" id="ooLanes" name="preferred_lanes" placeholder="e.g. Midwest to East Coast" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field field--full">
                   <label for="drvNotes">Anything We Should Know?</label>
                   <textarea id="drvNotes" name="message" placeholder="Preferred lanes, home time needs, equipment preference, current situation..."></textarea>
                 </div>
@@ -370,9 +496,9 @@
                   <label class="consent-box">
                     <input type="checkbox" name="sms_consent" required />
                     <span>
-                      By submitting this form, I agree to JS Transportation's
-                      <a href="https://jstranskc.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-                      and SMS Terms of Service, and consent to receive SMS messages regarding recruiting and customer care.
+                      By checking this box, I agree to JS Transportation LLC's
+                      <a href="privacy.html" data-nav-transition>Privacy Policy and Terms &amp; Conditions</a>
+                      and consent to receive SMS messages regarding recruiting and customer care from JS Transportation.
                       Message frequency may vary and message &amp; data rates may apply. Reply STOP to opt out or HELP for more information.
                     </span>
                   </label>

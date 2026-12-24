@@ -21,7 +21,17 @@ export function initShell(activePageId = 'home') {
     JS_CONFIG.nav.find((n) => n.id === activePageId) ||
     (activePageId === 'quote'
       ? { id: 'quote', label: 'Request a Quote', hudName: 'CAPACITY // QUOTE DESK' }
-      : JS_CONFIG.nav[0]);
+      : activePageId === 'privacy'
+        ? { id: 'privacy', label: 'Privacy & Terms', hudName: 'LEGAL // PRIVACY & SMS' }
+        : JS_CONFIG.nav[0]);
+
+  if (!document.querySelector('link[rel="icon"]')) {
+    const fav = document.createElement('link');
+    fav.rel = 'icon';
+    fav.type = 'image/jpeg';
+    fav.href = 'assets/images/favicon.jpg';
+    document.head.appendChild(fav);
+  }
 
   injectSkipAndGrain();
   injectHeader(activePageId, activeRoute);
@@ -229,6 +239,8 @@ function injectFooter() {
             <li><a href="services.html" data-nav-transition>Transportation Services</a></li>
             <li><a href="technology.html" data-nav-transition>Technology &amp; Visibility</a></li>
             <li><a href="drive.html" data-nav-transition>Drive With Us</a></li>
+            <li><a href="drive.html#owner-operators" data-nav-transition>Owner Operators</a></li>
+            <li><a href="blog.html" data-nav-transition>Freight &amp; CDL Blog</a></li>
             <li><a href="contact.html" data-nav-transition>Contact</a></li>
             <li><a href="quote.html" data-nav-transition>Request a Quote</a></li>
           </ul>
@@ -277,8 +289,8 @@ function injectFooter() {
 
       <div class="site-footer__bottom">
         <div>
-          &copy; ${new Date().getFullYear()} JS Transportation (jstranskc.com) · All Rights Reserved ·
-          <a href="${c.privacyUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#d8dce3">Privacy Policy &amp; SMS Terms</a>
+          &copy; ${new Date().getFullYear()} ${c.legalName || c.name} (jstranskc.com) · All Rights Reserved ·
+          <a href="${c.privacyUrl}" data-nav-transition style="text-decoration:underline;color:#d8dce3">Privacy Policy &amp; Terms</a>
         </div>
         <div class="footer-social">
           <a href="${c.social.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a>

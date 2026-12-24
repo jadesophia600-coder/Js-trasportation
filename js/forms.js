@@ -230,16 +230,31 @@ function initDriverForm() {
   if (!form) return;
 
   const pathSelect = document.getElementById('driverPathSelect');
+  const ooFields = document.getElementById('ownerOperatorFields');
+
+  const syncOwnerOpFields = (val) => {
+    if (!ooFields) return;
+    ooFields.classList.toggle('is-visible', val === 'Owner Operator');
+  };
+
   // Pre-select driving path from URL (?path=company|lease|owner) or path buttons
   const prePath = new URLSearchParams(window.location.search).get('path');
   if (prePath && pathSelect) {
     const map = { company: 'Company Driver', lease: 'Lease to Purchase', owner: 'Owner Operator' };
-    if (map[prePath]) pathSelect.value = map[prePath];
+    if (map[prePath]) {
+      pathSelect.value = map[prePath];
+      syncOwnerOpFields(map[prePath]);
+    }
   }
+
+  pathSelect?.addEventListener('change', (e) => syncOwnerOpFields(e.target.value));
 
   document.querySelectorAll('[data-select-driver-path]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (pathSelect) pathSelect.value = btn.dataset.selectDriverPath;
+      if (pathSelect) {
+        pathSelect.value = btn.dataset.selectDriverPath;
+        syncOwnerOpFields(btn.dataset.selectDriverPath);
+      }
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
       pathSelect?.focus();
     });
@@ -255,11 +270,13 @@ function initDriverForm() {
     if (status) {
       status.classList.add('is-visible');
       status.innerHTML = `
-        <h4>DRIVER APPLICATION RECEIVED // REF #${result.refId || 'LIVE'}</h4>
-        <p>Welcome aboard, <strong>${payload.name}</strong>! Our safety &amp; recruiting desk has your <strong>${payload.position}</strong> inquiry. Want the fastest same-day callback? Text <strong>"DRIVE"</strong> to <a href="${JS_CONFIG.company.contact.recruitSmsHref}" style="text-decoration:underline;color:#fff">${JS_CONFIG.company.contact.recruitSmsDisplay}</a>.</p>
+        <h4>YOU'RE ONE STEP CLOSER TO JOINING THE JS TRANS FAMILY! // REF #${result.refId || 'LIVE'}</h4>
+        <p>We have received your <strong>${payload.position}</strong> application, <strong>${payload.name}</strong>. Thank you for taking the time to apply. Our team is reviewing your application and will be giving you a call within the next <strong>24 to 48 hours</strong>.</p>
+        <p style="margin-top:8px">Want to fast-track your application? Call us now at <a href="${JS_CONFIG.company.contact.phoneHref}" style="text-decoration:underline;color:#fff">${JS_CONFIG.company.contact.phoneDisplay}</a> or text <strong>"DRIVE"</strong> to <a href="${JS_CONFIG.company.contact.recruitSmsHref}" style="text-decoration:underline;color:#fff">${JS_CONFIG.company.contact.recruitSmsDisplay}</a> for a same-day callback.</p>
         ${result.mailtoUrl ? `<p style="margin-top:12px"><a href="${result.mailtoUrl}" class="btn btn--primary" style="min-height:42px;padding:0 18px">Dispatch Application via Email</a></p>` : ''}
       `;
       form.reset();
+      syncOwnerOpFields('');
     }
   });
 }
@@ -271,12 +288,12 @@ function initTrackingLookup() {
 
   const DEMO_LOADS = {
     'HERSHEY': {
-      id: 'LOAD #HERSHEY-2025',
-      origin: 'Edwardsville, KS (KC HQ)',
+      id: 'LOAD #HERSHEY LOAD · HERSHEY FOODS CORP',
+      origin: 'Edwardsville, KS (Kansas City HQ)',
       dest: 'Hershey, PA',
-      status: 'DELIVERED — ON TIME',
-      eta: 'Delivered · Confirmed POD Archived',
-      docs: 'POD (pod_1776795596434) · BOL (bol_jst_hershey_2025_001)',
+      status: '✓ DELIVERED — ON TIME',
+      eta: 'May 30, 2025 · 11:32 PM EST · Confirmed POD Archived',
+      docs: 'POD (pod_1776795596434) · BOL (bol_jst_hershey_2025_001 · Signed & Verified)',
       demo: true,
     },
     'JST-4801': {
