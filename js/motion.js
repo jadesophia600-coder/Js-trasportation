@@ -153,6 +153,9 @@ export function initMotion({ truckScene = null } = {}) {
 
   // 5. Interactive Freight Visibility Document Switcher (Home & Technology)
   initDocumentSwitcher();
+
+  // 6. Auto-Moving & User-Scrollable Full-Color Partner Logos Carousel
+  initPartnersCarousel(reducedMotion);
 }
 
 function initServicesDossier() {
@@ -270,4 +273,90 @@ function initDocumentSwitcher() {
         .join('');
     });
   });
+}
+
+/**
+ * Continuous auto-scrolling + user-scrollable (mouse drag & touch swipe) full-color partner logo strip
+ */
+function initPartnersCarousel(reducedMotion) {
+  const scroller = document.getElementById('partnersCarousel');
+  if (!scroller) return;
+
+  let isPaused = false;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let resumeTimer = null;
+
+  const pauseBriefly = () => {
+    isPaused = true;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      if (!isDragging) isPaused = false;
+    }, 1600);
+  };
+
+  scroller.addEventListener('mouseenter', () => { isPaused = true; });
+  scroller.addEventListener('mouseleave', () => {
+    isDragging = false;
+    scroller.classList.remove('is-dragging');
+    isPaused = false;
+  });
+
+  // Desktop click-and-drag horizontal scroll
+  scroller.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') {
+      isPaused = true;
+      clearTimeout(resumeTimer);
+      return;
+    }
+    isDragging = true;
+    isPaused = true;
+    dragStartX = e.clientX;
+    dragStartScroll = scroller.scrollLeft;
+    scroller.classList.add('is-dragging');
+    scroller.setPointerCapture?.(e.pointerId);
+  });
+
+  scroller.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartX;
+    scroller.scrollLeft = dragStartScroll - dx;
+  });
+
+  const endDrag = () => {
+    if (isDragging) {
+      isDragging = false;
+      scroller.classList.remove('is-dragging');
+    }
+    pauseBriefly();
+  };
+  scroller.addEventListener('pointerup', endDrag);
+  scroller.addEventListener('pointercancel', endDrag);
+  scroller.addEventListener('touchstart', () => { isPaused = true; clearTimeout(resumeTimer); }, { passive: true });
+  scroller.addEventListener('touchend', pauseBriefly, { passive: true });
+  scroller.addEventListener('wheel', pauseBriefly, { passive: true });
+
+  // Seamless infinite wrap + smooth auto-motion
+  let lastTs = performance.now();
+  const speedPxPerSec = 52;
+
+  function step(now) {
+    const dt = Math.min((now - lastTs) / 1000, 0.05);
+    lastTs = now;
+    const half = scroller.scrollWidth / 2;
+
+    if (half > 0) {
+      if (!reducedMotion && !isPaused && !isDragging) {
+        scroller.scrollLeft += speedPxPerSec * dt;
+      }
+      if (scroller.scrollLeft >= half) {
+        scroller.scrollLeft -= half;
+      } else if (scroller.scrollLeft <= 0 && isDragging) {
+        scroller.scrollLeft += half;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 }

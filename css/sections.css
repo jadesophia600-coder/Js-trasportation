@@ -2061,62 +2061,81 @@
   margin-bottom: 20px;
 }
 
-.partners-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1px;
-  background: #dcdfe6;
-  border: 1px solid #dcdfe6;
+.partners-carousel {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 4px 0;
+}
+
+.partners-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.partners-carousel.is-dragging {
+  cursor: grabbing;
+}
+
+.partners-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
 }
 
 .partner-logo-card {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 82px;
-  padding: 18px 20px;
+  width: 196px;
+  height: 86px;
+  padding: 18px 24px;
   background: #ffffff;
-  transition: background-color 0.25s ease;
+  border: 1px solid #dcdfe6;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .partner-logo-card:hover {
-  background: #fafbfc;
+  border-color: var(--js-crimson);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 12, 16, 0.08);
 }
 
 .partner-logo-card img {
-  max-height: 34px;
-  max-width: 124px;
+  max-height: 40px;
+  max-width: 138px;
   width: auto;
   height: auto;
   object-fit: contain;
-  filter: grayscale(100%) contrast(1.06);
-  opacity: 0.78;
-  transition: filter 0.28s ease, opacity 0.25s ease, transform 0.25s ease;
+  filter: none;
+  opacity: 1;
+  pointer-events: none;
+  transition: transform 0.25s ease;
 }
 
 .partner-logo-card:hover img {
-  filter: grayscale(0%);
-  opacity: 1;
   transform: scale(1.05);
 }
 
-@media (max-width: 1024px) {
-  .partners-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 640px) {
-  .partners-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .partners-track {
+    gap: 10px;
   }
   .partner-logo-card {
-    min-height: 68px;
-    padding: 14px 12px;
+    width: 148px;
+    height: 70px;
+    padding: 14px 16px;
   }
   .partner-logo-card img {
-    max-height: 24px;
-    max-width: 90px;
+    max-height: 30px;
+    max-width: 108px;
   }
 }
 
