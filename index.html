@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/sections.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="preload" as="image" href="assets/images/intro-aerial-city.jpg" />
   <noscript><style>#jsIntroGate{display:none!important}</style></noscript>
 
   <script type="application/ld+json">
@@ -55,46 +56,32 @@
 </head>
 
 <body>
-  <!-- Cinematic Interactive Semi-Truck & Trailer "PRESS TO START" Gate (Fallen-Breed Inspired) -->
+  <!-- Cinematic Aerial Night-Interstate "PRESS TO START" Gate (Fallen Breed Cinema Style) -->
   <div class="js-intro-gate" id="jsIntroGate" role="dialog" aria-modal="true" aria-label="JS Transportation Highway Experience Intro">
+    <!-- Instant Frame-0 Photorealistic Aerial Interchange Layer (clipped in sync with truck wipe) -->
+    <div class="js-intro-gate__bg" id="jsIntroBg" aria-hidden="true">
+      <img src="assets/images/intro-aerial-city.jpg" alt="" fetchpriority="high" decoding="sync" />
+    </div>
     <canvas class="js-intro-gate__canvas" id="jsIntroCanvas" aria-hidden="true"></canvas>
 
-    <!-- Top Cinema Letterbox Bar -->
+    <!-- Pure Cinema Top Letterbox Bar -->
     <div class="js-intro-gate__bar js-intro-gate__bar--top">
-      <div class="js-intro-gate__meta">
-        <span class="js-intro-gate__dot" aria-hidden="true"></span>
-        <span>I-70 · KANSAS CITY INTERCHANGE · 48 STATES</span>
-      </div>
-      <button type="button" class="js-intro-gate__ctrl" id="jsIntroSkip">SKIP →</button>
+      <span class="js-intro-gate__spacer" aria-hidden="true"></span>
+      <button type="button" class="js-intro-gate__ctrl" id="jsIntroSkip">SKIP</button>
     </div>
 
-    <!-- Center Brand Mark & Interactive PRESS TO START Trigger -->
+    <!-- Minimalist Center Brand Wordmark & Bare PRESS TO START Trigger -->
     <div class="js-intro-gate__center">
-      <div class="js-intro-gate__emblem" aria-hidden="true">
-        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-          <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0b192c" stroke="#EA580C" stroke-width="2.5" />
-          <path d="M13 22.5L29 13.5V49.5L13 40.5V31.5L21 36V23.5L13 28V22.5Z" fill="#FFFFFF" />
-          <path d="M35 13.5L51 22.5V29L42 24V28.5L51 33.5V41.5L35 50.5V44L44 39V34.5L35 29.5V13.5Z" fill="#EA580C" />
-        </svg>
-      </div>
-      <div class="js-intro-gate__title">JS TRANSPORTATION</div>
-      <div class="js-intro-gate__tagline">BUILT TO MOVE · DRIVEN TO DELIVER · EST. 2008</div>
+      <div class="js-intro-gate__title" aria-label="JS Transportation">JS TRANSPORTATION</div>
 
       <button type="button" class="js-intro-gate__start" id="jsIntroStartBtn">
         <span class="js-intro-gate__start-line" aria-hidden="true"></span>
         <span>PRESS TO START</span>
         <span class="js-intro-gate__start-line" aria-hidden="true"></span>
       </button>
-
-      <div class="js-intro-gate__progress">
-        <div class="js-loading-rail">
-          <div class="js-loading-rail__bar" id="jsIntroBar"></div>
-        </div>
-        <div class="js-intro-gate__status" id="jsIntroStatus">LOADING HIGHWAY CORRIDOR...</div>
-      </div>
     </div>
 
-    <!-- Bottom Cinema Letterbox Bar -->
+    <!-- Pure Cinema Bottom Letterbox Bar -->
     <div class="js-intro-gate__bar js-intro-gate__bar--bottom">
       <span class="js-intro-gate__copy">&copy; 2026 JS Transportation LLC. All Rights Reserved.</span>
       <button type="button" class="js-intro-gate__ctrl" id="jsIntroSound" aria-pressed="true">SOUND: ON</button>

@@ -2735,6 +2735,40 @@ html.intro-locked body {
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
+.js-intro-gate__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #050a14;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.js-intro-gate__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transform: scale(1.04);
+  animation: intro-drone-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes intro-drone-drift {
+  0% {
+    transform: scale(1.03) translate3d(-0.5%, -0.35%, 0);
+  }
+  100% {
+    transform: scale(1.085) translate3d(0.5%, 0.35%, 0);
+  }
+}
+
+.js-intro-gate.is-canvas-ready .js-intro-gate__bg {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .js-intro-gate.is-launching {
   pointer-events: none;
 }
@@ -2768,7 +2802,7 @@ html.intro-locked body {
   width: 100%;
   height: 100%;
   display: block;
-  z-index: 0;
+  z-index: 1;
   transition: opacity 0.85s var(--ease-expo), transform 0.9s var(--ease-expo);
 }
 
@@ -2776,9 +2810,9 @@ html.intro-locked body {
   position: relative;
   z-index: 4;
   width: 100%;
-  min-height: clamp(44px, 6.8vh, 66px);
-  padding: 0 clamp(16px, 3vw, 40px);
-  background: #071120;
+  min-height: clamp(44px, 6.8vh, 64px);
+  padding: 0 clamp(18px, 3vw, 40px);
+  background: #000000;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2787,41 +2821,26 @@ html.intro-locked body {
 }
 
 .js-intro-gate__bar--top {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: env(safe-area-inset-top);
 }
 
 .js-intro-gate__bar--bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-bottom: env(safe-area-inset-bottom);
   justify-content: center;
 }
 
-.js-intro-gate__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--js-chrome-300);
-}
-
-.js-intro-gate__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--js-crimson-bright);
-  box-shadow: 0 0 10px var(--js-crimson-bright);
-  animation: pulse-green 2s infinite;
+.js-intro-gate__spacer {
+  display: inline-block;
+  width: 1px;
+  height: 1px;
 }
 
 .js-intro-gate__copy {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.52);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.56);
   text-align: center;
 }
 
@@ -2829,27 +2848,26 @@ html.intro-locked body {
   position: relative;
   z-index: 5;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: var(--js-chrome-100);
+  border: none;
+  color: rgba(255, 255, 255, 0.44);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 6px 11px;
+  padding: 6px 8px;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.22s ease, opacity 0.22s ease;
 }
 
 .js-intro-gate__bar--bottom .js-intro-gate__ctrl {
   position: absolute;
-  right: clamp(16px, 3vw, 40px);
+  right: clamp(18px, 3vw, 40px);
 }
 
-.js-intro-gate__ctrl:hover {
-  border-color: var(--js-white);
+.js-intro-gate__ctrl:hover,
+.js-intro-gate__ctrl:focus-visible {
   color: var(--js-white);
-  background: rgba(255, 255, 255, 0.07);
 }
 
 .js-intro-gate__center {
@@ -2859,108 +2877,75 @@ html.intro-locked body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 0 20px;
-  margin-bottom: 4vh;
-  transition: opacity 0.55s var(--ease-expo), transform 0.65s var(--ease-expo);
-}
-
-.js-intro-gate__emblem {
-  margin-bottom: 14px;
-  filter: drop-shadow(0 8px 28px rgba(234, 88, 12, 0.35));
+  padding: 0 24px;
+  transition: opacity 0.45s var(--ease-expo), transform 0.55s var(--ease-expo);
 }
 
 .js-intro-gate__title {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 7.6vw, 6.2rem);
+  font-size: clamp(2.65rem, 8.6vw, 7.6rem);
+  font-weight: 400;
   line-height: 0.92;
   letter-spacing: 0.08em;
-  color: var(--js-white);
-  text-shadow: 0 12px 44px rgba(0, 0, 0, 0.92);
-}
-
-.js-intro-gate__tagline {
-  margin-top: 10px;
-  font-family: var(--font-mono);
-  font-size: clamp(0.56rem, 0.85vw, 0.72rem);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--js-chrome-100);
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  text-shadow:
+    0 6px 36px rgba(0, 0, 0, 0.88),
+    0 0 60px rgba(0, 0, 0, 0.58);
 }
 
 .js-intro-gate__start {
-  margin-top: clamp(22px, 4vh, 36px);
+  margin-top: clamp(22px, 4.2vh, 40px);
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 13px 26px;
-  background: rgba(11, 25, 44, 0.72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  color: var(--js-white);
+  gap: 10px;
+  padding: 10px 18px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.92);
   font-family: var(--font-mono);
-  font-size: clamp(0.68rem, 1vw, 0.8rem);
-  font-weight: 700;
+  font-size: clamp(0.66rem, 0.95vw, 0.78rem);
+  font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 0 28px rgba(234, 88, 12, 0.24), 0 14px 36px rgba(0, 0, 0, 0.65);
-  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.24s var(--ease-expo), box-shadow 0.24s ease;
-  animation: intro-start-pulse 2.4s ease-in-out infinite;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95), 0 0 20px rgba(255, 255, 255, 0.28);
+  transition: color 0.24s ease, transform 0.24s var(--ease-expo), letter-spacing 0.28s var(--ease-expo), text-shadow 0.24s ease;
+  animation: intro-start-pulse 2.6s ease-in-out infinite;
 }
 
 .js-intro-gate__start:hover,
 .js-intro-gate__start:focus-visible {
-  background: var(--js-crimson);
-  border-color: var(--js-crimson-bright);
+  color: #ffffff;
+  letter-spacing: 0.34em;
   transform: scale(1.04);
-  box-shadow: 0 0 36px rgba(249, 115, 22, 0.55), 0 14px 36px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.95), 0 0 26px rgba(249, 115, 22, 0.65);
 }
 
 .js-intro-gate__start-line {
-  width: 18px;
+  width: 8px;
   height: 1px;
-  background: var(--js-crimson-bright);
-  transition: width 0.24s ease, background-color 0.24s ease;
+  background: rgba(255, 255, 255, 0.52);
+  transition: width 0.26s var(--ease-expo), background-color 0.24s ease;
 }
 
 .js-intro-gate__start:hover .js-intro-gate__start-line {
-  width: 26px;
-  background: var(--js-white);
+  width: 18px;
+  background: var(--js-crimson-bright);
 }
 
 @keyframes intro-start-pulse {
   0%, 100% {
-    opacity: 0.88;
-    border-color: rgba(255, 255, 255, 0.3);
+    opacity: 0.74;
   }
   50% {
     opacity: 1;
-    border-color: rgba(249, 115, 22, 0.85);
   }
 }
 
-.js-intro-gate__progress {
-  margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.js-intro-gate__status {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--js-chrome-300);
-}
-
 @media (max-width: 680px) {
-  .js-intro-gate__meta span:last-child {
-    font-size: 0.52rem;
-    letter-spacing: 0.1em;
+  .js-intro-gate__bar {
+    min-height: 46px;
+    padding: 0 16px;
   }
   .js-intro-gate__bar--bottom {
     justify-content: space-between;
@@ -2971,28 +2956,24 @@ html.intro-locked body {
     flex-shrink: 0;
   }
   .js-intro-gate__copy {
-    font-size: 0.5rem;
+    font-size: 0.56rem;
     text-align: left;
   }
-  .js-intro-gate__emblem svg {
-    width: 42px;
-    height: 42px;
+  .js-intro-gate__ctrl {
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    padding: 6px 4px;
   }
   .js-intro-gate__title {
-    font-size: clamp(2.1rem, 9.5vw, 2.9rem);
-  }
-  .js-intro-gate__tagline {
-    font-size: 0.52rem;
-    letter-spacing: 0.16em;
+    font-size: clamp(2.35rem, 10.5vw, 3.4rem);
+    letter-spacing: 0.06em;
   }
   .js-intro-gate__start {
-    padding: 11px 18px;
+    margin-top: 22px;
+    padding: 12px 16px;
     font-size: 0.64rem;
-    letter-spacing: 0.2em;
-    gap: 10px;
-  }
-  .js-intro-gate__status {
-    font-size: 0.5rem;
+    letter-spacing: 0.22em;
+    gap: 8px;
   }
 }
 
