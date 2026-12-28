@@ -1,10 +1,11 @@
 /**
- * JS TRANSPORTATION — FALLEN-BREED-STYLE 3D SPATIAL DISPLAY, SHOWROOM INSPECTOR & HUD
- * Gives every clickable card, tile, and navigation link across all 9 pages:
- *  1. Interactive 3D perspective tilt + specular light tracking on hover/touch
- *  2. Fallen-Breed 3D Spatial Showroom Inspector Modal on card click (true CSS 3D orbit/tilt stage,
- *     extruded 3D slab depth, specular glare, segmented STATS bars & SPECIFICATIONS dossier)
- *  3. 3D perspective arrival animation when landing on any page + persistent bottom-right SOUND/LOCATION HUD
+ * JS TRANSPORTATION — FALLEN-BREED 3D ARCHITECTURAL CORRIDOR SHOWROOM, MOUSE PAN & SPATIAL DISPLAY
+ * Replicates Fallen Breed's signature 3D spatial architecture across all 9 pages:
+ *  1. Smooth inertial mouse-driven 3D background pan (--js-pan-x / --js-pan-y, fb-bg-pan style)
+ *  2. Full-viewport photorealistic 3D architectural corridor showroom room (spatial-3d-corridor.jpg)
+ *     with 4-column Fallen Breed layout: Left Item Switcher | 3D Orbiting Display | Dossier | STATS
+ *  3. Seamless 3D corridor push-in transition on navigation & arrival across all 9 pages
+ *  4. Persistent bottom-right Fallen Breed HUD (3D SHOWROOM trigger, SOUND: ON/OFF, POLICIES, LOCATION)
  */
 
 const SOUND_KEY = 'js_spatial_sound_enabled';
@@ -44,39 +45,52 @@ export function playSpatialClick(kind = 'open') {
     const gain = ctx.createGain();
 
     if (kind === 'nav') {
+      // Deep spatial corridor whoosh-thump on page fly-through
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(160, now);
-      osc.frequency.exponentialRampToValueAtTime(64, now + 0.16);
+      osc.frequency.setValueAtTime(145, now);
+      osc.frequency.exponentialRampToValueAtTime(52, now + 0.28);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.075, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.2);
+      osc.stop(now + 0.32);
+    } else if (kind === 'switch') {
+      // Subtle crisp mechanical tick when switching items inside the 3D showroom
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(360, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.06);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.08);
     } else if (kind === 'close') {
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(340, now);
-      osc.frequency.exponentialRampToValueAtTime(180, now + 0.09);
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.11);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.045, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      gain.gain.linearRampToValueAtTime(0.05, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.12);
+      osc.stop(now + 0.14);
     } else {
-      // Crisp spatial showroom open chime
+      // Showroom entry chime
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.exponentialRampToValueAtTime(480, now + 0.11);
+      osc.frequency.setValueAtTime(210, now);
+      osc.frequency.exponentialRampToValueAtTime(460, now + 0.13);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.055, now + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.16);
+      osc.stop(now + 0.18);
     }
   } catch {
     // Audio optional
@@ -86,7 +100,11 @@ export function playSpatialClick(kind = 'open') {
 export function initSpatial3D(activePageId = 'home') {
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Trigger smooth 3D spatial arrival when arriving from another internal page
+  // Preload the photorealistic 3D architectural corridor immediately so every click is zero-lag
+  const corridorPreload = new Image();
+  corridorPreload.src = 'assets/images/spatial-3d-corridor.jpg';
+
+  // 1. Fallen-Breed 3D corridor arrival zoom when landing from another internal page
   try {
     if (!reducedMotion && sessionStorage.getItem('js_nav_3d_arrive') === '1') {
       sessionStorage.removeItem('js_nav_3d_arrive');
@@ -100,22 +118,78 @@ export function initSpatial3D(activePageId = 'home') {
         });
         setTimeout(() => {
           main.classList.remove('js-3d-arriving', 'is-arrived');
-        }, 720);
+        }, 760);
       }
     }
   } catch {
     // ignore storage errors
   }
 
-  injectBottomCornerHud(activePageId);
+  // 2. Fallen-Breed smooth inertial mouse-driven 3D room panning (--js-pan-x / --js-pan-y)
+  initMouseRoomPan(reducedMotion);
+
+  // 3. Inject 4-column Fallen Breed 3D Corridor Showroom Modal
   const modalApi = injectSpatialModal();
-  bindInteractive3DCards(modalApi, reducedMotion);
+
+  // 4. Bind ALL cards & tiles across the page into grouped 3D collections
+  const collections = bindInteractive3DCards(modalApi, reducedMotion);
+
+  // 5. Inject persistent bottom-right Fallen Breed HUD (with direct 3D SHOWROOM button)
+  injectBottomCornerHud(activePageId, modalApi, collections);
 }
 
 /* ==========================================================================
-   PERSISTENT FALLEN-BREED BOTTOM-RIGHT CORNER HUD (SOUND + LOCATION)
+   FALLEN-BREED INERTIAL MOUSE-DRIVEN 3D ROOM PANNING (fb-bg-pan.js style)
    ========================================================================== */
-function injectBottomCornerHud(activePageId) {
+function initMouseRoomPan(reducedMotion) {
+  if (reducedMotion) return;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!finePointer) return;
+
+  const rootStyle = document.documentElement.style;
+  const MAX_X = 18; // px horizontal shift
+  const MAX_Y = 12; // px vertical shift
+  let aimX = 0;
+  let aimY = 0;
+  let curX = 0;
+  let curY = 0;
+  let frame = null;
+
+  const step = () => {
+    curX += (aimX - curX) * 0.065;
+    curY += (aimY - curY) * 0.065;
+    rootStyle.setProperty('--js-pan-x', `${curX.toFixed(2)}px`);
+    rootStyle.setProperty('--js-pan-y', `${curY.toFixed(2)}px`);
+    if (Math.abs(aimX - curX) > 0.05 || Math.abs(aimY - curY) > 0.05) {
+      frame = requestAnimationFrame(step);
+    } else {
+      frame = null;
+    }
+  };
+
+  const aim = (nx, ny) => {
+    aimX = nx;
+    aimY = ny;
+    if (!frame) frame = requestAnimationFrame(step);
+  };
+
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const nx = -((e.clientX / window.innerWidth) - 0.5) * 2 * MAX_X;
+      const ny = -((e.clientY / window.innerHeight) - 0.5) * 2 * MAX_Y;
+      aim(nx, ny);
+    },
+    { passive: true }
+  );
+  document.documentElement.addEventListener('mouseleave', () => aim(0, 0));
+}
+
+/* ==========================================================================
+   PERSISTENT FALLEN-BREED BOTTOM-RIGHT CORNER HUD
+   ========================================================================== */
+function injectBottomCornerHud(activePageId, modalApi, collections) {
   if (document.getElementById('jsCornerHud')) return;
 
   const locationMap = {
@@ -135,8 +209,12 @@ function injectBottomCornerHud(activePageId) {
   hud.id = 'jsCornerHud';
   hud.className = activePageId === 'home' ? 'js-corner-hud' : 'js-corner-hud is-visible';
   hud.innerHTML = `
+    <button type="button" class="js-corner-hud__btn js-corner-hud__btn--3d" id="jsCornerShowroom">
+      <span class="js-corner-hud__icon" aria-hidden="true">&#9670;</span>
+      <span>3D SHOWROOM</span>
+    </button>
     <button type="button" class="js-corner-hud__btn" id="jsCornerSound" aria-pressed="${isSoundOn()}">
-      <span class="js-corner-hud__icon" aria-hidden="true">◉</span>
+      <span class="js-corner-hud__icon" aria-hidden="true">&#9673;</span>
       <span id="jsCornerSoundText">SOUND: ${isSoundOn() ? 'ON' : 'OFF'}</span>
     </button>
     <a href="privacy.html" class="js-corner-hud__link" data-nav-transition>POLICIES</a>
@@ -152,6 +230,27 @@ function injectBottomCornerHud(activePageId) {
     syncHud();
   }
 
+  const showroomBtn = document.getElementById('jsCornerShowroom');
+  showroomBtn?.addEventListener('click', () => {
+    const defaultList = collections.defaultItems.length
+      ? collections.defaultItems
+      : [
+          {
+            category: 'TRANSPORTATION SERVICE',
+            badge: '48-STATE FREIGHT SOLUTION',
+            title: 'JS TRANSPORTATION FLEET',
+            desc: 'Family-owned, asset-based freight carrier headquartered in Kansas City since 2008. Dry Van, Refrigerated (-10°F to +65°F), Full Truckload, Drop & Hook, Dedicated Lanes, and Nationwide 3PL.',
+            image: 'assets/images/service-reefer.jpg',
+            floatTag: '48-STATE ASSET CARRIER',
+            primaryHref: 'quote.html',
+            primaryLabel: 'REQUEST A QUOTE ↗',
+            secondaryHref: 'services.html',
+            secondaryLabel: 'EXPLORE ALL SERVICES →',
+          },
+        ];
+    modalApi.openModal(defaultList, 0);
+  });
+
   const soundBtn = document.getElementById('jsCornerSound');
   const soundText = document.getElementById('jsCornerSoundText');
   soundBtn?.addEventListener('click', () => {
@@ -164,7 +263,7 @@ function injectBottomCornerHud(activePageId) {
 }
 
 /* ==========================================================================
-   FALLEN-BREED 3D SPATIAL SHOWROOM INSPECTOR MODAL
+   FALLEN-BREED 4-COLUMN 3D ARCHITECTURAL CORRIDOR SHOWROOM MODAL
    ========================================================================== */
 function injectSpatialModal() {
   let root = document.getElementById('jsSpatialModal');
@@ -177,24 +276,29 @@ function injectSpatialModal() {
     root.setAttribute('aria-hidden', 'true');
     root.setAttribute('aria-labelledby', 'jsSpatialTitle');
     root.innerHTML = `
+      <!-- Full-Viewport Photorealistic 3D Architectural Showroom Corridor (Mouse-Panned) -->
       <div class="js-spatial-modal__backdrop" id="jsSpatialBackdrop">
-        <div class="js-spatial-modal__tunnel" aria-hidden="true"></div>
+        <div class="js-spatial-modal__corridor" aria-hidden="true"></div>
+        <div class="js-spatial-modal__vignette" aria-hidden="true"></div>
       </div>
 
       <div class="js-spatial-modal__shell">
-        <!-- Fallen-Breed Top White Cinema Header Strip -->
+        <!-- Fallen-Breed Signature White Cinema Header Bar -->
         <div class="js-spatial-modal__topbar">
-          <span class="js-spatial-modal__topbar-meta">JS TRANSPORTATION // 3D DISPLAY</span>
-          <span class="js-spatial-modal__topbar-cat" id="jsSpatialTopCat">FREIGHT CAPABILITY</span>
-          <button type="button" class="js-spatial-modal__close" id="jsSpatialClose" aria-label="Close 3D Display">
+          <span class="js-spatial-modal__topbar-meta">JS TRANSPORTATION // 3D CORRIDOR</span>
+          <span class="js-spatial-modal__topbar-cat" id="jsSpatialTopCat">AVAILABLE SERVICES</span>
+          <button type="button" class="js-spatial-modal__close" id="jsSpatialClose" aria-label="Close 3D Showroom">
             <span>CLOSE</span>
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
 
-        <!-- 3-Column Fallen-Breed 3D Showroom Body -->
+        <!-- 4-Column Fallen-Breed Showroom Layout -->
         <div class="js-spatial-modal__grid">
-          <!-- Interactive 3D Stage -->
+          <!-- Column 1: Left Item Switcher Sidebar (Matches Fallen Breed's Left Nav List) -->
+          <nav class="js-spatial-sidebar" id="jsSpatialSidebar" aria-label="Browse items in 3D showroom"></nav>
+
+          <!-- Column 2: Interactive 3D Orbiting Stage -->
           <div class="js-spatial-stage" id="jsSpatialStage">
             <div class="js-spatial-stage__hint">DRAG OR MOVE TO ORBIT IN 3D</div>
             <div class="js-spatial-stage__scene">
@@ -213,13 +317,13 @@ function injectSpatialModal() {
             </div>
 
             <div class="js-spatial-stage__controls">
-              <button type="button" class="js-spatial-ctrl-btn" id="jsSpatialRotLeft" aria-label="Rotate Left">&lsaquo;</button>
+              <button type="button" class="js-spatial-ctrl-btn" id="jsSpatialPrevItem" title="Previous Item" aria-label="Previous Item">&lsaquo;</button>
               <button type="button" class="js-spatial-ctrl-btn js-spatial-ctrl-btn--wide is-active" id="jsSpatialAutoBtn">AUTO 3D</button>
-              <button type="button" class="js-spatial-ctrl-btn" id="jsSpatialRotRight" aria-label="Rotate Right">&rsaquo;</button>
+              <button type="button" class="js-spatial-ctrl-btn" id="jsSpatialNextItem" title="Next Item" aria-label="Next Item">&rsaquo;</button>
             </div>
           </div>
 
-          <!-- Center Dossier Info -->
+          <!-- Column 3: Center Dossier & Direct CTAs -->
           <div class="js-spatial-dossier">
             <span class="js-spatial-badge" id="jsSpatialBadge">ASSET-BASED FREIGHT</span>
             <h2 class="js-spatial-title" id="jsSpatialTitle">JS TRANSPORTATION</h2>
@@ -235,12 +339,12 @@ function injectSpatialModal() {
             </div>
 
             <div class="js-spatial-footnote">
-              USDOT 1721987 &middot; MC 633631 &middot; 24/7 Kansas City Dispatch:
+              USDOT 1721987 &middot; MC 633631 &middot; 24/7 Dispatch:
               <a href="tel:+19134226657">(913) 422-6657</a>
             </div>
           </div>
 
-          <!-- Right Fallen-Breed Segmented STATS & SPECIFICATIONS Column -->
+          <!-- Column 4: Fallen-Breed Segmented STATS & SPECIFICATIONS -->
           <aside class="js-spatial-stats">
             <div class="js-spatial-stats__head">
               <h3>STATS</h3>
@@ -263,17 +367,20 @@ function injectSpatialModal() {
 
   const backdrop = document.getElementById('jsSpatialBackdrop');
   const closeBtn = document.getElementById('jsSpatialClose');
+  const sidebarEl = document.getElementById('jsSpatialSidebar');
   const stage = document.getElementById('jsSpatialStage');
   const card3d = document.getElementById('jsSpatialCard3D');
   const glare = document.getElementById('jsSpatialGlare');
   const autoBtn = document.getElementById('jsSpatialAutoBtn');
-  const rotLeftBtn = document.getElementById('jsSpatialRotLeft');
-  const rotRightBtn = document.getElementById('jsSpatialRotRight');
+  const prevBtn = document.getElementById('jsSpatialPrevItem');
+  const nextBtn = document.getElementById('jsSpatialNextItem');
 
   let isOpen = false;
+  let activeList = [];
+  let activeIndex = 0;
   let autoOrbit = true;
   let dragging = false;
-  let dragStart = { x: 0, y: 0 };
+  let dragStart = { x: 0, y: 0, rx: 0, ry: 0 };
   let targetRotX = 5;
   let targetRotY = -14;
   let curRotX = 5;
@@ -286,25 +393,25 @@ function injectSpatialModal() {
     rafId = requestAnimationFrame(renderOrbit);
 
     if (autoOrbit && !dragging) {
-      orbitPhase += 0.018;
-      targetRotY = Math.sin(orbitPhase) * 22;
-      targetRotX = Math.cos(orbitPhase * 0.7) * 7 + 3;
+      orbitPhase += 0.019;
+      targetRotY = Math.sin(orbitPhase) * 24;
+      targetRotX = Math.cos(orbitPhase * 0.72) * 7.5 + 3;
     }
 
     curRotX += (targetRotX - curRotX) * 0.1;
     curRotY += (targetRotY - curRotY) * 0.1;
 
     if (card3d) {
-      card3d.style.transform = `rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg) translateZ(18px)`;
+      card3d.style.transform = `rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg) translateZ(20px)`;
     }
     if (glare) {
-      const gx = 50 + (curRotY / 35) * 42;
-      const gy = 50 - (curRotX / 25) * 42;
-      glare.style.background = `radial-gradient(circle at ${gx.toFixed(1)}% ${gy.toFixed(1)}%, rgba(255,255,255,0.28) 0%, rgba(249,115,22,0.08) 32%, rgba(255,255,255,0) 68%)`;
+      const gx = 50 + (curRotY / 35) * 44;
+      const gy = 50 - (curRotX / 25) * 44;
+      glare.style.background = `radial-gradient(circle at ${gx.toFixed(1)}% ${gy.toFixed(1)}%, rgba(255,255,255,0.32) 0%, rgba(249,115,22,0.10) 32%, rgba(255,255,255,0) 68%)`;
     }
   }
 
-  // Interactive pointer / touch 3D orbit inside stage
+  // Interactive mouse & touch 3D orbit
   stage?.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button')) return;
     dragging = true;
@@ -319,14 +426,14 @@ function injectSpatialModal() {
     if (dragging) {
       const dx = e.clientX - dragStart.x;
       const dy = e.clientY - dragStart.y;
-      targetRotY = Math.max(-42, Math.min(42, dragStart.ry + dx * 0.34));
-      targetRotX = Math.max(-26, Math.min(26, dragStart.rx - dy * 0.26));
+      targetRotY = Math.max(-44, Math.min(44, dragStart.ry + dx * 0.36));
+      targetRotX = Math.max(-28, Math.min(28, dragStart.rx - dy * 0.28));
     } else if (!autoOrbit && e.pointerType === 'mouse') {
       const rect = stage.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      targetRotY = nx * 36;
-      targetRotX = -ny * 22;
+      targetRotY = nx * 38;
+      targetRotX = -ny * 24;
     }
   });
 
@@ -339,34 +446,13 @@ function injectSpatialModal() {
   autoBtn?.addEventListener('click', () => {
     autoOrbit = !autoOrbit;
     autoBtn.classList.toggle('is-active', autoOrbit);
-    playSpatialClick('open');
+    playSpatialClick('switch');
   });
 
-  rotLeftBtn?.addEventListener('click', () => {
-    autoOrbit = false;
-    autoBtn?.classList.remove('is-active');
-    targetRotY = Math.max(-42, targetRotY - 18);
-    playSpatialClick('open');
-  });
+  function renderActiveItem(animateSpin = true) {
+    const item = activeList[activeIndex];
+    if (!item) return;
 
-  rotRightBtn?.addEventListener('click', () => {
-    autoOrbit = false;
-    autoBtn?.classList.remove('is-active');
-    targetRotY = Math.min(42, targetRotY + 18);
-    playSpatialClick('open');
-  });
-
-  function closeModal() {
-    if (!isOpen) return;
-    isOpen = false;
-    if (rafId) cancelAnimationFrame(rafId);
-    root.classList.remove('is-open');
-    root.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('spatial-modal-open');
-    playSpatialClick('close');
-  }
-
-  function openModal(item) {
     const imgEl = document.getElementById('jsSpatialImg');
     const graphicEl = document.getElementById('jsSpatialGraphic');
     const floatTag = document.getElementById('jsSpatialFloatTag');
@@ -391,7 +477,7 @@ function injectSpatialModal() {
         imgEl.alt = item.title || 'JS Transportation Showcase';
         imgEl.style.display = 'block';
         imgEl.style.objectFit = item.isLogo ? 'contain' : 'cover';
-        imgEl.style.padding = item.isLogo ? '38px' : '0';
+        imgEl.style.padding = item.isLogo ? '34px' : '0';
         imgEl.style.background = item.isLogo ? '#ffffff' : '#0b192c';
         graphicEl.style.display = 'none';
       } else {
@@ -424,7 +510,7 @@ function injectSpatialModal() {
       { label: '48-State Reach', score: 5 },
       { label: 'On-Time Rate', score: 5 },
       { label: 'Live Visibility', score: 5 },
-      { label: 'Fleet Capacity', score: 4 },
+      { label: 'Fleet Readiness', score: 5 },
     ];
     if (metersEl) {
       metersEl.innerHTML = stats
@@ -443,7 +529,7 @@ function injectSpatialModal() {
     }
 
     const specs = item.specs || [
-      'Asset-based company fleet & 53\' trailers',
+      "Asset-based company fleet & 53' trailers",
       '15-minute CTL GPS telemetry & instant POD',
       '98% on-time delivery nationwide',
       'In-house Kansas City maintenance shop',
@@ -453,15 +539,97 @@ function injectSpatialModal() {
       specsEl.innerHTML = specs.map((s) => `<li>${s}</li>`).join('');
     }
 
-    // Reset 3D orientation to dramatic hero angle
+    // Highlight active item in Fallen Breed left sidebar
+    if (sidebarEl) {
+      sidebarEl.querySelectorAll('.js-spatial-sidebar__item').forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === activeIndex);
+      });
+    }
+
+    if (animateSpin) {
+      // Dramatic 3D swing-in angle on item switch!
+      curRotY = -36;
+      curRotX = 12;
+      orbitPhase = 0.45;
+    }
+  }
+
+  function renderSidebar() {
+    if (!sidebarEl) return;
+    if (activeList.length <= 1) {
+      sidebarEl.style.display = 'none';
+      root.classList.add('is-single-item');
+      return;
+    }
+    root.classList.remove('is-single-item');
+    sidebarEl.style.display = '';
+    sidebarEl.innerHTML = activeList
+      .map(
+        (it, idx) => `
+          <button type="button" class="js-spatial-sidebar__item${idx === activeIndex ? ' is-active' : ''}" data-idx="${idx}">
+            <span class="js-spatial-sidebar__num">0${idx + 1}</span>
+            <span class="js-spatial-sidebar__title">${it.title}</span>
+          </button>
+        `
+      )
+      .join('');
+
+    sidebarEl.querySelectorAll('.js-spatial-sidebar__item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextIdx = Number(btn.getAttribute('data-idx'));
+        if (nextIdx === activeIndex) return;
+        activeIndex = nextIdx;
+        playSpatialClick('switch');
+        renderActiveItem(true);
+      });
+    });
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    if (activeList.length > 1) {
+      activeIndex = (activeIndex - 1 + activeList.length) % activeList.length;
+      playSpatialClick('switch');
+      renderActiveItem(true);
+    } else {
+      autoOrbit = false;
+      autoBtn?.classList.remove('is-active');
+      targetRotY = Math.max(-44, targetRotY - 18);
+      playSpatialClick('switch');
+    }
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (activeList.length > 1) {
+      activeIndex = (activeIndex + 1) % activeList.length;
+      playSpatialClick('switch');
+      renderActiveItem(true);
+    } else {
+      autoOrbit = false;
+      autoBtn?.classList.remove('is-active');
+      targetRotY = Math.min(44, targetRotY + 18);
+      playSpatialClick('switch');
+    }
+  });
+
+  function closeModal() {
+    if (!isOpen) return;
+    isOpen = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    root.classList.remove('is-open');
+    root.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('spatial-modal-open');
+    playSpatialClick('close');
+  }
+
+  function openModal(listOrItem, startIdx = 0) {
+    activeList = Array.isArray(listOrItem) ? listOrItem : [listOrItem];
+    activeIndex = Math.max(0, Math.min(startIdx, activeList.length - 1));
+
+    renderSidebar();
+    renderActiveItem(true);
+
     autoOrbit = true;
     autoBtn?.classList.add('is-active');
-    orbitPhase = 0.55;
-    curRotX = 14;
-    curRotY = -28;
-    targetRotX = 6;
-    targetRotY = -12;
-
     isOpen = true;
     root.classList.add('is-open');
     root.setAttribute('aria-hidden', 'false');
@@ -475,10 +643,20 @@ function injectSpatialModal() {
   closeBtn?.addEventListener('click', closeModal);
   backdrop?.addEventListener('click', closeModal);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen) closeModal();
+    if (!isOpen) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight' && activeList.length > 1) {
+      activeIndex = (activeIndex + 1) % activeList.length;
+      playSpatialClick('switch');
+      renderActiveItem(true);
+    }
+    if (e.key === 'ArrowLeft' && activeList.length > 1) {
+      activeIndex = (activeIndex - 1 + activeList.length) % activeList.length;
+      playSpatialClick('switch');
+      renderActiveItem(true);
+    }
   });
 
-  // Intercept links inside the modal to close cleanly before navigating with 3D warp
   root.querySelectorAll('a[data-nav-transition]').forEach((a) => {
     a.addEventListener('click', () => {
       isOpen = false;
@@ -492,7 +670,7 @@ function injectSpatialModal() {
 }
 
 /* ==========================================================================
-   AUTO-BIND 3D TILT + CLICK-TO-3D-SHOWROOM ACROSS ALL SHOWCASE CARDS
+   AUTO-BIND ALL SHOWCASE CARDS INTO GROUPED 3D CORRIDOR COLLECTIONS
    ========================================================================== */
 function extractCardPayload(el) {
   const img = el.querySelector('img');
@@ -521,7 +699,7 @@ function extractCardPayload(el) {
     { label: 'Fleet Readiness', score: 5 },
   ];
   let specs = [
-    'Owned 53\' dry van & temperature-controlled trailers',
+    "Owned 53' dry van & temperature-controlled trailers",
     '15-minute live GPS tracking via CTL Dispatch',
     '98% verified on-time delivery performance',
     'Family-owned in Kansas City since 2008',
@@ -529,17 +707,17 @@ function extractCardPayload(el) {
   ];
 
   if (isService) {
-    category = 'TRANSPORTATION SERVICE';
+    category = 'AVAILABLE SERVICES';
     badge = '48-STATE FREIGHT SOLUTION';
     specs = [
-      'Dedicated asset-based trucks & 53\' trailers',
+      "Dedicated asset-based trucks & 53' trailers",
       'Direct Kansas City I-70 / I-35 central hub dispatch',
       'Instant digital POD, BOL & automated milestone alerts',
       'Zero broker handoffs — direct JS carrier accountability',
       'Custom contract, spot, and recurring lane pricing',
     ];
   } else if (isIndustry) {
-    category = 'INDUSTRY VERTICAL';
+    category = 'INDUSTRIES WE MOVE';
     badge = 'SPECIALIZED SUPPLY CHAIN';
     secondaryHref = 'services.html';
     secondaryLabel = 'EXPLORE FREIGHT SERVICES →';
@@ -577,14 +755,14 @@ function extractCardPayload(el) {
       'Fast-track recruiting: Text "DRIVE" to (913) 209-9946',
     ];
   } else if (isPartner) {
-    category = 'TRUSTED SHIPPER PARTNER';
-    badge = 'ENTERPRISE FREIGHT CLIENT';
+    category = 'TRUSTED SHIPPERS';
+    badge = 'ENTERPRISE FREIGHT PARTNER';
     const alt = img ? img.getAttribute('alt') || 'Enterprise Partner' : 'Enterprise Partner';
     return {
       category,
       badge,
       title: alt,
-      desc: `JS Transportation delivers reliable, high-visibility 48-state dry van, refrigerated, and dedicated truckload capacity trusted by industry leaders including ${alt}.`,
+      desc: `JS Transportation delivers reliable, high-visibility 48-state dry van, refrigerated, and dedicated truckload capacity trusted by enterprise leaders including ${alt}.`,
       image: img ? img.currentSrc || img.getAttribute('src') : '',
       isLogo: true,
       floatTag: 'VERIFIED ENTERPRISE PARTNER',
@@ -596,8 +774,8 @@ function extractCardPayload(el) {
       specs,
     };
   } else if (isBlog) {
-    category = 'FREIGHT & CDL INSIGHTS';
-    badge = 'DISPATCH JOURNAL';
+    category = 'DISPATCH JOURNAL';
+    badge = 'FREIGHT & CDL INSIGHTS';
     secondaryHref = 'blog.html';
     secondaryLabel = 'READ ALL ARTICLES →';
   }
@@ -626,7 +804,7 @@ function extractCardPayload(el) {
 }
 
 function bindInteractive3DCards(modalApi, reducedMotion) {
-  const selectors = [
+  const groupSelectors = [
     '.service-visual-card',
     '.industry-tile',
     '.why-photo-tile',
@@ -641,51 +819,73 @@ function bindInteractive3DCards(modalApi, reducedMotion) {
     '.value-card',
   ];
 
-  const cards = document.querySelectorAll(selectors.join(','));
-  cards.forEach((card) => {
-    if (card.dataset.spatialBound === '1') return;
-    card.dataset.spatialBound = '1';
-    card.classList.add('js-spatial-interactive');
+  const defaultItems = [];
 
-    // Add crisp subtle 3D badge hint on visual cards
-    if (
-      card.classList.contains('service-visual-card') ||
-      card.classList.contains('industry-tile') ||
-      card.classList.contains('why-photo-tile')
-    ) {
-      const hint = document.createElement('span');
-      hint.className = 'js-spatial-chip';
-      hint.setAttribute('aria-hidden', 'true');
-      hint.textContent = '3D VIEW';
-      card.appendChild(hint);
+  groupSelectors.forEach((sel) => {
+    const nodes = [...document.querySelectorAll(sel)];
+    if (!nodes.length) return;
+
+    // Deduplicate partner marquee clones by title so sidebar stays crisp
+    const uniqueNodes = [];
+    const seenKeys = new Set();
+    nodes.forEach((n) => {
+      const payload = extractCardPayload(n);
+      const key = `${sel}::${payload.title}`;
+      if (!seenKeys.has(key)) {
+        seenKeys.add(key);
+        uniqueNodes.push({ el: n, payload });
+      }
+    });
+    const groupPayloads = uniqueNodes.map((u) => u.payload);
+
+    if (!defaultItems.length && (sel === '.service-visual-card' || sel === '.industry-tile' || sel === '.why-photo-tile' || sel === '.path-card' || sel === '.blog-card')) {
+      defaultItems.push(...groupPayloads);
     }
 
-    // Subtle real-time 3D perspective tilt on desktop pointer hover
-    if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
-      card.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const rect = card.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        const rx = (-ny * 7.5).toFixed(2);
-        const ry = (nx * 9.5).toFixed(2);
-        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(8px)`;
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
-      });
-    }
+    nodes.forEach((card) => {
+      if (card.dataset.spatialBound === '1') return;
+      card.dataset.spatialBound = '1';
+      card.classList.add('js-spatial-interactive');
 
-    // Clicking anywhere on the card surface (outside a real link/button) opens the Fallen-Breed 3D Display!
-    card.addEventListener('click', (e) => {
-      // Allow actual navigation links & buttons inside cards to trigger their own 3D page warp
-      if (e.target.closest('a, button, input, select, textarea, summary')) return;
-      // Ignore partner carousel drag gestures
-      if (card.closest('.partners-carousel.is-dragging')) return;
+      const ownPayload = extractCardPayload(card);
+      const idxInGroup = Math.max(0, groupPayloads.findIndex((p) => p.title === ownPayload.title));
 
-      e.preventDefault();
-      const payload = extractCardPayload(card);
-      modalApi.openModal(payload);
+      // Always-visible sleek 3D VIEW badge on visual cards so users immediately know every card opens the 3D Corridor Showroom
+      if (
+        card.classList.contains('service-visual-card') ||
+        card.classList.contains('industry-tile') ||
+        card.classList.contains('why-photo-tile')
+      ) {
+        const hint = document.createElement('span');
+        hint.className = 'js-spatial-chip';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = '3D VIEW';
+        card.appendChild(hint);
+      }
+
+      if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const rect = card.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-ny * 7.5).toFixed(2);
+          const ry = (nx * 9.5).toFixed(2);
+          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(8px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      }
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, input, select, textarea, summary')) return;
+        if (card.closest('.partners-carousel.is-dragging')) return;
+        e.preventDefault();
+        modalApi.openModal(groupPayloads, idxInGroup);
+      });
     });
   });
+
+  return { defaultItems };
 }

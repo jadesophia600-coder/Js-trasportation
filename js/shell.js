@@ -313,10 +313,10 @@ function injectPageTransitionOverlay() {
   el.innerHTML = `
     <div class="js-page-transition__bar js-page-transition__bar--top"></div>
     <div class="js-page-transition__stage">
-      <div class="js-page-transition__bg" aria-hidden="true"></div>
+      <div class="js-page-transition__corridor" aria-hidden="true"></div>
       <div class="js-page-transition__content">
         <div class="js-page-transition__wordmark">JS TRANSPORTATION</div>
-        <div class="js-page-transition__label" id="jsPageTransitionLabel">LOADING</div>
+        <div class="js-page-transition__label" id="jsPageTransitionLabel">ENTERING CORRIDOR</div>
         <div class="js-loading-rail"><div class="js-loading-rail__bar" id="jsPageTransitionBar"></div></div>
       </div>
     </div>
@@ -440,14 +440,19 @@ function bindShellInteractions() {
         link.getAttribute('data-hud-preview') ||
         (link.textContent || 'LOADING').replace(/[→↗]/g, '').trim().toUpperCase().slice(0, 32) ||
         'LOADING';
-      transitionLabel.textContent = `LOADING // ${niceLabel}`;
+      transitionLabel.textContent = `ENTERING // ${niceLabel}`;
       transitionEl.classList.add('is-active');
       requestAnimationFrame(() => {
         transitionBar.style.transform = 'scaleX(1)';
       });
-      setTimeout(() => {
+
+      // Pre-warm destination page while camera drives forward down the 3D corridor (Fallen Breed style)
+      const warmDest = fetch(href, { credentials: 'same-origin' }).catch(() => null);
+      const minFlyMs = new Promise((r) => setTimeout(r, 780));
+      const maxCapMs = new Promise((r) => setTimeout(r, 1050));
+      Promise.race([Promise.all([minFlyMs, warmDest]), maxCapMs]).then(() => {
         window.location.href = href;
-      }, 460);
+      });
     } else {
       window.location.href = href;
     }
