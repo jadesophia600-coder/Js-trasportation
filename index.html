@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
@@ -106,73 +106,63 @@
     <!-- ====================================================================
          1. CINEMATIC 3D SEMI-TRUCK HERO SECTION
          ==================================================================== -->
-    <section class="hero hero--xray" id="heroSection" aria-label="JS Transportation Hero">
+    <section class="hero hero--editorial" id="heroSection" aria-label="JS Transportation Hero">
       <div class="hero__stage">
-        <!-- High-resolution cinematic semi-truck poster (instant frame-0 fallback while 3D boots) -->
+        <!-- Real high-resolution twilight Peterbilt fleet poster & crisp watermark-free fleet film -->
         <img src="assets/images/hero-truck-fallback.jpg"
-          alt="JS Transportation Class-8 American semi-truck on midnight asphalt" class="hero__fallback"
+          alt="JS Transportation Class-8 Peterbilt tractor fleet lined up at twilight" class="hero__fallback"
           fetchpriority="high" />
-        <!-- Live 60FPS Three.js 3D Holographic X-Ray Freight Semi-Truck Stage -->
-        <div class="hero__canvas-wrap" id="heroTruck3D" aria-hidden="true"></div>
-        <div class="hero__vignette hero__vignette--xray" aria-hidden="true"></div>
-
-        <!-- Floating Live Glass Telemetry Callout Pins Over the Moving 3D Truck (Einride / Terminal Style) -->
-        <div class="hero-xray-pins" aria-hidden="true">
-          <div class="hero-pin hero-pin--ring">
-            <div class="hero-pin__bubble">
-              <strong>98%</strong>
-              <span>On-Time</span>
-            </div>
-            <span class="hero-pin__anchor"></span>
-          </div>
-
-          <div class="hero-pin hero-pin--cargo">
-            <div class="hero-pin__card">
-              <div class="hero-pin__card-head">
-                <span class="dot"></span>
-                <span>Cargo Capacity · 53' Trailer</span>
-              </div>
-              <div class="hero-pin__bar">
-                <span class="hero-pin__bar-fill"></span>
-              </div>
-            </div>
-            <span class="hero-pin__stem"></span>
-            <span class="hero-pin__anchor"></span>
-          </div>
-        </div>
+        <video
+          class="hero__video"
+          id="heroTruckVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          poster="assets/images/hero-truck-fallback.jpg"
+          aria-hidden="true"
+        >
+          <source src="assets/video/mbe-bg.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__vignette hero__vignette--editorial" aria-hidden="true"></div>
       </div>
 
       <div class="container hero__container hero__container--xray">
         <div class="hero__editorial">
           <div class="hero__kicker">
-            <span class="hero__kicker-tag">ASSET-BASED FREIGHT NETWORK</span>
-            <span>EST. 2008 · KANSAS CITY HQ · 48 STATES</span>
+            <span class="hero__kicker-tag">Asset-Based Carrier &amp; 3PL</span>
+            <span>Kansas City, KS &middot; Operating Since 2008</span>
           </div>
 
           <h1 class="t-hero hero__title hero__title--refined">
-            <span class="hero__title-line"><span>The Future of</span></span>
-            <span class="hero__title-line"><span class="hero__title-silver">Freight</span> <span class="hero__title-accent">Mobility.</span></span>
+            <span class="hero__title-line"><span>Built to move.</span></span>
+            <span class="hero__title-line"><span class="hero__title-silver">Driven to</span> <span class="hero__title-accent">deliver.</span></span>
           </h1>
 
           <div class="hero__sub-row">
+            <p class="hero__subtitle">
+              Family-owned dry van, refrigerated, and dedicated truckload transportation serving America&rsquo;s leading shippers across 48 states with live 15-minute GPS visibility.
+            </p>
             <div class="hero__ctas">
               <a href="quote.html" class="btn btn--primary" data-nav-transition>
-                <span>Request Freight Capacity</span>
+                <span>Request a Quote</span>
                 <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
                 </svg>
               </a>
-              <button type="button" class="btn btn--3d-launch" onclick="document.getElementById('jsCornerShowroom')?.click()">
-                <span>3D Corridor View</span>
+              <a href="drive.html" class="btn btn--glass" data-nav-transition>
+                <span>Drive With Us</span>
                 <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Architectural Stats + Mission Summary (Exact Video Reference Composition) -->
+        <!-- Clean Executive Metrics Strip -->
         <div class="hero-xray-footer">
           <div class="hero-xray-stats" aria-label="JS Transportation Key Metrics">
             <div class="hero-xray-stat">
@@ -184,19 +174,22 @@
               <span>On-Time Rate</span>
             </div>
             <div class="hero-xray-stat">
+              <strong>90%</strong>
+              <span>Driver Retention</span>
+            </div>
+            <div class="hero-xray-stat">
               <strong>48</strong>
               <span>States Covered</span>
             </div>
           </div>
 
           <p class="hero-xray-summary">
-            Building America&rsquo;s dependable asset-based freight backbone through owned late-model tractors,
-            53&prime; dry &amp; refrigerated trailers, and live 15-minute CTL GPS visibility since 2008.
+            USDOT 1721987 &middot; MC 633631 &middot; NMSDC Certified MBE Carrier &middot; 24/7 Direct Dispatch
           </p>
         </div>
       </div>
 
-      <!-- Center White Chamfered Scroll Tab Notch (Fusing Video Reference + Terminal Industries) -->
+      <!-- Clean White Architectural Scroll Tab -->
       <a href="#partnersBand" class="hero__scroll-notch" aria-label="Scroll to Partners">
         <span class="hero__scroll-notch-arrow" aria-hidden="true">&darr;</span>
         <span>Scroll</span>
@@ -817,122 +810,110 @@
     </section>
 
     <!-- ====================================================================
-         5B. TERMINAL × FALLEN BREED FUSION: MODULAR FREIGHT OS + LIVE ROI CALCULATOR
+         5B. ASSET-BASED PLATFORM CAPABILITIES + INTERACTIVE FREIGHT SAVINGS ESTIMATOR
          ==================================================================== -->
     <section class="section section--light ti-blueprint-section" id="freight-os-platform">
-      <div class="ti-blueprint-crosshairs" aria-hidden="true"></div>
       <div class="container" style="position:relative;z-index:2">
-        <!-- Terminal-Style Two-Tone Monumental Kinetic Platform Header -->
         <div class="ti-platform-head reveal-up">
-          <span class="ti-kicker-pill">JS FREIGHT OPERATING SYSTEM · 48 STATES</span>
+          <span class="ti-kicker-pill">Nationwide Asset-Based Operations</span>
           <h2 class="ti-split-headline">
-            <span class="ti-split-headline__muted">One Asset-Based Fleet.</span>
-            <span class="ti-split-headline__bold">Infinite Possibilities.</span>
+            <span class="ti-split-headline__muted">One owned fleet.</span>
+            <span class="ti-split-headline__bold">Complete accountability.</span>
           </h2>
           <p class="ti-platform-sub">
-            From gate to dock across 48 states, replace fragmented brokers with owned equipment, live 15-minute CTL
-            GPS telemetry, drop-and-hook velocity, and direct Kansas City dispatch accountability.
+            From Kansas City across all 48 states, we replace fragmented brokerage handoffs with company-owned
+            equipment, live 15-minute CTL GPS visibility, and direct 24/7 dispatch.
           </p>
         </div>
 
-        <!-- 4-Pillar Modular Switcher + Computer-Vision Telemetry Stage (Links to Fallen Breed 3D Corridor) -->
+        <!-- Clean 4-Pillar Operations Switcher (Real Photography, Zero Fake Scanlines) -->
         <div class="ti-modular-grid reveal-up" id="tiModularOs">
-          <div class="ti-modular-tabs" role="tablist" aria-label="JS Freight Operating System Modules">
+          <div class="ti-modular-tabs" role="tablist" aria-label="JS Operations Capabilities">
             <button type="button" class="ti-mod-tab is-active" role="tab" aria-selected="true"
               data-mod-idx="0"
-              data-mod-code="SYS // 01 · GATE-TO-DOCK GPS"
-              data-mod-title="15-MINUTE LIVE CTL VISIBILITY"
-              data-mod-desc="Automated 15-minute satellite GPS pings, predictive arrival ETAs, and instant signed digital POD & BOL uploads the second wheels stop at the dock."
+              data-mod-code="01 · Live Load Tracking"
+              data-mod-title="15-Minute GPS Visibility & Instant POD"
+              data-mod-desc="Automated 15-minute satellite updates, accurate arrival ETAs, and signed digital Proof of Delivery & Bill of Lading uploaded immediately upon unloading."
               data-mod-img="assets/images/why-choose/tracking.png"
-              data-mod-hud="UNIT #402 · GPS LOCK · PING 15M · ETA ON-TIME"
-              data-mod-metric="98% ON-TIME">
+              data-mod-hud="CTL Dispatch · Live 15-Min GPS Updates"
+              data-mod-metric="98% On-Time">
               <span class="ti-mod-tab__num">01</span>
               <div>
-                <strong>Gate-to-Dock Visibility</strong>
-                <span>15-min GPS telemetry &amp; instant POD</span>
+                <strong>Real-Time Load Visibility</strong>
+                <span>15-minute GPS pings &amp; instant digital POD</span>
               </div>
             </button>
 
             <button type="button" class="ti-mod-tab" role="tab" aria-selected="false"
               data-mod-idx="1"
-              data-mod-code="SYS // 02 · TRAILER POOLS"
-              data-mod-title="DROP &amp; HOOK DOCK VELOCITY"
-              data-mod-desc="Pre-staged 53-foot JS Transportation trailer pools eliminate live-load bottlenecks, slash detention charges, and keep high-volume distribution centers moving."
+              data-mod-code="02 · Trailer Pools"
+              data-mod-title="Drop & Hook Dock Efficiency"
+              data-mod-desc="Pre-staged 53-foot JS Transportation trailer pools eliminate live-load delays, reduce dock dwell time, and protect your facility from costly detention fees."
               data-mod-img="assets/images/service-ftl.jpg"
-              data-mod-hud="DOCK BAY 14 · 53' TRAILER POOL · ZERO DETENTION"
-              data-mod-metric="-42% DWELL">
+              data-mod-hud="Pre-Staged 53' Trailer Pools"
+              data-mod-metric="Zero Detention Focus">
               <span class="ti-mod-tab__num">02</span>
               <div>
-                <strong>Drop &amp; Hook Velocity</strong>
-                <span>Pre-staged 53' trailers, zero bottlenecks</span>
+                <strong>Drop &amp; Hook Programs</strong>
+                <span>Pre-staged 53&prime; trailers for faster dock turns</span>
               </div>
             </button>
 
             <button type="button" class="ti-mod-tab" role="tab" aria-selected="false"
               data-mod-idx="2"
-              data-mod-code="SYS // 03 · COLD CHAIN"
-              data-mod-title="-10°F TO +65°F THERMAL INTEGRITY"
-              data-mod-desc="Continuous temperature-monitored refrigerated transport built for FDA/USDA food, beverage, pharmaceutical, and animal health shippers nationwide."
+              data-mod-code="03 · Temperature Control"
+              data-mod-title="Precision Cold-Chain Freight (-10°F to +65°F)"
+              data-mod-desc="Continuous thermal monitoring and FDA/USDA compliant refrigerated handling built for food, beverage, pharmaceutical, and animal health supply chains."
               data-mod-img="assets/images/service-reefer.jpg"
-              data-mod-hud="REEFER #218 · SETPOINT 34.0°F · FDA COMPLIANT"
-              data-mod-metric="-10°F TO +65°F">
+              data-mod-hud="Continuous Climate Monitoring"
+              data-mod-metric="-10°F to +65°F">
               <span class="ti-mod-tab__num">03</span>
               <div>
-                <strong>Precision Cold Chain</strong>
-                <span>Continuous climate monitoring &amp; logging</span>
+                <strong>Refrigerated Cold Chain</strong>
+                <span>Continuous thermal compliance &amp; logging</span>
               </div>
             </button>
 
             <button type="button" class="ti-mod-tab" role="tab" aria-selected="false"
               data-mod-idx="3"
-              data-mod-code="SYS // 04 · ASSET CARRIER"
-              data-mod-title="OWNED FLEET · ZERO BROKER HANDOFFS"
-              data-mod-desc="40+ company-owned Peterbilt & Kenworth tractors maintained in our Kansas City in-house shop — backed by 90% driver retention and 24/7 direct dispatch."
-              data-mod-img="assets/images/fleet-lineup.jpg"
-              data-mod-hud="KC HQ · USDOT 1721987 · 40+ OWNED TRACTORS"
-              data-mod-metric="90% RETENTION">
+              data-mod-code="04 · Owned Assets"
+              data-mod-title="40+ Owned Tractors & In-House KC Maintenance"
+              data-mod-desc="Late-model Peterbilt and Kenworth tractors serviced in our Kansas City maintenance shop, driven by a veteran team with 90% driver retention."
+              data-mod-img="assets/images/service-fleet.jpg"
+              data-mod-hud="Edwardsville, KS Headquarters"
+              data-mod-metric="90% Retention">
               <span class="ti-mod-tab__num">04</span>
               <div>
                 <strong>Direct Asset Dispatch</strong>
-                <span>Owned tractors, in-house KC shop, 24/7 desk</span>
+                <span>Company-owned equipment &amp; 24/7 KC dispatch</span>
               </div>
             </button>
           </div>
 
-          <!-- Chamfered Computer-Vision Telemetry Stage -->
+          <!-- Clean Editorial Media Stage -->
           <div class="ti-modular-stage ti-chamfer-card">
             <div class="ti-modular-stage__media">
-              <img id="tiModImg" src="assets/images/why-choose/tracking.png" alt="JS Freight Operating System Live View" loading="lazy" />
-              <div class="ti-cv-overlay" aria-hidden="true">
-                <div class="ti-cv-reticle">
-                  <span class="ti-cv-corner ti-cv-corner--tl"></span>
-                  <span class="ti-cv-corner ti-cv-corner--tr"></span>
-                  <span class="ti-cv-corner ti-cv-corner--bl"></span>
-                  <span class="ti-cv-corner ti-cv-corner--br"></span>
-                  <span class="ti-cv-scanline"></span>
-                </div>
-                <div class="ti-cv-tag">
-                  <span class="ti-cv-dot"></span>
-                  <span id="tiModHud">UNIT #402 · GPS LOCK · PING 15M · ETA ON-TIME</span>
-                </div>
-                <div class="ti-cv-metric" id="tiModMetric">98% ON-TIME</div>
+              <img id="tiModImg" src="assets/images/why-choose/tracking.png" alt="JS Transportation Real-Time Load Tracking" loading="lazy" />
+              <div class="ti-stage-caption" aria-hidden="true">
+                <span class="ti-stage-caption__label" id="tiModHud">CTL Dispatch · Live 15-Min GPS Updates</span>
+                <span class="ti-stage-caption__metric" id="tiModMetric">98% On-Time</span>
               </div>
             </div>
             <div class="ti-modular-stage__body">
-              <span class="t-mono ti-mod-code" id="tiModCode">SYS // 01 · GATE-TO-DOCK GPS</span>
-              <h3 class="ti-mod-title" id="tiModTitle">15-MINUTE LIVE CTL VISIBILITY</h3>
+              <span class="ti-mod-code" id="tiModCode">01 · Live Load Tracking</span>
+              <h3 class="ti-mod-title" id="tiModTitle">15-Minute GPS Visibility &amp; Instant POD</h3>
               <p class="ti-mod-desc" id="tiModDesc">
-                Automated 15-minute satellite GPS pings, predictive arrival ETAs, and instant signed digital POD &amp; BOL
-                uploads the second wheels stop at the dock.
+                Automated 15-minute satellite updates, accurate arrival ETAs, and signed digital Proof of Delivery &amp; Bill
+                of Lading uploaded immediately upon unloading.
               </p>
               <div class="ti-mod-actions">
-                <button type="button" class="btn btn--primary" id="tiLaunch3DBtn">
-                  <span>Inspect In 3D Corridor</span>
+                <a href="quote.html" class="btn btn--primary" data-nav-transition>
+                  <span>Request Lane Capacity</span>
                   <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                     <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
                   </svg>
-                </button>
-                <a href="quote.html" class="btn btn--ghost" data-nav-transition>Request Lane Capacity</a>
+                </a>
+                <a href="services.html" class="btn btn--ghost" data-nav-transition>Explore All Services</a>
               </div>
             </div>
           </div>
@@ -1040,7 +1021,7 @@
     <!-- Terminal-Style Chamfered Cutout Full-Bleed Highway Executive Quote Showcase -->
     <section class="ti-quote-band" aria-label="Shipper Partner Testimonial">
       <div class="ti-quote-band__notch" aria-hidden="true"></div>
-      <img src="assets/images/fleet-lineup.jpg" alt="JS Transportation Peterbilt tractor fleet lined up at twilight" class="ti-quote-band__bg" loading="lazy" />
+      <img src="assets/images/service-fleet.jpg" alt="JS Transportation Peterbilt tractor fleet lined up at twilight" class="ti-quote-band__bg" loading="lazy" />
       <div class="ti-quote-band__shade" aria-hidden="true"></div>
       <div class="container ti-quote-band__inner reveal-up">
         <span class="t-mono ti-quote-band__tag">VERIFIED SHIPPER PERFORMANCE · 98% ON-TIME · 100M+ MILES</span>
@@ -1399,45 +1380,39 @@
   <script type="module">
     import { initShell } from './js/shell.js';
     import { initMotion } from './js/motion.js';
-    import { SemiTruckScene } from './js/three/truck-scene.js';
 
-    // Always initialize navigation, footer, and page motion immediately
     initShell('home');
     initMotion();
 
-    // Boot Live 60FPS Three.js Holographic X-Ray 3D Semi-Truck Hero Background
+    // Smooth autoplay controller for Hero & Why-JS real twilight fleet films (Chrome, Safari, iOS safe)
     const heroSection = document.getElementById('heroSection');
-    const hero3DContainer = document.getElementById('heroTruck3D');
-    let heroTruckScene = null;
-
-    if (hero3DContainer && heroSection) {
-      heroTruckScene = new SemiTruckScene(hero3DContainer, {
-        mode: 'hero',
-        trailerType: 'dryvan',
-        onReady: () => heroSection.classList.add('is-3d-ready'),
-        onError: () => heroSection.classList.remove('is-3d-ready'),
-      });
-      window.addEventListener('scroll', () => {
-        if (!heroTruckScene) return;
-        const p = Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(1, heroSection.offsetHeight)));
-        heroTruckScene.setScrollProgress(p);
-      }, { passive: true });
-    }
-
-    // Resilient autoplay controller for Why-JS MBE Twilight Fleet background video
+    const heroVideo = document.getElementById('heroTruckVideo');
     const fleetVideo = document.getElementById('whyFleetVideo');
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (fleetVideo) {
-      fleetVideo.muted = true;
-      fleetVideo.defaultMuted = true;
-      fleetVideo.playsInline = true;
+    const allVideos = [heroVideo, fleetVideo].filter(Boolean);
+
+    if (heroVideo && heroSection) {
+      const markReady = () => heroSection.classList.add('is-video-ready');
+      if (heroVideo.readyState >= 2) markReady();
+      heroVideo.addEventListener('loadeddata', markReady, { once: true });
+      heroVideo.addEventListener('playing', markReady, { once: true });
+    }
+
+    if (allVideos.length) {
+      allVideos.forEach((v) => {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+      });
       const ensurePlay = () => {
-        if (reducedMotion) {
-          fleetVideo.pause();
-          return;
-        }
-        const p = fleetVideo.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
+        allVideos.forEach((v) => {
+          if (reducedMotion) {
+            v.pause();
+            return;
+          }
+          const p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        });
       };
       ensurePlay();
       window.addEventListener('js-intro-dismissed', ensurePlay);

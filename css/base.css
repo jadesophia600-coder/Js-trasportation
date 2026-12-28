@@ -360,134 +360,22 @@ a {
   color: var(--js-white);
 }
 
-/* Fallen-Breed 3D First-Person Corridor Fly-Through Page Transition */
+/* Clean Fast Silk Page Fade Transition */
 .js-page-transition {
   position: fixed;
   inset: 0;
   z-index: 9800;
-  background: #000000;
+  background: rgba(11, 25, 44, 0.96);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: opacity 0.28s ease, visibility 0.28s ease;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
 }
 
 .js-page-transition.is-active {
   opacity: 1;
   visibility: visible;
   pointer-events: all;
-}
-
-.js-page-transition__bar {
-  position: relative;
-  z-index: 3;
-  height: clamp(38px, 6vh, 58px);
-  background: #000000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.js-page-transition__stage {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #050a14;
-}
-
-/* Photorealistic 3D Corridor that physically flies forward toward the back bay on every click! */
-.js-page-transition__corridor {
-  position: absolute;
-  inset: -4%;
-  background:
-    radial-gradient(circle at center, rgba(11, 25, 44, 0.14) 0%, rgba(0, 0, 0, 0.68) 100%),
-    url('../assets/images/spatial-3d-corridor.jpg') center center / cover no-repeat;
-  transform: scale(1.0);
-  transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.js-page-transition.is-active .js-page-transition__corridor {
-  transform: scale(1.42);
-}
-
-.js-page-transition__content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-  padding: 0 24px;
-  transform: perspective(1000px) translateZ(-70px) scale(0.94);
-  transition: transform 0.52s var(--ease-expo);
-}
-
-.js-page-transition.is-active .js-page-transition__content {
-  transform: perspective(1000px) translateZ(0) scale(1);
-}
-
-.js-page-transition__wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 6.2vw, 5.2rem);
-  letter-spacing: 0.08em;
-  line-height: 0.94;
-  color: #ffffff;
-  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.92);
-}
-
-.js-page-transition__label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-}
-
-.js-page-transition .js-loading-rail__bar {
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Smooth Fallen-Breed 3D Room Mouse Panning on Hero & Subpage Backdrops */
-.hero__stage,
-.page-hero__bg {
-  transform: translate3d(var(--js-pan-x, 0px), var(--js-pan-y, 0px), 0) scale(1.04);
-  will-change: transform;
-}
-
-/* 3D Perspective Page Departure & Arrival */
-#main-content {
-  transform-origin: center top;
-  transition: transform 0.52s var(--ease-expo), opacity 0.44s ease, filter 0.44s ease;
-}
-
-#main-content.js-3d-departing {
-  transform: perspective(1400px) translateZ(-160px) rotateX(4deg) scale(0.93);
-  opacity: 0.25;
-  filter: blur(2px);
-}
-
-#main-content.js-3d-arriving {
-  transform: perspective(1400px) translateZ(-110px) rotateX(3deg) scale(0.95);
-  opacity: 0;
-  transition: none;
-}
-
-#main-content.js-3d-arriving.is-arrived {
-  transform: perspective(1400px) translateZ(0) rotateX(0deg) scale(1);
-  opacity: 1;
-  transition: transform 0.68s var(--ease-expo), opacity 0.54s ease;
 }
 
 /* ==========================================================================
@@ -1929,6 +1817,182 @@ html.spatial-modal-open body {
   .js-spatial-dossier,
   .js-spatial-stats {
     padding: 18px 16px;
+  }
+}
+
+/* ==========================================================================
+   CLEAN ARCHITECTURAL EDITORIAL DETAIL LIGHTBOX (ZERO VIDEO-GAME CHROME)
+   ========================================================================== */
+
+html.spatial-modal-open,
+html.spatial-modal-open body {
+  overflow: hidden;
+}
+
+.js-ed-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 32px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.26s ease, visibility 0.26s ease;
+}
+
+.js-ed-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.js-ed-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 15, 28, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.js-ed-modal__card {
+  position: relative;
+  z-index: 2;
+  width: min(920px, 100%);
+  max-height: 90vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: #ffffff;
+  color: #0b192c;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 32px 84px rgba(4, 10, 20, 0.45);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.32s var(--ease-expo);
+}
+
+.js-ed-modal.is-open .js-ed-modal__card {
+  transform: translateY(0) scale(1);
+}
+
+.js-ed-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 25, 44, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  color: #0b192c;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.js-ed-modal__close:hover {
+  background: #0b192c;
+  color: #ffffff;
+}
+
+.js-ed-modal__media {
+  background: #0b192c;
+  min-height: 360px;
+}
+
+.js-ed-modal__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.js-ed-modal__body {
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.js-ed-modal__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--js-crimson);
+}
+
+.js-ed-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #0b192c;
+}
+
+.js-ed-modal__desc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.js-ed-modal__specs {
+  list-style: none;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(11, 25, 44, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.js-ed-modal__specs li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.84rem;
+  color: #334155;
+}
+
+.js-ed-modal__specs li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--js-crimson);
+}
+
+.js-ed-modal__actions {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 780px) {
+  .js-ed-modal__card {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .js-ed-modal__media {
+    min-height: 210px;
+    max-height: 230px;
+  }
+  .js-ed-modal__body {
+    padding: 22px 20px;
   }
 }
 

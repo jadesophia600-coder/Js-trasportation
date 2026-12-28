@@ -310,18 +310,6 @@ function injectPageTransitionOverlay() {
   el.id = 'jsPageTransition';
   el.className = 'js-page-transition';
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `
-    <div class="js-page-transition__bar js-page-transition__bar--top"></div>
-    <div class="js-page-transition__stage">
-      <div class="js-page-transition__corridor" aria-hidden="true"></div>
-      <div class="js-page-transition__content">
-        <div class="js-page-transition__wordmark">JS TRANSPORTATION</div>
-        <div class="js-page-transition__label" id="jsPageTransitionLabel">ENTERING CORRIDOR</div>
-        <div class="js-loading-rail"><div class="js-loading-rail__bar" id="jsPageTransitionBar"></div></div>
-      </div>
-    </div>
-    <div class="js-page-transition__bar js-page-transition__bar--bottom">&copy; ${new Date().getFullYear()} JS Transportation LLC. All Rights Reserved.</div>
-  `;
   document.body.appendChild(el);
 }
 
@@ -424,35 +412,12 @@ function bindShellInteractions() {
 
     e.preventDefault();
     setDrawer(false);
-    playSpatialClick('nav');
 
-    try {
-      sessionStorage.setItem('js_nav_3d_arrive', '1');
-    } catch {
-      // ignore
-    }
-
-    const mainEl = document.getElementById('main-content');
-    if (mainEl) mainEl.classList.add('js-3d-departing');
-
-    if (transitionEl && transitionLabel && transitionBar) {
-      const niceLabel =
-        link.getAttribute('data-hud-preview') ||
-        (link.textContent || 'LOADING').replace(/[→↗]/g, '').trim().toUpperCase().slice(0, 32) ||
-        'LOADING';
-      transitionLabel.textContent = `ENTERING // ${niceLabel}`;
+    if (transitionEl) {
       transitionEl.classList.add('is-active');
-      requestAnimationFrame(() => {
-        transitionBar.style.transform = 'scaleX(1)';
-      });
-
-      // Pre-warm destination page while camera drives forward down the 3D corridor (Fallen Breed style)
-      const warmDest = fetch(href, { credentials: 'same-origin' }).catch(() => null);
-      const minFlyMs = new Promise((r) => setTimeout(r, 780));
-      const maxCapMs = new Promise((r) => setTimeout(r, 1050));
-      Promise.race([Promise.all([minFlyMs, warmDest]), maxCapMs]).then(() => {
+      setTimeout(() => {
         window.location.href = href;
-      });
+      }, 170);
     } else {
       window.location.href = href;
     }

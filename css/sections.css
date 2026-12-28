@@ -44,6 +44,26 @@
   pointer-events: none;
 }
 
+.hero__vignette--editorial {
+  background:
+    linear-gradient(180deg, rgba(8, 17, 32, 0.56) 0%, rgba(8, 17, 32, 0.14) 28%, rgba(8, 17, 32, 0.22) 68%, rgba(8, 17, 32, 0.88) 100%),
+    linear-gradient(90deg, rgba(8, 17, 32, 0.86) 0%, rgba(8, 17, 32, 0.56) 38%, rgba(8, 17, 32, 0.14) 68%, rgba(8, 17, 32, 0.1) 100%);
+}
+
+.btn--glass {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+
+.btn--glass:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b192c;
+}
+
 .hero__vignette--xray {
   background:
     linear-gradient(180deg, rgba(5, 9, 18, 0.52) 0%, rgba(5, 9, 18, 0.04) 26%, rgba(5, 9, 18, 0.14) 68%, rgba(5, 9, 18, 0.88) 100%),
@@ -456,12 +476,9 @@
 
 .partners-band--terminal {
   background: #ffffff;
-  padding-top: clamp(3rem, 5.5vw, 4.75rem);
-  padding-bottom: clamp(3.2rem, 5.5vw, 5rem);
-  background-image:
-    linear-gradient(to right, rgba(11, 25, 44, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 25, 44, 0.04) 1px, transparent 1px);
-  background-size: 120px 120px;
+  padding-top: clamp(3.5rem, 6vw, 5.25rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+  border-bottom: 1px solid rgba(11, 25, 44, 0.07);
 }
 
 .partners-band__terminal-head {
@@ -3813,17 +3830,54 @@ html.intro-locked body {
   flex: 1;
 }
 
+.ti-stage-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(11, 25, 44, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.ti-stage-caption__label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.ti-stage-caption__metric {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--js-crimson-bright);
+  white-space: nowrap;
+}
+
 .ti-mod-code {
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--js-crimson-bright);
 }
 
 .ti-mod-title {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
-  line-height: 1.02;
-  letter-spacing: 0.03em;
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: #ffffff;
 }
 
