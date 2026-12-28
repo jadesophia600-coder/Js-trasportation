@@ -241,6 +241,7 @@ export function initIntroGate() {
   let trafficPulses = [];
   let cloudLayers = [];
   let diveStreaks = [];
+  let highPlane = { x: -0.14, y: 0.26, vx: 0.052, vy: 0.011 };
 
   function samplePolyline(pts, t) {
     const clamped = Math.max(0, Math.min(1, t));
@@ -440,6 +441,104 @@ export function initIntroGate() {
       ctx.fill();
     }
 
+    // 3B. Passing High-Altitude Cargo Aircraft Silhouette + Blinking Wing Strobes (Fallen Breed Depth!)
+    if (!reducedMotion) {
+      highPlane.x += highPlane.vx * (launched ? 2.4 : 1) * dt;
+      highPlane.y += highPlane.vy * (launched ? 2.4 : 1) * dt;
+      if (highPlane.x > 1.22) {
+        highPlane.x = -0.18;
+        highPlane.y = 0.2 + Math.random() * 0.26;
+      }
+    }
+    const px = highPlane.x * W;
+    const py = highPlane.y * H;
+    const planeScale = (W < 640 ? 0.65 : 1) * (launched ? 1 + diveEase * 1.4 : 1);
+    const planeAlpha = launched ? Math.max(0, 1 - diveProgress * 1.6) : 0.92;
+    if (planeAlpha > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = masterOpacity * planeAlpha;
+      ctx.translate(px, py);
+      ctx.rotate(Math.atan2(highPlane.vy * H, highPlane.vx * W));
+      ctx.scale(planeScale, planeScale);
+
+      // Soft cast shadow onto clouds below
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      ctx.beginPath();
+      ctx.ellipse(-8, 18, 28, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sleek twin-jet cargo aircraft top-down silhouette
+      ctx.fillStyle = '#070d18';
+      ctx.beginPath();
+      ctx.moveTo(26, 0);
+      ctx.lineTo(6, -3.5);
+      ctx.lineTo(-4, -26);
+      ctx.lineTo(-10, -26);
+      ctx.lineTo(-6, -3.5);
+      ctx.lineTo(-20, -2.5);
+      ctx.lineTo(-26, -10);
+      ctx.lineTo(-29, -10);
+      ctx.lineTo(-26, 0);
+      ctx.lineTo(-29, 10);
+      ctx.lineTo(-26, 10);
+      ctx.lineTo(-20, 2.5);
+      ctx.lineTo(-6, 3.5);
+      ctx.lineTo(-10, 26);
+      ctx.lineTo(-4, 26);
+      ctx.lineTo(6, 3.5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle moonlight highlight along fuselage spine
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.28)';
+      ctx.fillRect(-20, -1, 42, 1.4);
+
+      // Blinking FAA wingtip strobes (red port, green starboard, flashing white tail)
+      const strobe = Math.sin(elapsed * 7.5) > 0.55;
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.9)';
+      ctx.beginPath();
+      ctx.arc(-7, -25.5, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.9)';
+      ctx.beginPath();
+      ctx.arc(-7, 25.5, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      if (strobe) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-25, 0, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 3C. Terminal-Style Subtle Satellite Lock-On Crosshair Framing the Glowing "JS" Core
+    const lockSize = Math.min(W, H) * (launched ? Math.max(0.18, 0.44 - diveEase * 0.24) : 0.46 + Math.sin(elapsed * 1.4) * 0.012);
+    const lockAlpha = launched ? Math.max(0, 0.52 - diveProgress * 0.75) : 0.28;
+    if (lockAlpha > 0.01) {
+      const lx = W * 0.5 - lockSize * 0.58;
+      const ly = H * 0.5 - lockSize * 0.42;
+      const lw = lockSize * 1.16;
+      const lh = lockSize * 0.84;
+      const arm = 18;
+      ctx.save();
+      ctx.strokeStyle = launched ? `rgba(249, 115, 22, ${lockAlpha + 0.35})` : `rgba(255, 255, 255, ${lockAlpha})`;
+      ctx.lineWidth = 1.25;
+      // 4 crisp corner brackets
+      ctx.beginPath();
+      ctx.moveTo(lx, ly + arm); ctx.lineTo(lx, ly); ctx.lineTo(lx + arm, ly);
+      ctx.moveTo(lx + lw - arm, ly); ctx.lineTo(lx + lw, ly); ctx.lineTo(lx + lw, ly + arm);
+      ctx.moveTo(lx, ly + lh - arm); ctx.lineTo(lx, ly + lh); ctx.lineTo(lx + arm, ly + lh);
+      ctx.moveTo(lx + lw - arm, ly + lh); ctx.lineTo(lx + lw, ly + lh); ctx.lineTo(lx + lw, ly + lh - arm);
+      ctx.stroke();
+
+      // Subtle satellite coordinate stamp above top-left bracket
+      ctx.fillStyle = `rgba(226, 232, 240, ${lockAlpha + 0.14})`;
+      ctx.font = '600 9px "JetBrains Mono", monospace';
+      ctx.fillText(launched ? 'TARGET LOCK // ENGAGING KC CORRIDOR' : '39.0608 N · 94.8191 W // KC INTERCHANGE', lx, ly - 8);
+      ctx.restore();
+    }
+
     // 4. Radial Golden Highway Speed-Streaks & Cloud-Break Bloom During High-Speed 3D Altitude Dive!
     if (launched && !reducedMotion && diveProgress > 0.08) {
       const streakIntensity = Math.sin(Math.min(1, (diveProgress - 0.08) / 0.82) * Math.PI);
@@ -494,6 +593,21 @@ export function initIntroGate() {
     edgeVig.addColorStop(1, 'rgba(0, 0, 0, 0.74)');
     ctx.fillStyle = edgeVig;
     ctx.fillRect(0, 0, W, H);
+
+    // 6. Terminal Industries Chamfered Cinema Aperture Shutters Opening Smoothly at Dive Climax!
+    if (launched && !reducedMotion && diveProgress > 0.58) {
+      const slitT = Math.min(1, (diveProgress - 0.58) / 0.34);
+      const slitEase = 1 - Math.pow(1 - slitT, 3);
+      const apertureH = H * 0.5 * (1 - slitEase);
+      if (apertureH > 2) {
+        ctx.fillStyle = 'rgba(7, 15, 28, 0.92)';
+        ctx.fillRect(0, 0, W, apertureH);
+        ctx.fillRect(0, H - apertureH, W, apertureH);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.75)';
+        ctx.fillRect(0, apertureH - 1.5, W, 1.5);
+        ctx.fillRect(0, H - apertureH, W, 1.5);
+      }
+    }
 
     ctx.restore();
   }

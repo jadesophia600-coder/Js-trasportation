@@ -99,15 +99,132 @@
 }
 
 .hero__editorial {
-  max-width: 550px;
+  max-width: 720px;
   min-width: 0;
 }
 
 .hero__title--refined {
-  font-size: clamp(2.95rem, 6.2vw, 6.5rem);
-  line-height: 0.92;
-  letter-spacing: 0.02em;
-  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.85);
+  font-size: clamp(2.55rem, 5.4vw, 5.35rem);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.72);
+}
+
+.hero__cv-hud {
+  position: absolute;
+  right: clamp(24px, 5vw, 84px);
+  top: 22%;
+  width: min(360px, 30vw);
+  height: 220px;
+  z-index: 3;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .hero__cv-hud {
+    display: block;
+  }
+}
+
+.hero__cv-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(249, 115, 22, 0.34);
+  border-radius: 10px;
+}
+
+.hero__cv-c {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--js-crimson-bright);
+  border-style: solid;
+}
+
+.hero__cv-c--tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+.hero__cv-c--tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+.hero__cv-c--bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
+.hero__cv-c--br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }
+
+.hero__cv-label {
+  position: absolute;
+  left: 12px;
+  bottom: -14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  background: rgba(11, 25, 44, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.hero__cv-label .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.btn--3d-launch {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Terminal Industries Signature White Bottom Chamfer Cutout on Hero */
+.hero__chamfer-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 44px;
+  z-index: 6;
+  background: #ffffff;
+  clip-path: polygon(0 100%, 100% 100%, 100% 0, 84% 0, 80% 100%, 20% 100%, 16% 0, 0 0);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hero__chamfer-bottom {
+    height: 22px;
+  }
+}
+
+.partners-band--terminal {
+  background: #ffffff;
+  padding-top: clamp(3rem, 5.5vw, 4.75rem);
+  padding-bottom: clamp(3.2rem, 5.5vw, 5rem);
+  background-image:
+    linear-gradient(to right, rgba(11, 25, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 25, 44, 0.04) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+
+.partners-band__terminal-head {
+  text-align: center;
+  margin-bottom: clamp(2rem, 3.8vw, 3.2rem);
+}
+
+.partners-band__terminal-title {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #0b192c;
 }
 
 .hero__title-silver {
@@ -142,7 +259,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 15px 20px;
+  padding: 14px 20px;
+  margin-bottom: 18px;
+  border-radius: 12px;
   background: rgba(11, 25, 44, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -3101,6 +3220,7 @@ html.intro-locked body {
   flex-direction: column;
   background: var(--js-steel-900);
   border: 1px solid var(--border-subtle);
+  border-radius: 14px;
   overflow: hidden;
   transition: border-color 0.25s ease, transform 0.3s var(--ease-expo), box-shadow 0.3s ease;
 }

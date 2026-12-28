@@ -110,40 +110,40 @@ a {
   margin-inline: auto;
 }
 
-/* Typography Helpers */
+/* Typography Helpers — Terminal Swiss-Tech Clean Hierarchy */
 .t-hero {
   font-family: var(--font-display);
   font-size: var(--text-hero);
-  line-height: 0.88;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  font-weight: 700;
 }
 
 .t-display-xl {
   font-family: var(--font-display);
   font-size: var(--text-display-xl);
-  line-height: 0.9;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  font-weight: 700;
 }
 
 .t-display-lg {
   font-family: var(--font-display);
   font-size: var(--text-display-lg);
-  line-height: 0.94;
-  letter-spacing: 0.015em;
-  text-transform: uppercase;
-  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  font-weight: 700;
 }
 
 .t-display-md {
-  font-family: var(--font-condensed);
+  font-family: var(--font-display);
   font-size: var(--text-display-md);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: none;
   font-weight: 700;
 }
 
@@ -188,16 +188,16 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 50px;
-  padding: 0 28px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   border: 1px solid var(--border-mid);
-  border-radius: var(--radius-none);
+  border-radius: 10px;
   background: rgba(11, 25, 44, 0.72);
   color: var(--js-white);
   cursor: pointer;
@@ -491,7 +491,7 @@ a {
 }
 
 /* ==========================================================================
-   FLOATING 3-COLUMN HUD HEADER (Fallen-Breed Signature Architecture)
+   TERMINAL INDUSTRIES FLOATING FROSTED PILL HEADER (SITE-WIDE)
    ========================================================================== */
 
 .hud-header {
@@ -525,21 +525,22 @@ a {
   pointer-events: none;
 }
 
+/* Unified Floating Frosted-Glass Pill Bar (Terminal Industries Signature) */
 .hud-header__inner {
-  width: min(1680px, 100%);
+  width: min(1240px, 100%);
   margin: 0 auto;
+  padding: 6px 8px 6px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-}
-
-@media (min-width: 1120px) {
-  .hud-header__inner {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 16px;
-  }
+  gap: 12px;
+  background: rgba(11, 25, 44, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(4, 10, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  pointer-events: auto;
 }
 
 .hud-brand-cluster,
@@ -549,33 +550,30 @@ a {
   pointer-events: auto;
 }
 
-/* Left Cluster: Brand Emblem + Rolling Location Telemetry */
 .hud-brand-cluster {
   display: inline-flex;
-  align-items: stretch;
-  background: rgba(11, 25, 44, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-hud);
+  align-items: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .hud-logo-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 11px;
-  border-right: 1px solid var(--border-subtle);
-  transition: background-color 0.2s ease;
+  padding: 4px 8px 4px 0;
+  border-right: 0;
+  transition: opacity 0.2s ease;
 }
 
 .hud-logo-link:hover {
-  background: rgba(255, 255, 255, 0.05);
+  opacity: 0.9;
 }
 
 .hud-logo-svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 
@@ -586,97 +584,40 @@ a {
 }
 
 .hud-logo-wordmark strong {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  letter-spacing: -0.02em;
   color: var(--js-white);
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .hud-logo-wordmark span {
   font-family: var(--font-mono);
-  font-size: 0.48rem;
-  letter-spacing: 0.16em;
+  font-size: 0.46rem;
+  letter-spacing: 0.14em;
   color: var(--js-chrome-300);
   text-transform: uppercase;
   margin-top: 2px;
 }
 
-/* Fallen-Breed Signature Rolling Location Indicator */
 .hud-location {
-  display: none;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--js-chrome-300);
-  white-space: nowrap;
+  display: none !important;
 }
 
-@media (min-width: 1520px) {
-  .hud-location {
-    display: inline-flex;
-  }
-}
-
-.hud-location__dot {
-  width: 5px;
-  height: 5px;
-  background: var(--js-crimson-bright);
-  box-shadow: 0 0 8px var(--js-crimson-bright);
-  flex-shrink: 0;
-}
-
-.hud-location__stack {
-  display: grid;
-  overflow: hidden;
-  height: 1.3em;
-  line-height: 1.3em;
-  color: var(--js-white);
-}
-
-.hud-location__text {
-  grid-area: 1 / 1;
-  transition: transform 0.22s var(--ease-sharp);
-}
-
-.hud-location__text--preview {
-  transform: translateY(105%);
-  color: var(--js-crimson-bright);
-}
-
-.hud-location.is-previewing .hud-location__text--current {
-  transform: translateY(-105%);
-}
-
-.hud-location.is-previewing .hud-location__text--preview {
-  transform: translateY(0);
-}
-
-/* Center Cluster: Individual Separated Compact Navigation Pills */
+/* Center Cluster: Clean Separated Compact Text Nav Links */
 .hud-nav {
   display: none;
-  justify-self: center;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
   padding: 0;
   background: transparent;
   border: 0;
   box-shadow: none;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1080px) {
   .hud-nav {
     display: inline-flex;
-  }
-}
-
-@media (min-width: 1120px) and (max-width: 1340px) {
-  .hud-nav {
-    gap: 6px;
   }
 }
 
@@ -685,21 +626,19 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 30px;
+  min-height: 32px;
   padding: 0 11px;
-  background: rgba(11, 25, 44, 0.78);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
-  color: var(--js-chrome-100);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(241, 245, 249, 0.84);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
   overflow: hidden;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .hud-nav__labels {
@@ -733,25 +672,24 @@ a {
 
 .hud-nav__link:hover,
 .hud-nav__link:focus-visible {
-  background: var(--js-chalk);
-  border-color: var(--js-chalk);
-  color: var(--js-obsidian);
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
 }
 
 .hud-nav__link.is-active {
-  background: var(--js-white);
-  border-color: var(--js-white);
-  color: var(--js-obsidian);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 600;
 }
 
-/* Right Utility Cluster: Live Dispatch Phone + Quote CTA */
+/* Right Utility Cluster: Terminal-Style Crisp Rounded Pill Buttons */
 .hud-utility {
   display: none;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1080px) {
   .hud-utility {
     display: inline-flex;
   }
@@ -760,26 +698,25 @@ a {
 .hud-dispatch-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 0 11px;
-  background: rgba(11, 25, 44, 0.84);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-hud);
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #ffffff;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  color: var(--js-chrome-100);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #0b192c;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .hud-dispatch-pill:hover {
-  border-color: var(--js-white);
-  color: var(--js-white);
+  background: #f1f5f9;
+  transform: translateY(-1px);
 }
 
 .hud-dispatch-pill__pulse {
@@ -795,11 +732,9 @@ a {
   0% {
     box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
   }
-
   70% {
     box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
   }
-
   100% {
     box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
   }
@@ -808,32 +743,32 @@ a {
 .hud-quote-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 0 13px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 9px;
   background: var(--js-crimson);
   border: 1px solid var(--js-crimson);
   color: var(--js-white);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: var(--shadow-hud);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .hud-quote-btn:hover,
 .hud-quote-btn:focus-visible,
 .hud-quote-btn.is-active {
-  background: var(--js-white);
-  border-color: var(--js-white);
-  color: var(--js-obsidian);
+  background: var(--js-crimson-bright);
+  border-color: var(--js-crimson-bright);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
-/* Mobile Toggle Button (Fallen-Breed 3-Dot Architectural Trigger) */
 .hud-mobile-actions {
   display: inline-flex;
   align-items: center;
@@ -841,7 +776,7 @@ a {
   flex-shrink: 0;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1080px) {
   .hud-mobile-actions {
     display: none;
   }

@@ -112,7 +112,7 @@
         <img src="assets/images/hero-truck-fallback.jpg"
           alt="JS Transportation Class-8 American semi-truck on midnight asphalt" class="hero__fallback"
           fetchpriority="high" />
-        <!-- Live Full-Bleed Background Highway Truck Video (Safari, Chrome, iOS & Android autoplay-safe) -->
+        <!-- Clean Watermark-Free Twilight Fleet Video (Zero Shutterstock Watermark!) -->
         <video
           class="hero__video"
           id="heroTruckVideo"
@@ -125,9 +125,19 @@
           poster="assets/images/hero-truck-fallback.jpg"
           aria-hidden="true"
         >
-          <source src="assets/video/hero-truck.mp4" type="video/mp4" />
+          <source src="assets/video/mbe-bg.mp4" type="video/mp4" />
         </video>
         <div class="hero__vignette" aria-hidden="true"></div>
+        <!-- Terminal-Style Subtle Live Computer-Vision Fleet Detection HUD -->
+        <div class="hero__cv-hud" aria-hidden="true">
+          <div class="hero__cv-box">
+            <span class="hero__cv-c hero__cv-c--tl"></span>
+            <span class="hero__cv-c hero__cv-c--tr"></span>
+            <span class="hero__cv-c hero__cv-c--bl"></span>
+            <span class="hero__cv-c hero__cv-c--br"></span>
+            <span class="hero__cv-label"><span class="dot"></span> ASSET FLEET LOCK · 40+ TRACTORS · 98% ON-TIME</span>
+          </div>
+        </div>
       </div>
 
       <div class="container hero__container">
@@ -138,13 +148,13 @@
           </div>
 
           <h1 class="t-hero hero__title hero__title--refined">
-            <span class="hero__title-line"><span>BUILT TO MOVE.</span></span>
-            <span class="hero__title-line"><span class="hero__title-silver">DRIVEN TO</span> <span class="hero__title-accent">DELIVER.</span></span>
+            <span class="hero__title-line"><span>We move the freight</span></span>
+            <span class="hero__title-line"><span class="hero__title-silver">behind America&rsquo;s</span> <span class="hero__title-accent">leaders.</span></span>
           </h1>
 
           <div class="hero__sub-row">
             <p class="hero__subtitle">
-              Reliable freight transportation. Experienced drivers. Nationwide reach. Moving businesses forward since 2008.
+              Built to Move. Driven to Deliver. Asset-based dry van, refrigerated, and dedicated truckload capacity with 15-minute CTL GPS visibility across 48 states since 2008.
             </p>
 
             <div class="hero__ctas">
@@ -160,6 +170,12 @@
                   <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
                 </svg>
               </a>
+              <button type="button" class="btn btn--3d-launch" onclick="document.getElementById('jsCornerShowroom')?.click()">
+                <span>Enter 3D Showroom</span>
+                <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
@@ -168,8 +184,8 @@
         <div class="hero__dock" aria-label="Live Highway Telemetry">
           <div class="hero__dock-item">
             <span class="hero__dock-pulse" aria-hidden="true"></span>
-            <span class="hero__dock-label">HIGHWAY MOTION</span>
-            <strong>INTERSTATE CORRIDOR · 48 STATES</strong>
+            <span class="hero__dock-label">FLEET OS</span>
+            <strong>48 STATES · 15-MIN CTL GPS</strong>
           </div>
           <div class="hero__dock-item hero__dock-item--hide-sm">
             <span class="hero__dock-label">AUTHORITY</span>
@@ -179,42 +195,25 @@
             <span class="hero__dock-label">24/7 DISPATCH</span>
             <strong><a href="tel:+19134226657">(913) 422-6657</a></strong>
           </div>
-          <a href="#brand-story" class="hero__dock-scroll">
+          <a href="#partnersBand" class="hero__dock-scroll">
             <span>SCROLL</span>
             <span class="scroll-indicator__line" aria-hidden="true"></span>
           </a>
         </div>
       </div>
+
+      <!-- Terminal Industries Signature Chamfered Bottom Cutout into White Partners Band -->
+      <div class="hero__chamfer-bottom" aria-hidden="true"></div>
     </section>
 
     <!-- ====================================================================
-         KINETIC TELEMETRY MARQUEE
+         TRUSTED ENTERPRISE SHIPPERS & PARTNERS (TERMINAL-STYLE CLEAN BAND)
          ==================================================================== -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item">DRY VAN FREIGHT</span>
-        <span class="marquee-item">REFRIGERATED REEFER (-10°F TO +65°F)</span>
-        <span class="marquee-item">FULL TRUCKLOAD (FTL)</span>
-        <span class="marquee-item">DROP &amp; HOOK PROGRAMS</span>
-        <span class="marquee-item">DEDICATED CORRIDORS</span>
-        <span class="marquee-item">48-STATE ASSET-BASED 3PL</span>
-        <span class="marquee-item">DRY VAN FREIGHT</span>
-        <span class="marquee-item">REFRIGERATED REEFER (-10°F TO +65°F)</span>
-        <span class="marquee-item">FULL TRUCKLOAD (FTL)</span>
-        <span class="marquee-item">DROP &amp; HOOK PROGRAMS</span>
-        <span class="marquee-item">DEDICATED CORRIDORS</span>
-        <span class="marquee-item">48-STATE ASSET-BASED 3PL</span>
-      </div>
-    </div>
-
-    <!-- ====================================================================
-         TRUSTED ENTERPRISE SHIPPERS & PARTNERS (VERIFIED FROM JSTRANSKC.COM)
-         ==================================================================== -->
-    <section class="partners-band" aria-label="Enterprise Shippers & Partners">
+    <section class="partners-band partners-band--terminal" id="partnersBand" aria-label="Enterprise Shippers & Partners">
       <div class="container">
-        <div class="partners-band__head">
-          <span class="t-eyebrow t-eyebrow--light">TRUSTED NATIONWIDE · VISIBILITY. RELIABILITY. TRUST.</span>
-          <span class="t-mono" style="font-size:0.68rem;letter-spacing:0.14em;color:#555d6b">PROUDLY SERVING AMERICA FROM KANSAS CITY SINCE 2008</span>
+        <div class="partners-band__terminal-head">
+          <span class="t-eyebrow t-eyebrow--light">VISIBILITY. RELIABILITY. TRUST. · SINCE 2008</span>
+          <h2 class="partners-band__terminal-title">Powering the freight behind the brands you know</h2>
         </div>
         <div class="partners-carousel" id="partnersCarousel" aria-label="Scrollable partner logos">
           <div class="partners-track">
