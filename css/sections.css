@@ -40,8 +40,260 @@
 }
 
 .hero.is-3d-ready .hero__fallback {
-  opacity: 0.16;
-  mix-blend-mode: luminosity;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__vignette--xray {
+  background:
+    linear-gradient(180deg, rgba(5, 9, 18, 0.52) 0%, rgba(5, 9, 18, 0.04) 26%, rgba(5, 9, 18, 0.14) 68%, rgba(5, 9, 18, 0.88) 100%),
+    linear-gradient(90deg, rgba(5, 9, 18, 0.82) 0%, rgba(5, 9, 18, 0.42) 34%, rgba(5, 9, 18, 0.04) 58%, rgba(5, 9, 18, 0.14) 100%);
+}
+
+/* Floating Glass Telemetry Callout Pins Over the 3D X-Ray Semi-Truck */
+.hero-xray-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .hero-xray-pins {
+    display: block;
+  }
+}
+
+.hero-pin {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-pin--ring {
+  left: 45%;
+  top: 44%;
+  animation: hero-pin-float 5.2s ease-in-out infinite;
+}
+
+.hero-pin__bubble {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 65%, rgba(56, 189, 248, 0.52) 0%, rgba(11, 25, 44, 0.72) 68%, rgba(11, 25, 44, 0.9) 100%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(125, 211, 252, 0.48);
+  box-shadow: 0 0 36px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.hero-pin__bubble strong {
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero-pin__bubble span {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e0f2fe;
+}
+
+.hero-pin--cargo {
+  right: 9%;
+  top: 34%;
+  animation: hero-pin-float 6s ease-in-out infinite reverse;
+}
+
+.hero-pin__card {
+  width: 224px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(11, 25, 44, 0.68);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.hero-pin__card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+}
+
+.hero-pin__card-head .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 10px #f97316;
+}
+
+.hero-pin__bar {
+  margin-top: 9px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.hero-pin__bar-fill {
+  display: block;
+  width: 92%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ea580c 0%, #f97316 55%, #38bdf8 100%);
+  animation: hero-bar-pulse 4s ease-in-out infinite;
+}
+
+.hero-pin__stem {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(249, 115, 22, 0.85) 100%);
+}
+
+.hero-pin__anchor {
+  margin-top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.35), 0 0 16px #f97316;
+}
+
+@keyframes hero-pin-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes hero-bar-pulse {
+  0%, 100% { width: 88%; }
+  50% { width: 96%; }
+}
+
+/* Bottom Architectural Hero Metrics + Right Mission Copy (Matching Reference Video) */
+.hero__container--xray {
+  justify-content: space-between;
+  min-height: calc(100vh - var(--nav-height) - 64px);
+  padding-top: clamp(2.4rem, 6vh, 4.5rem);
+  padding-bottom: 24px;
+}
+
+.hero-xray-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-xray-stats {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3.6vw, 3.5rem);
+}
+
+.hero-xray-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-xray-stat strong {
+  font-family: var(--font-sans);
+  font-size: clamp(1.55rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.hero-xray-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.hero-xray-summary {
+  max-width: 44ch;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #cbd5e1;
+  text-align: right;
+}
+
+/* Center White Chamfered Scroll Tab Notch at Bottom of Hero */
+.hero__scroll-notch {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 144px;
+  height: 44px;
+  padding-top: 2px;
+  padding-bottom: 4px;
+  background: #ffffff;
+  color: #0b192c;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+  transition: color 0.2s ease, transform 0.25s var(--ease-expo);
+}
+
+.hero__scroll-notch:hover {
+  color: var(--js-crimson);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.hero__scroll-notch-arrow {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .hero-xray-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 34px;
+  }
+  .hero-xray-summary {
+    text-align: left;
+    font-size: 0.82rem;
+  }
+  .hero-xray-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 .hero.is-video-ready .hero__fallback {

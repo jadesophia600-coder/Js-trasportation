@@ -37,10 +37,16 @@ export class SemiTruckScene {
     this.highwaySpeed = this.options.mode === 'inspector' ? 14 : 28;
     this.loopSpan = 170;
 
-    // Carefully framed Highway Chase Camera:
-    // On desktop, places the entire sculpted Peterbilt + 53' trailer cleanly on the RIGHT 62% of viewport
-    // so the left-aligned Hero typography never collides with the chrome grille or headlights!
+    // Carefully framed Cinematic Camera Choreography (Hero sweeps from 3/4 front headlight -> side-profile X-ray cargo):
     this.highwayCam = {
+      desktopFront: {
+        pos: new THREE.Vector3(11.6, 2.35, 13.6),
+        look: new THREE.Vector3(-2.6, 1.9, -1.8),
+      },
+      desktopSide: {
+        pos: new THREE.Vector3(16.8, 2.5, -3.4),
+        look: new THREE.Vector3(-1.4, 2.1, -5.2),
+      },
       desktop: {
         pos: new THREE.Vector3(12.9, 2.4, 15.6),
         look: new THREE.Vector3(-4.1, 1.85, -2.0),
@@ -957,16 +963,23 @@ export class SemiTruckScene {
       this.chassisGroup.add(qf);
     });
 
-    // --- 8. 53-FOOT JS TRANSPORTATION TRAILER ---
-    const trailerSideMat = new THREE.MeshStandardMaterial({
+    // --- 8. 53-FOOT JS TRANSPORTATION TRAILER WITH HOLOGRAPHIC X-RAY FREIGHT CARGO ---
+    this.trailerSideMat = new THREE.MeshStandardMaterial({
       map: this.createTrailerLiveryTexture(),
       roughness: 0.28,
-      metalness: 0.22,
+      metalness: 0.24,
+      transparent: this.options.mode === 'hero',
+      opacity: this.options.mode === 'hero' ? 0.42 : 1.0,
     });
+    this.trailerRoofMat = this.mat.brushedAluminum.clone();
+    if (this.options.mode === 'hero') {
+      this.trailerRoofMat.transparent = true;
+      this.trailerRoofMat.opacity = 0.55;
+    }
     const trailerBox = new THREE.Mesh(new THREE.BoxGeometry(2.58, 2.94, 12.8), [
-      trailerSideMat,
-      trailerSideMat,
-      this.mat.brushedAluminum,
+      this.trailerSideMat,
+      this.trailerSideMat,
+      this.trailerRoofMat,
       this.mat.darkSteel,
       this.mat.trailerWhite,
       this.mat.trailerWhite,
@@ -975,6 +988,78 @@ export class SemiTruckScene {
     trailerBox.castShadow = true;
     trailerBox.receiveShadow = true;
     this.chassisGroup.add(trailerBox);
+
+    // Holographic Glowing Amber/Orange X-Ray Cargo Pallets & Structural Wireframe Inside 53' Trailer (Hero Mode)
+    if (this.options.mode === 'hero') {
+      this.xrayGroup = new THREE.Group();
+      this.xrayGroup.position.set(0, 2.78, -7.8);
+      this.chassisGroup.add(this.xrayGroup);
+
+      // Glowing orange holographic structural outline cage around the 53' trailer interior
+      const cageEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.54, 2.9, 12.74));
+      this.xrayCageMat = new THREE.LineBasicMaterial({
+        color: 0xf97316,
+        transparent: true,
+        opacity: 0.72,
+      });
+      const cageWire = new THREE.LineSegments(cageEdges, this.xrayCageMat);
+      this.xrayGroup.add(cageWire);
+
+      // Internal glowing stacked freight pallets (5 bays x 2 sides x 2 tiers = 20 glowing cargo units)
+      const palletCoreMat = new THREE.MeshStandardMaterial({
+        color: 0xea580c,
+        emissive: 0xf97316,
+        emissiveIntensity: 0.85,
+        roughness: 0.35,
+        metalness: 0.15,
+        transparent: true,
+        opacity: 0.52,
+      });
+      const palletEdgeMat = new THREE.LineBasicMaterial({
+        color: 0xffd08a,
+        transparent: true,
+        opacity: 0.78,
+      });
+      this.xrayPalletMat = palletCoreMat;
+      this.xrayPalletEdgeMat = palletEdgeMat;
+
+      const palletGeo = new THREE.BoxGeometry(0.96, 1.04, 1.96);
+      const palletEdgeGeo = new THREE.EdgesGeometry(palletGeo);
+      for (let bay = 0; bay < 5; bay++) {
+        const bz = -4.8 + bay * 2.38;
+        [-0.56, 0.56].forEach((bx) => {
+          [-0.64, 0.54].forEach((by) => {
+            const pMesh = new THREE.Mesh(palletGeo, palletCoreMat);
+            pMesh.position.set(bx, by, bz);
+            this.xrayGroup.add(pMesh);
+            const pWire = new THREE.LineSegments(palletEdgeGeo, palletEdgeMat);
+            pWire.position.set(bx, by, bz);
+            this.xrayGroup.add(pWire);
+          });
+        });
+      }
+
+      // Warm amber internal holographic core point lights illuminating the cargo bay & asphalt underneath
+      const cargoLight1 = new THREE.PointLight(0xf97316, 4.5, 16, 1.8);
+      cargoLight1.position.set(0, 0.2, 2.2);
+      const cargoLight2 = new THREE.PointLight(0xffb020, 4.0, 16, 1.8);
+      cargoLight2.position.set(0, 0.2, -3.2);
+      this.xrayGroup.add(cargoLight1, cargoLight2);
+      this.xrayLights = [cargoLight1, cargoLight2];
+
+      // Sweeping vertical glowing X-Ray laser scanner bar gliding along the 53' trailer length
+      this.xrayScannerMat = new THREE.MeshBasicMaterial({
+        color: 0xffb347,
+        transparent: true,
+        opacity: 0.42,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      this.xrayScanner = new THREE.Mesh(new THREE.PlaneGeometry(2.72, 3.04), this.xrayScannerMat);
+      this.xrayScanner.position.set(0, 0, 0);
+      this.xrayGroup.add(this.xrayScanner);
+    }
 
     // Aerodynamic trailer side skirts & glowing LED clearance markers
     [-1.24, 1.24].forEach((x) => {
@@ -1164,13 +1249,49 @@ export class SemiTruckScene {
       }
     }
 
-    // Locked Pure Highway Chase Camera
+    // Locked Pure Highway Chase Camera + Smooth Hero 3/4 Front <-> X-Ray Cargo Profile Sweep!
     const desiredPos = this.targetCamPos.clone();
     const desiredLook = this.targetLookAt.clone();
 
+    if (this.options.mode === 'hero' && !this.isPortrait) {
+      // Smooth 11-second cinema cycle: 3/4 front headlight view <-> side-profile X-ray holographic cargo view
+      const cycle = this.reducedMotion ? 0.65 : (Math.sin(t * 0.45 - 0.8) + 1) * 0.5;
+      desiredPos.lerpVectors(this.highwayCam.desktopFront.pos, this.highwayCam.desktopSide.pos, cycle);
+      desiredLook.lerpVectors(this.highwayCam.desktopFront.look, this.highwayCam.desktopSide.look, cycle);
+
+      // Sync Holographic X-Ray trailer reveal smoothly with camera sweep!
+      const xrayAmount = 0.28 + cycle * 0.72;
+      if (this.trailerSideMat) {
+        this.trailerSideMat.opacity = 0.92 - xrayAmount * 0.64;
+      }
+      if (this.trailerRoofMat) {
+        this.trailerRoofMat.opacity = 0.92 - xrayAmount * 0.45;
+      }
+      if (this.xrayPalletMat) {
+        this.xrayPalletMat.opacity = 0.16 + xrayAmount * 0.48;
+        this.xrayPalletMat.emissiveIntensity = 0.45 + xrayAmount * 0.95;
+      }
+      if (this.xrayPalletEdgeMat) {
+        this.xrayPalletEdgeMat.opacity = 0.2 + xrayAmount * 0.68;
+      }
+      if (this.xrayCageMat) {
+        this.xrayCageMat.opacity = 0.25 + xrayAmount * 0.65;
+      }
+      if (this.xrayLights) {
+        this.xrayLights[0].intensity = 1.6 + xrayAmount * 4.2;
+        this.xrayLights[1].intensity = 1.4 + xrayAmount * 3.8;
+      }
+      if (this.xrayScanner && !this.reducedMotion) {
+        this.xrayScanner.position.z = Math.sin(t * 1.15) * 5.9;
+        this.xrayScannerMat.opacity = 0.14 + xrayAmount * 0.34;
+      }
+    } else if (this.options.mode === 'hero' && this.isPortrait && this.xrayScanner && !this.reducedMotion) {
+      this.xrayScanner.position.z = Math.sin(t * 1.15) * 5.9;
+    }
+
     if (!this.reducedMotion) {
-      desiredPos.y += Math.sin(t * 1.3) * 0.07;
-      desiredPos.x += Math.sin(t * 0.42) * 0.22;
+      desiredPos.y += Math.sin(t * 1.3) * 0.06;
+      desiredPos.x += Math.sin(t * 0.42) * 0.18;
     }
 
     if (this.options.mode === 'hero') {
