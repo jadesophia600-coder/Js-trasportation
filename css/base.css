@@ -360,33 +360,120 @@ a {
   color: var(--js-white);
 }
 
-/* Page Exit Transition Overlay */
+/* Fallen-Breed 3D Spatial Page Exit & Aerial Cinema Loading Curtain */
 .js-page-transition {
   position: fixed;
   inset: 0;
-  z-index: 9500;
-  background: var(--js-obsidian);
+  z-index: 9800;
+  background: #000000;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  transition: opacity 0.36s var(--ease-sharp);
+  justify-content: space-between;
+  transition: opacity 0.34s var(--ease-expo), visibility 0.34s var(--ease-expo);
 }
 
 .js-page-transition.is-active {
   opacity: 1;
+  visibility: visible;
   pointer-events: all;
+}
+
+.js-page-transition__bar {
+  position: relative;
+  z-index: 3;
+  height: clamp(38px, 6vh, 58px);
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.js-page-transition__stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.js-page-transition__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(11, 25, 44, 0.25) 0%, rgba(0, 0, 0, 0.72) 100%),
+    url('../assets/images/intro-aerial-city.jpg') center center / cover no-repeat;
+  transform: scale(1.12);
+  transition: transform 0.65s var(--ease-expo);
+}
+
+.js-page-transition.is-active .js-page-transition__bg {
+  transform: scale(1.02);
+}
+
+.js-page-transition__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 0 24px;
+  transform: perspective(1000px) translateZ(-60px) scale(0.95);
+  transition: transform 0.42s var(--ease-expo);
+}
+
+.js-page-transition.is-active .js-page-transition__content {
+  transform: perspective(1000px) translateZ(0) scale(1);
+}
+
+.js-page-transition__wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6.2vw, 5.2rem);
+  letter-spacing: 0.08em;
+  line-height: 0.94;
+  color: #ffffff;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.92);
 }
 
 .js-page-transition__label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--js-chrome-100);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+/* 3D Perspective Page Departure & Arrival */
+#main-content {
+  transform-origin: center top;
+  transition: transform 0.48s var(--ease-expo), opacity 0.42s ease, filter 0.42s ease;
+}
+
+#main-content.js-3d-departing {
+  transform: perspective(1400px) translateZ(-120px) rotateX(3.5deg) scale(0.95);
+  opacity: 0.35;
+  filter: blur(2px);
+}
+
+#main-content.js-3d-arriving {
+  transform: perspective(1400px) translateZ(-80px) rotateX(2.5deg) scale(0.97);
+  opacity: 0;
+  transition: none;
+}
+
+#main-content.js-3d-arriving.is-arrived {
+  transform: perspective(1400px) translateZ(0) rotateX(0deg) scale(1);
+  opacity: 1;
+  transition: transform 0.62s var(--ease-expo), opacity 0.5s ease;
 }
 
 /* ==========================================================================
@@ -1155,6 +1242,663 @@ a {
   background: var(--js-white);
   color: var(--js-obsidian);
   border-color: var(--js-white);
+}
+
+/* ==========================================================================
+   FALLEN-BREED 3D SPATIAL SHOWROOM INSPECTOR MODAL, 3D CARD TILT & CORNER HUD
+   ========================================================================== */
+
+html.spatial-modal-open,
+html.spatial-modal-open body {
+  overflow: hidden;
+}
+
+.js-spatial-interactive {
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.24s var(--ease-expo), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.js-spatial-interactive:active {
+  transform: perspective(1000px) translateZ(-10px) scale(0.985) !important;
+}
+
+.js-spatial-chip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  padding: 4px 8px;
+  background: rgba(7, 17, 32, 0.84);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.24s var(--ease-expo), border-color 0.2s ease;
+}
+
+.js-spatial-interactive:hover .js-spatial-chip {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: var(--js-crimson-bright);
+}
+
+/* Persistent Fallen-Breed Bottom-Right HUD */
+.js-corner-hud {
+  position: fixed;
+  right: clamp(16px, 2.2vw, 28px);
+  bottom: 18px;
+  z-index: 420;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 10px 14px;
+  background: rgba(7, 17, 32, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.34s var(--ease-expo);
+}
+
+.js-corner-hud.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.js-corner-hud__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.js-corner-hud__btn:hover {
+  color: var(--js-crimson-bright);
+}
+
+.js-corner-hud__icon {
+  color: var(--js-crimson-bright);
+  font-size: 0.56rem;
+}
+
+.js-corner-hud__link {
+  color: rgba(255, 255, 255, 0.56);
+  transition: color 0.2s ease;
+}
+
+.js-corner-hud__link:hover {
+  color: #ffffff;
+}
+
+.js-corner-hud__loc strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .js-corner-hud {
+    display: none;
+  }
+}
+
+/* 3D Spatial Showroom Modal */
+.js-spatial-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 32px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.34s var(--ease-expo), visibility 0.34s var(--ease-expo);
+}
+
+.js-spatial-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.js-spatial-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(16, 33, 58, 0.92) 0%, rgba(4, 8, 15, 0.97) 75%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+/* Fallen-Breed 3D Architectural Corridor Perspective Lines */
+.js-spatial-modal__tunnel {
+  position: absolute;
+  inset: -10%;
+  background:
+    linear-gradient(125deg, transparent 48.5%, rgba(255, 255, 255, 0.05) 49.5%, rgba(249, 115, 22, 0.14) 50%, rgba(255, 255, 255, 0.05) 50.5%, transparent 51.5%),
+    linear-gradient(55deg, transparent 48.5%, rgba(255, 255, 255, 0.05) 49.5%, rgba(249, 115, 22, 0.14) 50%, rgba(255, 255, 255, 0.05) 50.5%, transparent 51.5%),
+    radial-gradient(ellipse at 50% 0%, rgba(249, 115, 22, 0.14) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.js-spatial-modal__shell {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 17, 31, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  transform: perspective(1400px) translateZ(-120px) rotateX(6deg) scale(0.93);
+  transition: transform 0.48s var(--ease-expo);
+}
+
+.js-spatial-modal.is-open .js-spatial-modal__shell {
+  transform: perspective(1400px) translateZ(0) rotateX(0deg) scale(1);
+}
+
+/* Fallen-Breed Signature Crisp White Top Bar */
+.js-spatial-modal__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #ffffff;
+  color: #0b192c;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.js-spatial-modal__topbar-meta {
+  color: #475569;
+}
+
+.js-spatial-modal__topbar-cat {
+  color: #0b192c;
+}
+
+.js-spatial-modal__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  background: #0b192c;
+  border: none;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.js-spatial-modal__close:hover {
+  background: var(--js-crimson);
+}
+
+.js-spatial-modal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.05fr) minmax(240px, 0.78fr);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Interactive 3D Stage */
+.js-spatial-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 480px;
+  padding: 26px 24px 20px;
+  background: radial-gradient(circle at 50% 42%, #1a304d 0%, #0b192c 68%, #071120 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.js-spatial-stage:active {
+  cursor: grabbing;
+}
+
+.js-spatial-stage__hint {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.js-spatial-stage__scene {
+  position: relative;
+  width: min(370px, 100%);
+  height: 310px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1150px;
+  margin: 18px 0;
+}
+
+.js-spatial-card3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.js-spatial-card3d__front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0b192c;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+  transform: translateZ(10px);
+}
+
+.js-spatial-card3d__front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.js-spatial-card3d__graphic {
+  display: none;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  text-align: center;
+  background: linear-gradient(145deg, #11223a 0%, #071120 100%);
+}
+
+.js-spatial-graphic__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--js-crimson-bright);
+}
+
+.js-spatial-graphic__hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  line-height: 0.95;
+  color: #ffffff;
+}
+
+.js-spatial-graphic__sub {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--js-chrome-300);
+}
+
+.js-spatial-card3d__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.js-spatial-card3d__float-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 4;
+  padding: 5px 10px;
+  background: rgba(7, 17, 32, 0.86);
+  border: 1px solid rgba(249, 115, 22, 0.65);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: translateZ(28px);
+}
+
+/* 3D Extruded Slab Depth Edges */
+.js-spatial-card3d__edge {
+  position: absolute;
+  background: linear-gradient(180deg, #334e70 0%, #162b47 50%, #ea580c 100%);
+  pointer-events: none;
+}
+
+.js-spatial-card3d__edge--right {
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 100%;
+  transform-origin: right center;
+  transform: translateZ(10px) rotateY(90deg);
+}
+
+.js-spatial-card3d__edge--left {
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 100%;
+  transform-origin: left center;
+  transform: translateZ(10px) rotateY(-90deg);
+}
+
+.js-spatial-card3d__edge--bottom {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 18px;
+  transform-origin: center bottom;
+  transform: translateZ(10px) rotateX(-90deg);
+}
+
+.js-spatial-stage__shadow {
+  position: absolute;
+  bottom: -24px;
+  width: 78%;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 72%);
+  pointer-events: none;
+}
+
+.js-spatial-stage__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.js-spatial-ctrl-btn {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.js-spatial-ctrl-btn--wide {
+  font-size: 0.58rem;
+  padding: 0 14px;
+}
+
+.js-spatial-ctrl-btn:hover,
+.js-spatial-ctrl-btn.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b192c;
+}
+
+/* Middle Dossier */
+.js-spatial-dossier {
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.js-spatial-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  background: var(--js-crimson);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.js-spatial-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.js-spatial-desc {
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: var(--js-chrome-100);
+}
+
+.js-spatial-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.js-spatial-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.js-spatial-cta--primary {
+  background: var(--js-crimson);
+  border: 1px solid var(--js-crimson);
+  color: #ffffff;
+}
+
+.js-spatial-cta--primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b192c;
+}
+
+.js-spatial-cta--secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.js-spatial-cta--secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}
+
+.js-spatial-footnote {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--js-chrome-300);
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.js-spatial-footnote a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Right Fallen-Breed STATS & SPECIFICATIONS Panel */
+.js-spatial-stats {
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: rgba(5, 11, 20, 0.72);
+}
+
+.js-spatial-stats__head h3,
+.js-spatial-specs h4 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.js-spatial-stats__avail {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  color: var(--js-chrome-300);
+}
+
+.js-spatial-stats__avail .dot {
+  width: 7px;
+  height: 7px;
+  background: var(--js-crimson-bright);
+  display: inline-block;
+}
+
+.js-spatial-stats__avail strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.js-spatial-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.js-spatial-meter__label {
+  font-size: 0.74rem;
+  color: var(--js-chrome-100);
+  margin-bottom: 5px;
+}
+
+.js-spatial-meter__bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.js-spatial-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.js-spatial-bar.is-filled {
+  background: #ffffff;
+}
+
+.js-spatial-specs {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.js-spatial-specs ul {
+  margin-top: 10px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.js-spatial-specs li {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--js-chrome-300);
+}
+
+@media (max-width: 980px) {
+  .js-spatial-modal__grid {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .js-spatial-stage {
+    flex-shrink: 0;
+    min-height: 310px;
+    padding: 18px 18px 16px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .js-spatial-dossier {
+    flex-shrink: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .js-spatial-stats {
+    flex-shrink: 0;
+  }
+  .js-spatial-stage__scene {
+    width: min(280px, 84%);
+    height: 205px;
+    margin: 14px 0;
+  }
+  .js-spatial-modal__topbar-meta {
+    display: none;
+  }
+  .js-spatial-dossier,
+  .js-spatial-stats {
+    padding: 20px 18px;
+  }
 }
 
 /* Reduced Motion Support */

@@ -5,6 +5,7 @@
  */
 
 import { JS_CONFIG } from './config.js';
+import { initSpatial3D, playSpatialClick } from './spatial-3d.js';
 
 export function getJsLogoSvg(className = 'hud-logo-svg') {
   return `
@@ -40,6 +41,7 @@ export function initShell(activePageId = 'home') {
   injectFooter();
   injectPageTransitionOverlay();
   bindShellInteractions(activeRoute);
+  initSpatial3D(activePageId);
 }
 
 function injectSkipAndGrain() {
@@ -309,8 +311,16 @@ function injectPageTransitionOverlay() {
   el.className = 'js-page-transition';
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `
-    <div class="js-page-transition__label" id="jsPageTransitionLabel">LOADING ROUTE</div>
-    <div class="js-loading-rail"><div class="js-loading-rail__bar" id="jsPageTransitionBar"></div></div>
+    <div class="js-page-transition__bar js-page-transition__bar--top"></div>
+    <div class="js-page-transition__stage">
+      <div class="js-page-transition__bg" aria-hidden="true"></div>
+      <div class="js-page-transition__content">
+        <div class="js-page-transition__wordmark">JS TRANSPORTATION</div>
+        <div class="js-page-transition__label" id="jsPageTransitionLabel">LOADING</div>
+        <div class="js-loading-rail"><div class="js-loading-rail__bar" id="jsPageTransitionBar"></div></div>
+      </div>
+    </div>
+    <div class="js-page-transition__bar js-page-transition__bar--bottom">&copy; ${new Date().getFullYear()} JS Transportation LLC. All Rights Reserved.</div>
   `;
   document.body.appendChild(el);
 }
@@ -380,45 +390,73 @@ function bindShellInteractions() {
     if (e.key === 'Escape') setDrawer(false);
   });
 
-  // Smooth cinematic page exit transition for internal links
+  // Smooth Fallen-Breed 3D spatial exit transition for ALL internal page links across the site
   const transitionEl = document.getElementById('jsPageTransition');
   const transitionLabel = document.getElementById('jsPageTransitionLabel');
   const transitionBar = document.getElementById('jsPageTransitionBar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('a[data-nav-transition]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('sms:')) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reducedMotion) return;
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (
+      !href ||
+      href.startsWith('#') ||
+      href.startsWith('http') ||
+      href.startsWith('tel:') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('sms:') ||
+      link.getAttribute('target') === '_blank' ||
+      link.hasAttribute('download')
+    ) {
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reducedMotion) return;
 
-      // Same page anchor check
-      const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-      const [targetFile] = href.split('#');
-      if (targetFile === currentFile && href.includes('#')) {
-        setDrawer(false);
-        return;
-      }
-
-      e.preventDefault();
+    // Same page anchor check
+    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    const [targetFile] = href.split('#');
+    if ((targetFile === currentFile || targetFile === '') && href.includes('#')) {
       setDrawer(false);
-      if (transitionEl && transitionLabel && transitionBar) {
-        transitionLabel.textContent = link.getAttribute('data-hud-preview') || 'JS TRANSPORTATION';
-        transitionEl.classList.add('is-active');
-        requestAnimationFrame(() => {
-          transitionBar.style.transform = 'scaleX(1)';
-        });
-        setTimeout(() => {
-          window.location.href = href;
-        }, 280);
-      } else {
+      return;
+    }
+
+    e.preventDefault();
+    setDrawer(false);
+    playSpatialClick('nav');
+
+    try {
+      sessionStorage.setItem('js_nav_3d_arrive', '1');
+    } catch {
+      // ignore
+    }
+
+    const mainEl = document.getElementById('main-content');
+    if (mainEl) mainEl.classList.add('js-3d-departing');
+
+    if (transitionEl && transitionLabel && transitionBar) {
+      const niceLabel =
+        link.getAttribute('data-hud-preview') ||
+        (link.textContent || 'LOADING').replace(/[→↗]/g, '').trim().toUpperCase().slice(0, 32) ||
+        'LOADING';
+      transitionLabel.textContent = `LOADING // ${niceLabel}`;
+      transitionEl.classList.add('is-active');
+      requestAnimationFrame(() => {
+        transitionBar.style.transform = 'scaleX(1)';
+      });
+      setTimeout(() => {
         window.location.href = href;
-      }
-    });
+      }, 460);
+    } else {
+      window.location.href = href;
+    }
   });
 
   // Reset transition overlay on back/forward cache restore
   window.addEventListener('pageshow', () => {
+    const mainEl = document.getElementById('main-content');
+    if (mainEl) mainEl.classList.remove('js-3d-departing');
     if (transitionEl) transitionEl.classList.remove('is-active');
     if (transitionBar) transitionBar.style.transform = 'scaleX(0)';
   });
