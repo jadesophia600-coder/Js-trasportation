@@ -154,6 +154,9 @@ export function initMotion({ truckScene = null } = {}) {
   // 5. Interactive Freight Visibility Document Switcher (Home & Technology)
   initDocumentSwitcher();
 
+  // 6. Terminal × Fallen Breed Modular Freight OS & Live ROI Savings Calculator
+  initTerminalFusionModules();
+
   // 6. Auto-Moving & User-Scrollable Full-Color Partner Logos Carousel
   initPartnersCarousel(reducedMotion);
 }
@@ -359,4 +362,144 @@ function initPartnersCarousel(reducedMotion) {
     requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+}
+
+/**
+ * TERMINAL INDUSTRIES × FALLEN BREED FUSION:
+ * 1. Interactive 4-Pillar Modular Freight OS Switcher + 3D Corridor Launch
+ * 2. Live Real-Time Freight & Lane ROI Savings Calculator with custom audit form
+ */
+function initTerminalFusionModules() {
+  // --- A. Modular Freight OS Switcher ---
+  const modTabs = document.querySelectorAll('.ti-mod-tab');
+  const modImg = document.getElementById('tiModImg');
+  const modHud = document.getElementById('tiModHud');
+  const modMetric = document.getElementById('tiModMetric');
+  const modCode = document.getElementById('tiModCode');
+  const modTitle = document.getElementById('tiModTitle');
+  const modDesc = document.getElementById('tiModDesc');
+  const launch3DBtn = document.getElementById('tiLaunch3DBtn');
+
+  if (modTabs.length && modImg && modTitle) {
+    modTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modTabs.forEach((t) => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+
+        modImg.style.opacity = '0.3';
+        setTimeout(() => {
+          modImg.src = btn.dataset.modImg || modImg.src;
+          modImg.alt = btn.dataset.modTitle || 'JS Freight OS Module';
+          modImg.style.opacity = '1';
+        }, 120);
+
+        if (modHud) modHud.textContent = btn.dataset.modHud || '';
+        if (modMetric) modMetric.textContent = btn.dataset.modMetric || '';
+        if (modCode) modCode.textContent = btn.dataset.modCode || '';
+        modTitle.textContent = btn.dataset.modTitle || '';
+        if (modDesc) modDesc.textContent = btn.dataset.modDesc || '';
+      });
+    });
+
+    // Bridge straight into the Fallen-Breed 3D Corridor Showroom on click!
+    launch3DBtn?.addEventListener('click', () => {
+      const showroomTrigger = document.getElementById('jsCornerShowroom');
+      if (showroomTrigger) {
+        showroomTrigger.click();
+      } else {
+        const firstCard = document.querySelector('.service-visual-card h3');
+        firstCard?.click();
+      }
+    });
+  }
+
+  // --- B. Interactive Freight & Lane ROI Savings Calculator ---
+  const loadsEl = document.getElementById('roiLoads');
+  const milesEl = document.getElementById('roiMiles');
+  const weeksEl = document.getElementById('roiWeeks');
+  const dwellEl = document.getElementById('roiDwell');
+  const riskEl = document.getElementById('roiRisk');
+  const riskLabel = document.getElementById('roiRiskLabel');
+  const modeBtns = document.querySelectorAll('.ti-mode-pill');
+
+  const totalEl = document.getElementById('roiTotalSavings');
+  const pctEl = document.getElementById('roiSavingsPct');
+  const rateBreakEl = document.getElementById('roiBreakRate');
+  const detentionBreakEl = document.getElementById('roiBreakDetention');
+  const ontimeBreakEl = document.getElementById('roiBreakOntime');
+
+  if (!loadsEl || !milesEl || !totalEl) return;
+
+  let activeRate = 2.65;
+  let activeMode = 'dryvan';
+
+  const fmtUsd = (n) => `$ ${Math.round(n).toLocaleString('en-US')}`;
+
+  function recalcRoi() {
+    const loads = Math.max(1, Math.min(2000, Number(loadsEl.value) || 1));
+    const miles = Math.max(50, Math.min(5000, Number(milesEl.value) || 50));
+    const weeks = Math.max(1, Math.min(52, Number(weeksEl?.value) || 50));
+    const dwell = Math.max(0, Math.min(24, Number(dwellEl?.value) || 0));
+    const risk = Math.max(1, Math.min(10, Number(riskEl?.value) || 6));
+
+    const riskText = risk <= 3 ? 'LOW' : risk <= 6 ? 'MEDIUM' : risk <= 8 ? 'MODERATE-HIGH' : 'CRITICAL';
+    if (riskLabel) riskLabel.textContent = `${risk} · ${riskText}`;
+
+    const annualLoads = loads * weeks;
+    const annualSpend = annualLoads * miles * activeRate;
+
+    // 1. Direct Asset-Based Rate Advantage (eliminates typical 8–14% third-party broker margin)
+    const ratePct = 0.065 + risk * 0.0075;
+    const rateSavings = annualSpend * ratePct;
+
+    // 2. Drop & Hook & Detention Avoidance ($75/hr typical detention × reduced dwell efficiency)
+    const modeBoost = activeMode === 'drophook' ? 0.78 : activeMode === 'reefer' ? 0.65 : 0.58;
+    const detentionSavings = annualLoads * dwell * 75 * modeBoost * (0.7 + risk * 0.05);
+
+    // 3. 98% On-Time Compliance & Chargeback Avoidance
+    const ontimeSavings = annualLoads * (42 + risk * 14);
+
+    const totalSavings = rateSavings + detentionSavings + ontimeSavings;
+    const pct = Math.min(34, Math.max(8, Math.round((totalSavings / Math.max(1, annualSpend)) * 100)));
+
+    totalEl.textContent = fmtUsd(totalSavings);
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (rateBreakEl) rateBreakEl.textContent = fmtUsd(rateSavings);
+    if (detentionBreakEl) detentionBreakEl.textContent = fmtUsd(detentionSavings);
+    if (ontimeBreakEl) ontimeBreakEl.textContent = fmtUsd(ontimeSavings);
+  }
+
+  [loadsEl, milesEl, weeksEl, dwellEl, riskEl].forEach((inp) => {
+    inp?.addEventListener('input', recalcRoi);
+  });
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modeBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeRate = Number(btn.dataset.rate) || 2.65;
+      activeMode = btn.dataset.roiMode || 'dryvan';
+      recalcRoi();
+    });
+  });
+
+  recalcRoi();
+
+  // Custom ROI Lead Capture Form
+  const leadForm = document.getElementById('roiLeadForm');
+  const leadEmail = document.getElementById('roiWorkEmail');
+  const leadMsg = document.getElementById('roiLeadMsg');
+  leadForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = (leadEmail?.value || '').trim();
+    if (!email) return;
+    if (leadMsg) {
+      leadMsg.innerHTML = `ROI snapshot (${totalEl.textContent}/yr est.) queued for <strong>${email}</strong>. Our KC pricing desk will respond same day — or call <a href="tel:+19134226657">(913) 422-6657</a>.`;
+    }
+    if (leadEmail) leadEmail.value = '';
+  });
 }

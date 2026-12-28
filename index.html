@@ -821,6 +821,245 @@
     </section>
 
     <!-- ====================================================================
+         5B. TERMINAL × FALLEN BREED FUSION: MODULAR FREIGHT OS + LIVE ROI CALCULATOR
+         ==================================================================== -->
+    <section class="section section--light ti-blueprint-section" id="freight-os-platform">
+      <div class="ti-blueprint-crosshairs" aria-hidden="true"></div>
+      <div class="container" style="position:relative;z-index:2">
+        <!-- Terminal-Style Two-Tone Monumental Kinetic Platform Header -->
+        <div class="ti-platform-head reveal-up">
+          <span class="ti-kicker-pill">JS FREIGHT OPERATING SYSTEM · 48 STATES</span>
+          <h2 class="ti-split-headline">
+            <span class="ti-split-headline__muted">One Asset-Based Fleet.</span>
+            <span class="ti-split-headline__bold">Infinite Possibilities.</span>
+          </h2>
+          <p class="ti-platform-sub">
+            From gate to dock across 48 states, replace fragmented brokers with owned equipment, live 15-minute CTL
+            GPS telemetry, drop-and-hook velocity, and direct Kansas City dispatch accountability.
+          </p>
+        </div>
+
+        <!-- 4-Pillar Modular Switcher + Computer-Vision Telemetry Stage (Links to Fallen Breed 3D Corridor) -->
+        <div class="ti-modular-grid reveal-up" id="tiModularOs">
+          <div class="ti-modular-tabs" role="tablist" aria-label="JS Freight Operating System Modules">
+            <button type="button" class="ti-mod-tab is-active" role="tab" aria-selected="true"
+              data-mod-idx="0"
+              data-mod-code="SYS // 01 · GATE-TO-DOCK GPS"
+              data-mod-title="15-MINUTE LIVE CTL VISIBILITY"
+              data-mod-desc="Automated 15-minute satellite GPS pings, predictive arrival ETAs, and instant signed digital POD & BOL uploads the second wheels stop at the dock."
+              data-mod-img="assets/images/why-choose/tracking.png"
+              data-mod-hud="UNIT #402 · GPS LOCK · PING 15M · ETA ON-TIME"
+              data-mod-metric="98% ON-TIME">
+              <span class="ti-mod-tab__num">01</span>
+              <div>
+                <strong>Gate-to-Dock Visibility</strong>
+                <span>15-min GPS telemetry &amp; instant POD</span>
+              </div>
+            </button>
+
+            <button type="button" class="ti-mod-tab" role="tab" aria-selected="false"
+              data-mod-idx="1"
+              data-mod-code="SYS // 02 · TRAILER POOLS"
+              data-mod-title="DROP &amp; HOOK DOCK VELOCITY"
+              data-mod-desc="Pre-staged 53-foot JS Transportation trailer pools eliminate live-load bottlenecks, slash detention charges, and keep high-volume distribution centers moving."
+              data-mod-img="assets/images/service-ftl.jpg"
+              data-mod-hud="DOCK BAY 14 · 53' TRAILER POOL · ZERO DETENTION"
+              data-mod-metric="-42% DWELL">
+              <span class="ti-mod-tab__num">02</span>
+              <div>
+                <strong>Drop &amp; Hook Velocity</strong>
+                <span>Pre-staged 53' trailers, zero bottlenecks</span>
+              </div>
+            </button>
+
+            <button type="button" class="ti-mod-tab" role="tab" aria-selected="false"
+              data-mod-idx="2"
+              data-mod-code="SYS // 03 · COLD CHAIN"
+              data-mod-title="-10°F TO +65°F THERMAL INTEGRITY"
+              data-mod-desc="Continuous temperature-monitored refrigerated transport built for FDA/USDA food, beverage, pharmaceutical, and animal health shippers nationwide."
+              data-mod-img="assets/images/service-reefer.jpg"
+              data-mod-hud="REEFER #218 · SETPOINT 34.0°F · FDA COMPLIANT"
+              data-mod-metric="-10°F TO +65°F">
+              <span class="ti-mod-tab__num">03</span>
+              <div>
+                <strong>Precision Cold Chain</strong>
+                <span>Continuous climate monitoring &amp; logging</span>
+              </div>
+            </button>
+
+            <button type="button" class="ti-mod-tab" role="tab" aria-selected="false"
+              data-mod-idx="3"
+              data-mod-code="SYS // 04 · ASSET CARRIER"
+              data-mod-title="OWNED FLEET · ZERO BROKER HANDOFFS"
+              data-mod-desc="40+ company-owned Peterbilt & Kenworth tractors maintained in our Kansas City in-house shop — backed by 90% driver retention and 24/7 direct dispatch."
+              data-mod-img="assets/images/fleet-lineup.jpg"
+              data-mod-hud="KC HQ · USDOT 1721987 · 40+ OWNED TRACTORS"
+              data-mod-metric="90% RETENTION">
+              <span class="ti-mod-tab__num">04</span>
+              <div>
+                <strong>Direct Asset Dispatch</strong>
+                <span>Owned tractors, in-house KC shop, 24/7 desk</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Chamfered Computer-Vision Telemetry Stage -->
+          <div class="ti-modular-stage ti-chamfer-card">
+            <div class="ti-modular-stage__media">
+              <img id="tiModImg" src="assets/images/why-choose/tracking.png" alt="JS Freight Operating System Live View" loading="lazy" />
+              <div class="ti-cv-overlay" aria-hidden="true">
+                <div class="ti-cv-reticle">
+                  <span class="ti-cv-corner ti-cv-corner--tl"></span>
+                  <span class="ti-cv-corner ti-cv-corner--tr"></span>
+                  <span class="ti-cv-corner ti-cv-corner--bl"></span>
+                  <span class="ti-cv-corner ti-cv-corner--br"></span>
+                  <span class="ti-cv-scanline"></span>
+                </div>
+                <div class="ti-cv-tag">
+                  <span class="ti-cv-dot"></span>
+                  <span id="tiModHud">UNIT #402 · GPS LOCK · PING 15M · ETA ON-TIME</span>
+                </div>
+                <div class="ti-cv-metric" id="tiModMetric">98% ON-TIME</div>
+              </div>
+            </div>
+            <div class="ti-modular-stage__body">
+              <span class="t-mono ti-mod-code" id="tiModCode">SYS // 01 · GATE-TO-DOCK GPS</span>
+              <h3 class="ti-mod-title" id="tiModTitle">15-MINUTE LIVE CTL VISIBILITY</h3>
+              <p class="ti-mod-desc" id="tiModDesc">
+                Automated 15-minute satellite GPS pings, predictive arrival ETAs, and instant signed digital POD &amp; BOL
+                uploads the second wheels stop at the dock.
+              </p>
+              <div class="ti-mod-actions">
+                <button type="button" class="btn btn--primary" id="tiLaunch3DBtn">
+                  <span>Inspect In 3D Corridor</span>
+                  <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                </button>
+                <a href="quote.html" class="btn btn--ghost" data-nav-transition>Request Lane Capacity</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             INTERACTIVE LIVE FREIGHT & LANE ROI SAVINGS CALCULATOR (TERMINAL STYLE)
+             ================================================================ -->
+        <div class="ti-roi-wrap reveal-up" id="roi-calculator">
+          <div class="ti-roi-inputs">
+            <span class="ti-roi-eyebrow">Freight ROI Calculator</span>
+            <h3 class="ti-roi-heading">What&rsquo;s inefficient freight capacity costing you?</h3>
+
+            <div class="ti-roi-fields">
+              <label class="ti-roi-field">
+                <span>Weekly truckloads</span>
+                <input type="number" id="roiLoads" min="1" max="500" value="18" />
+              </label>
+
+              <label class="ti-roi-field">
+                <span>Average lane miles</span>
+                <input type="number" id="roiMiles" min="50" max="3000" step="10" value="680" />
+              </label>
+
+              <label class="ti-roi-field">
+                <span>Operating weeks / year</span>
+                <input type="number" id="roiWeeks" min="1" max="52" value="50" />
+              </label>
+
+              <label class="ti-roi-field">
+                <span>Avg. detention / dock delay (hrs/load)</span>
+                <input type="number" id="roiDwell" min="0" max="12" step="0.5" value="2.5" />
+              </label>
+            </div>
+
+            <div class="ti-roi-modes">
+              <span class="ti-roi-modes__label">Primary freight mode</span>
+              <div class="ti-roi-mode-pills" role="radiogroup" aria-label="Primary freight mode">
+                <button type="button" class="ti-mode-pill is-active" data-roi-mode="dryvan" data-rate="2.65">Dry Van 53'</button>
+                <button type="button" class="ti-mode-pill" data-roi-mode="reefer" data-rate="3.35">Refrigerated</button>
+                <button type="button" class="ti-mode-pill" data-roi-mode="drophook" data-rate="2.85">Drop &amp; Hook</button>
+              </div>
+            </div>
+
+            <div class="ti-roi-slider-block">
+              <div class="ti-roi-slider-head">
+                <label for="roiRisk">How significant are your current broker markups, missed deliveries, &amp; detention fees?</label>
+                <strong id="roiRiskLabel">6 &middot; MODERATE-HIGH</strong>
+              </div>
+              <input type="range" id="roiRisk" class="ti-roi-range" min="1" max="10" value="6" />
+              <div class="ti-roi-slider-scale">
+                <span>1 - LOW</span>
+                <span>5 - MEDIUM</span>
+                <span>10 - HIGH</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminal Signature Notched Dark Midnight-Navy ROI Output Panel -->
+          <div class="ti-roi-panel">
+            <div class="ti-roi-panel__notch" aria-hidden="true"></div>
+            <div class="ti-roi-panel__glow" aria-hidden="true"></div>
+            <div class="ti-roi-panel__content">
+              <div class="ti-roi-panel__lead">
+                With <strong>JS Transportation</strong> <span>your supply chain saves</span>
+              </div>
+              <div class="ti-roi-total" id="roiTotalSavings">$318,450</div>
+              <div class="ti-roi-pct">
+                Est. Annual Savings: <strong id="roiSavingsPct">18%</strong>
+              </div>
+
+              <div class="ti-roi-divider"></div>
+
+              <div class="ti-roi-breakdown-title">Estimated annual savings by category:</div>
+              <div class="ti-roi-breakdown">
+                <div class="ti-roi-row">
+                  <span>Direct Asset-Based Rate Advantage (Zero Broker Margin):</span>
+                  <strong id="roiBreakRate">$164,200</strong>
+                </div>
+                <div class="ti-roi-row">
+                  <span>Drop &amp; Hook &amp; Detention Reduction Savings:</span>
+                  <strong id="roiBreakDetention">$92,150</strong>
+                </div>
+                <div class="ti-roi-row">
+                  <span>98% On-Time Compliance &amp; Chargeback Avoidance:</span>
+                  <strong id="roiBreakOntime">$62,100</strong>
+                </div>
+              </div>
+
+              <form class="ti-roi-lead-box" id="roiLeadForm">
+                <h4>Want a custom lane ROI breakdown?</h4>
+                <p>Enter your work email and our Kansas City pricing desk will send a tailored lane analysis.</p>
+                <div class="ti-roi-lead-row">
+                  <input type="email" id="roiWorkEmail" placeholder="name@company.com" required aria-label="Work Email" />
+                  <button type="submit" class="ti-roi-submit">SUBMIT</button>
+                </div>
+                <div class="ti-roi-lead-msg" id="roiLeadMsg" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal-Style Chamfered Cutout Full-Bleed Highway Executive Quote Showcase -->
+    <section class="ti-quote-band" aria-label="Shipper Partner Testimonial">
+      <div class="ti-quote-band__notch" aria-hidden="true"></div>
+      <img src="assets/images/fleet-lineup.jpg" alt="JS Transportation Peterbilt tractor fleet lined up at twilight" class="ti-quote-band__bg" loading="lazy" />
+      <div class="ti-quote-band__shade" aria-hidden="true"></div>
+      <div class="container ti-quote-band__inner reveal-up">
+        <span class="t-mono ti-quote-band__tag">VERIFIED SHIPPER PERFORMANCE · 98% ON-TIME · 100M+ MILES</span>
+        <blockquote class="ti-quote-band__text">
+          &ldquo;We haven&rsquo;t seen this level of asset-based reliability and 15-minute CTL load visibility from any
+          other Midwest carrier — JS Transportation turned our toughest lanes into our most predictable.&rdquo;
+        </blockquote>
+        <div class="ti-quote-band__author">
+          <strong>Director of Regional Distribution</strong>
+          <span>Fortune 500 Food &amp; Beverage Shipper · Kansas City ↔ East Coast Corridor</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          6. WHY CHOOSE JS (ORIGINAL 6-PHOTO SHOWCASE + EDITORIAL PILLARS + MBE VIDEO)
          ==================================================================== -->
     <section class="section section--light" id="why-js">
