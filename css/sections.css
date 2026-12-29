@@ -199,13 +199,27 @@
 }
 
 @keyframes hero-pin-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
 }
 
 @keyframes hero-bar-pulse {
-  0%, 100% { width: 88%; }
-  50% { width: 96%; }
+
+  0%,
+  100% {
+    width: 88%;
+  }
+
+  50% {
+    width: 96%;
+  }
 }
 
 /* Bottom Architectural Hero Metrics + Right Mission Copy (Matching Reference Video) */
@@ -306,10 +320,12 @@
     gap: 14px;
     padding-bottom: 34px;
   }
+
   .hero-xray-summary {
     text-align: left;
     font-size: 0.82rem;
   }
+
   .hero-xray-stats {
     width: 100%;
     justify-content: space-between;
@@ -427,10 +443,33 @@
   border-style: solid;
 }
 
-.hero__cv-c--tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
-.hero__cv-c--tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
-.hero__cv-c--bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
-.hero__cv-c--br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }
+.hero__cv-c--tl {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 8px;
+}
+
+.hero__cv-c--tr {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 8px;
+}
+
+.hero__cv-c--bl {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 8px;
+}
+
+.hero__cv-c--br {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 8px;
+}
 
 .hero__cv-label {
   position: absolute;
@@ -1829,26 +1868,32 @@
     min-height: 360px;
     padding: 1.65rem 1.25rem;
   }
+
   .why-visual-banner__shade {
     background:
       linear-gradient(180deg, rgba(11, 25, 44, 0.28) 0%, rgba(11, 25, 44, 0.72) 50%, rgba(11, 25, 44, 0.94) 100%);
   }
+
   .why-mbe-overlay__badge {
     gap: 12px;
   }
+
   .why-mbe-overlay__badge img {
     width: 54px;
     height: 54px;
   }
+
   .why-mbe-overlay__desc {
     font-size: 0.84rem;
     line-height: 1.55;
   }
+
   .why-mbe-overlay__actions {
     display: grid;
     grid-template-columns: 1fr;
     width: 100%;
   }
+
   .why-mbe-overlay__actions .btn {
     width: 100%;
   }
@@ -2551,11 +2596,13 @@
   .partners-track {
     gap: 10px;
   }
+
   .partner-logo-card {
     width: 148px;
     height: 70px;
     padding: 14px 16px;
   }
+
   .partner-logo-card img {
     max-height: 30px;
     max-width: 108px;
@@ -2677,8 +2724,6 @@
   margin-top: 32px;
   background: var(--border-mid);
   border: 1px solid var(--border-mid);
-  border-radius: 12px;
-  overflow: hidden;
   max-width: 860px;
 }
 
@@ -2698,15 +2743,10 @@
 }
 
 .verified-metric-strip__item strong .accent {
-  display: inline;
-  margin-top: 0;
-  font-family: inherit;
-  font-size: inherit;
-  letter-spacing: 0;
   color: var(--js-crimson-bright);
 }
 
-.verified-metric-strip__item > span {
+.verified-metric-strip__item span {
   display: block;
   margin-top: 5px;
   font-family: var(--font-mono);
@@ -2779,6 +2819,7 @@
   .oo-advantages-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .oo-card--featured {
     grid-column: span 2;
   }
@@ -2788,6 +2829,7 @@
   .oo-advantages-grid {
     grid-template-columns: 1fr;
   }
+
   .oo-card--featured {
     grid-column: span 1;
   }
@@ -3046,6 +3088,7 @@
 }
 
 @media (max-width: 900px) {
+
   .article-block__header,
   .article-block__grid {
     grid-template-columns: 1fr;
@@ -3138,6 +3181,7 @@
   .legal-shell {
     grid-template-columns: 1fr;
   }
+
   .legal-toc {
     position: relative;
     top: 0;
@@ -3202,6 +3246,7 @@ html.intro-locked body {
   0% {
     transform: scale(1.03) translate3d(-0.5%, -0.35%, 0);
   }
+
   100% {
     transform: scale(1.085) translate3d(0.5%, 0.35%, 0);
   }
@@ -3377,9 +3422,12 @@ html.intro-locked body {
 }
 
 @keyframes intro-start-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.74;
   }
+
   50% {
     opacity: 1;
   }
@@ -3390,27 +3438,33 @@ html.intro-locked body {
     min-height: 46px;
     padding: 0 16px;
   }
+
   .js-intro-gate__bar--bottom {
     justify-content: space-between;
   }
+
   .js-intro-gate__bar--bottom .js-intro-gate__ctrl {
     position: static;
     white-space: nowrap;
     flex-shrink: 0;
   }
+
   .js-intro-gate__copy {
     font-size: 0.56rem;
     text-align: left;
   }
+
   .js-intro-gate__ctrl {
     font-size: 0.54rem;
     letter-spacing: 0.14em;
     padding: 6px 4px;
   }
+
   .js-intro-gate__title {
     font-size: clamp(2.35rem, 10.5vw, 3.4rem);
     letter-spacing: 0.06em;
   }
+
   .js-intro-gate__start {
     margin-top: 22px;
     padding: 12px 16px;
@@ -3519,10 +3573,12 @@ html.intro-locked body {
     grid-template-columns: 1fr;
     gap: 12px;
   }
+
   .why-photo-tile {
     min-height: 176px;
     padding: 16px 18px;
   }
+
   .why-photo-tile__title {
     font-size: 1.28rem;
   }
@@ -3609,16 +3665,20 @@ html.intro-locked body {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+
   .service-visual-card__media {
     height: 196px;
   }
+
   .service-visual-card__body {
     padding: 16px;
     gap: 10px;
   }
+
   .service-visual-card__title {
     font-size: 1.32rem;
   }
+
   .service-visual-card__desc {
     font-size: 0.82rem;
   }
@@ -3822,10 +3882,29 @@ html.intro-locked body {
   border-style: solid;
 }
 
-.ti-cv-corner--tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-.ti-cv-corner--tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
-.ti-cv-corner--bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
-.ti-cv-corner--br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.ti-cv-corner--tl {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.ti-cv-corner--tr {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+}
+
+.ti-cv-corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+}
+
+.ti-cv-corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
 
 .ti-cv-scanline {
   position: absolute;
@@ -3837,8 +3916,17 @@ html.intro-locked body {
 }
 
 @keyframes ti-cv-scan {
-  0%, 100% { top: 8%; opacity: 0.25; }
-  50% { top: 88%; opacity: 0.85; }
+
+  0%,
+  100% {
+    top: 8%;
+    opacity: 0.25;
+  }
+
+  50% {
+    top: 88%;
+    opacity: 0.85;
+  }
 }
 
 .ti-cv-tag {
@@ -4375,6 +4463,7 @@ html.intro-locked body {
 }
 
 @media (max-width: 980px) {
+
   .ti-modular-grid,
   .ti-roi-wrap {
     grid-template-columns: 1fr;
@@ -4385,35 +4474,45 @@ html.intro-locked body {
   .ti-split-headline {
     font-size: clamp(1.75rem, 8vw, 2.3rem);
   }
+
   .ti-modular-stage__media {
     height: 220px;
   }
+
   .ti-modular-stage__body {
     padding: 18px 16px;
   }
+
   .ti-mod-tab {
     padding: 14px 15px;
   }
+
   .ti-mod-tab strong {
     font-size: 1.18rem;
   }
+
   .ti-roi-fields {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+
   .ti-roi-panel {
     padding: 26px 18px 22px;
   }
+
   .ti-roi-row {
     flex-direction: column;
     gap: 2px;
   }
+
   .ti-roi-lead-row {
     flex-direction: column;
   }
+
   .ti-quote-band {
     min-height: 360px;
   }
+
   .ti-quote-band__text {
     font-size: 1.25rem;
   }
@@ -4552,20 +4651,7 @@ html.intro-locked body {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.corridor-portal-meta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-@media (max-width: 640px) {
-  .corridor-portal-meta {
-    grid-template-columns: 1fr;
-  }
+  gap: 14px;
 }
 
 .corridor-portal-card img {
@@ -4588,10 +4674,12 @@ html.intro-locked body {
 }
 
 @media (max-width: 960px) {
+
   .fleet-showcase,
   .corridor-showcase {
     grid-template-columns: 1fr;
   }
+
   .fleet-showcase__media {
     min-height: 260px;
   }
@@ -4601,4 +4689,334 @@ html.intro-locked body {
   .fleet-spec-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   TERMINAL INDUSTRIES FULL-PAGE LIGHT ARCHITECTURAL FLOW (#brand-story -> footer)
+   Pure white / alabaster Swiss grid canvas punctuated by notched midnight-navy
+   consoles and full-bleed chamfered showcase bands.
+   ========================================================================== */
+
+.ti-section {
+  position: relative;
+  background-color: #ffffff;
+  color: #0b192c;
+  border-top: 1px solid rgba(11, 25, 44, 0.08);
+  border-bottom: 0;
+  background-image: linear-gradient(90deg, rgba(11, 25, 44, 0.032) 1px, transparent 1px);
+  background-size: 160px 100%;
+  background-position: center top;
+}
+
+.ti-section--tint {
+  background-color: #f8fafc;
+}
+
+.ti-section .t-eyebrow {
+  color: #64748b;
+}
+
+.ti-section .t-display-xl,
+.ti-section .t-display-lg,
+.ti-section .t-display-md {
+  color: #0b192c;
+}
+
+.ti-section .section-header__lead {
+  color: #475569;
+}
+
+/* Buttons on light Terminal canvas (keep buttons inside dark panels untouched) */
+.ti-section .btn:not(.btn--primary) {
+  background: #ffffff;
+  border-color: rgba(11, 25, 44, 0.22);
+  color: #0b192c;
+}
+
+.ti-section .btn:not(.btn--primary)::before {
+  background: #0b192c;
+}
+
+.ti-section .btn:not(.btn--primary):hover,
+.ti-section .btn:not(.btn--primary):focus-visible {
+  color: #ffffff;
+  border-color: #0b192c;
+}
+
+/* Preserve light-on-dark buttons inside intentional dark contrast panels */
+.ti-section .tech-shell .btn:not(.btn--primary),
+.ti-section .path-card--featured .btn:not(.btn--primary),
+.ti-section .ti-modular-stage .btn:not(.btn--primary) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.ti-section .tech-shell .btn:not(.btn--primary)::before,
+.ti-section .path-card--featured .btn:not(.btn--primary)::before,
+.ti-section .ti-modular-stage .btn:not(.btn--primary)::before {
+  background: #ffffff;
+}
+
+.ti-section .tech-shell .btn:not(.btn--primary):hover,
+.ti-section .path-card--featured .btn:not(.btn--primary):hover,
+.ti-section .ti-modular-stage .btn:not(.btn--primary):hover {
+  color: #0b192c;
+  border-color: #ffffff;
+}
+
+/* 1. Brand Story on Terminal White Canvas */
+.ti-section .story-copy__body {
+  color: #334155;
+}
+
+.ti-section .story-meta-bar {
+  border-top: 1px solid rgba(11, 25, 44, 0.12);
+}
+
+.ti-section .story-meta-item span {
+  color: #64748b;
+}
+
+.ti-section .story-meta-item strong {
+  color: #0b192c;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+/* Signature Terminal chamfered corner photo treatment */
+.ti-section .story-frame-main {
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  border-radius: 16px;
+  background: #0b192c;
+  box-shadow: 0 24px 64px rgba(11, 25, 44, 0.14);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 42px 100%, 0 calc(100% - 42px));
+}
+
+.ti-section .story-frame-float {
+  border: 4px solid #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 22px 54px rgba(11, 25, 44, 0.22);
+}
+
+.ti-section .story-year-stamp {
+  background: #0b192c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 44px rgba(11, 25, 44, 0.22);
+}
+
+.ti-section .story-year-stamp small {
+  color: var(--js-crimson-bright);
+}
+
+/* 2. Verified Stats Hairline Grid on Light Canvas */
+.ti-section .stats-grid {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(11, 25, 44, 0.05);
+}
+
+.ti-section .stat-cell {
+  background: #ffffff;
+  border-right: 1px solid rgba(11, 25, 44, 0.08);
+  border-bottom: 1px solid rgba(11, 25, 44, 0.08);
+}
+
+.ti-section .stat-cell:hover {
+  background: #f8fafc;
+}
+
+.ti-section .stat-cell__index {
+  color: #64748b;
+}
+
+.ti-section .stat-cell__number {
+  color: #0b192c;
+}
+
+.ti-section .stat-cell__label {
+  color: #0b192c;
+}
+
+.ti-section .stat-cell__detail {
+  color: #475569;
+}
+
+.ti-section .industry-tile {
+  border: 1px solid rgba(11, 25, 44, 0.12);
+  box-shadow: 0 14px 34px rgba(11, 25, 44, 0.08);
+}
+
+/* 3. Services Cards on Terminal White Canvas */
+.ti-section .service-visual-card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(11, 25, 44, 0.05);
+  transition: transform 0.28s var(--ease-expo), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.ti-section .service-visual-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(234, 88, 12, 0.45);
+  box-shadow: 0 22px 50px rgba(11, 25, 44, 0.11);
+}
+
+.ti-section .service-visual-card__title {
+  color: #0b192c;
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.ti-section .service-visual-card__desc {
+  color: #475569;
+}
+
+.ti-section .service-visual-card .spec-chip {
+  background: #f1f5f9;
+  border-color: rgba(11, 25, 44, 0.1);
+  color: #334155;
+}
+
+/* 4. Signature Notched Dark Midnight-Navy Telemetry Console on Light Canvas */
+.ti-notched-dark {
+  position: relative;
+  border-radius: 18px;
+  background: #0b192c;
+  border: 1px solid rgba(11, 25, 44, 0.15);
+  box-shadow: 0 32px 72px rgba(11, 25, 44, 0.2);
+}
+
+.ti-notched-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(360px, 52%);
+  height: 16px;
+  background: #f8fafc;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ti-section .tech-shell {
+  color: #f8fafc;
+}
+
+/* 5. Drive With JS — Crisp White Cards Flanking Notched Dark Featured Card */
+.ti-section .path-card:not(.path-card--featured) {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  color: #0b192c;
+  box-shadow: 0 10px 30px rgba(11, 25, 44, 0.05);
+}
+
+.ti-section .path-card:not(.path-card--featured):hover {
+  border-color: rgba(11, 25, 44, 0.3);
+  box-shadow: 0 22px 50px rgba(11, 25, 44, 0.11);
+}
+
+.ti-section .path-card:not(.path-card--featured) .path-card__title {
+  color: #0b192c;
+}
+
+.ti-section .path-card:not(.path-card--featured) .path-card__lead,
+.ti-section .path-card:not(.path-card--featured) .path-card__list li {
+  color: #475569;
+}
+
+.ti-section .path-card:not(.path-card--featured) .path-card__list {
+  border-top-color: rgba(11, 25, 44, 0.1);
+}
+
+.ti-section .path-card--featured {
+  background: linear-gradient(180deg, #0f2440 0%, #0b192c 100%);
+  border: 1px solid #0b192c;
+  color: #ffffff;
+  box-shadow: 0 28px 64px rgba(11, 25, 44, 0.24);
+}
+
+.ti-section .path-card--featured .path-card__title {
+  color: #ffffff;
+}
+
+.ti-section .path-card--featured .path-card__lead,
+.ti-section .path-card--featured .path-card__list li {
+  color: #cbd5e1;
+}
+
+.ti-section .driver-highlight-split > div:first-child {
+  border-radius: 16px;
+  border-color: rgba(11, 25, 44, 0.12) !important;
+  box-shadow: 0 18px 44px rgba(11, 25, 44, 0.1);
+}
+
+.ti-section .quote-card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  color: #0b192c;
+  box-shadow: 0 14px 36px rgba(11, 25, 44, 0.06);
+}
+
+.ti-section .quote-card__text {
+  color: #0b192c !important;
+}
+
+.ti-section .quote-card__author {
+  border-top-color: rgba(11, 25, 44, 0.1);
+}
+
+.ti-section .quote-card__author strong {
+  color: #0b192c;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* 6. Blog Cards on Terminal White Canvas */
+.ti-section .blog-card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  box-shadow: 0 10px 28px rgba(11, 25, 44, 0.05);
+}
+
+.ti-section .blog-card:hover {
+  border-color: rgba(234, 88, 12, 0.45);
+  box-shadow: 0 22px 48px rgba(11, 25, 44, 0.1);
+}
+
+.ti-section .blog-card__title {
+  color: #0b192c;
+}
+
+.ti-section .blog-card__excerpt {
+  color: #475569;
+}
+
+/* 7. Signature Terminal Chamfered Cutout Transition into Dark Closing CTA */
+.cta-band--terminal {
+  padding-top: clamp(5.5rem, 9vw, 8.5rem);
+  background:
+    radial-gradient(circle at 82% 24%, rgba(234, 88, 12, 0.24) 0%, rgba(234, 88, 12, 0) 50%),
+    #0b192c;
+  border-top: 0;
+}
+
+.cta-band__notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(720px, 78%);
+  height: 36px;
+  background: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+  z-index: 3;
 }
