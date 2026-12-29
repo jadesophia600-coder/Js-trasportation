@@ -1216,8 +1216,10 @@
 .stat-cell__number {
   margin-top: 14px;
   font-family: var(--font-display);
-  font-size: clamp(3.6rem, 6.2vw, 6.4rem);
-  line-height: 0.9;
+  font-size: clamp(3.2rem, 5.2vw, 4.9rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
   color: var(--js-white);
   font-variant-numeric: tabular-nums;
 }
@@ -2539,7 +2541,9 @@
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
-  padding: 4px 0;
+  padding: 6px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
 
 .partners-carousel::-webkit-scrollbar {
@@ -2563,17 +2567,18 @@
   align-items: center;
   justify-content: center;
   width: 196px;
-  height: 86px;
-  padding: 18px 24px;
+  height: 82px;
+  padding: 18px 26px;
   background: #ffffff;
-  border: 1px solid #dcdfe6;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(11, 25, 44, 0.07);
+  border-radius: 12px;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-expo), box-shadow 0.25s ease;
 }
 
 .partner-logo-card:hover {
-  border-color: var(--js-crimson);
+  border-color: rgba(11, 25, 44, 0.18);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(10, 12, 16, 0.08);
+  box-shadow: 0 12px 28px rgba(11, 25, 44, 0.07);
 }
 
 .partner-logo-card img {
@@ -5019,4 +5024,172 @@ html.intro-locked body {
   background: #ffffff;
   clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
   z-index: 3;
+}
+
+/* ==========================================================================
+   FLAGSHIP LUXURY MICRO-CRAFT & ARCHITECTURAL RESTRAINT POLISH
+   ========================================================================== */
+
+/* Hero Primary Button hover stays crisp white-on-navy or luminous white on dark hero */
+.hero .btn--primary::before,
+.cta-band .btn--primary::before,
+.why-visual-banner .btn--primary::before,
+.path-card--featured .btn--primary::before,
+.ti-modular-stage .btn--primary::before,
+.tech-shell .btn--primary::before {
+  background: #ffffff;
+}
+
+.hero .btn--primary:hover,
+.hero .btn--primary:focus-visible,
+.cta-band .btn--primary:hover,
+.cta-band .btn--primary:focus-visible,
+.why-visual-banner .btn--primary:hover,
+.path-card--featured .btn--primary:hover,
+.ti-modular-stage .btn--primary:hover,
+.tech-shell .btn--primary:hover {
+  color: #0b192c;
+  border-color: #ffffff;
+}
+
+/* Unobstructed Service Cards with Quiet Monograph Metadata */
+.service-visual-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--js-crimson);
+}
+
+.ti-section .service-visual-card__body {
+  padding: 26px 26px 24px;
+  gap: 10px;
+}
+
+.ti-section .service-visual-card__media {
+  height: 224px;
+}
+
+.ti-section .service-visual-card__title {
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.ti-section .service-visual-card .service-stage__specs {
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+/* Sleek Editorial Link-Button Footer inside White Service Cards */
+.service-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 4px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid rgba(11, 25, 44, 0.09);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #0b192c;
+  transition: background-color 0.24s var(--ease-sharp), color 0.24s ease, border-color 0.24s ease, transform 0.24s var(--ease-expo);
+}
+
+.service-card-cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.28s var(--ease-expo);
+}
+
+.service-visual-card:hover .service-card-cta,
+.service-card-cta:hover {
+  background: #0b192c;
+  border-color: #0b192c;
+  color: #ffffff;
+}
+
+.service-visual-card:hover .service-card-cta svg,
+.service-card-cta:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Museum-Grade Soft Layered Shadows & Crosshair Accent on White Sections */
+.ti-section {
+  padding: clamp(5.25rem, 8.8vw, 8.75rem) 0;
+}
+
+.ti-section .story-frame-float {
+  box-shadow: 0 30px 70px -12px rgba(11, 25, 44, 0.28), 0 8px 20px rgba(11, 25, 44, 0.12);
+}
+
+.ti-section .story-year-stamp {
+  padding: 16px 22px;
+  background: rgba(11, 25, 44, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.ti-section .stats-grid {
+  box-shadow: 0 24px 60px -18px rgba(11, 25, 44, 0.08);
+}
+
+.ti-section .stat-cell {
+  padding: clamp(2.1rem, 3.4vw, 3.1rem);
+  transition: background-color 0.28s ease;
+}
+
+.ti-section .stat-cell__label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.ti-section .stat-cell__detail {
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+/* Refine Blog Cards for Crisp Executive Editorial Feel */
+.ti-section .blog-card__body {
+  padding: 26px;
+}
+
+.ti-section .blog-card__title {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.ti-section .blog-card__date {
+  border-radius: 7px;
+  background: rgba(11, 25, 44, 0.84);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Refined Hero Bottom Bar Glass Precision */
+.hero-xray-footer {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.hero-xray-stat strong {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* Subtle Specular Edge on Dark Notched Consoles */
+.ti-notched-dark,
+.ti-roi-panel,
+.ti-modular-stage {
+  box-shadow: 0 36px 84px -18px rgba(11, 25, 44, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
