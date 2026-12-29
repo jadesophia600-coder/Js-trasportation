@@ -28,7 +28,7 @@ function injectEditorialLightbox() {
       <div class="js-ed-modal__card">
         <button type="button" class="js-ed-modal__close" id="jsEdClose" aria-label="Close detail view">&times;</button>
         <div class="js-ed-modal__media" id="jsEdMediaWrap">
-          <img id="jsEdImg" src="" alt="" />
+          <img id="jsEdImg" alt="" />
         </div>
         <div class="js-ed-modal__body">
           <span class="js-ed-modal__eyebrow" id="jsEdCategory">JS Transportation</span>

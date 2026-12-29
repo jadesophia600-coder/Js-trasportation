@@ -21,9 +21,9 @@ export function initShell(activePageId = 'home') {
   const activeRoute =
     JS_CONFIG.nav.find((n) => n.id === activePageId) ||
     (activePageId === 'quote'
-      ? { id: 'quote', label: 'Request a Quote', hudName: 'CAPACITY // QUOTE DESK' }
+      ? { id: 'quote', label: 'Request a Quote', hudName: 'Capacity · Quote Desk' }
       : activePageId === 'privacy'
-        ? { id: 'privacy', label: 'Privacy & Terms', hudName: 'LEGAL // PRIVACY & SMS' }
+        ? { id: 'privacy', label: 'Privacy & Terms', hudName: 'Legal · Privacy & Terms' }
         : JS_CONFIG.nav[0]);
 
   if (!document.querySelector('link[rel="icon"]')) {
@@ -109,7 +109,7 @@ function injectHeader(activePageId, activeRoute) {
           <span class="hud-dispatch-pill__pulse" aria-hidden="true"></span>
           <span>24/7 · ${JS_CONFIG.company.contact.phoneDisplay}</span>
         </a>
-        <a href="quote.html" class="hud-quote-btn${activePageId === 'quote' ? ' is-active' : ''}" data-hud-preview="CAPACITY // QUOTE DESK" data-nav-transition>
+        <a href="quote.html" class="hud-quote-btn${activePageId === 'quote' ? ' is-active' : ''}" data-hud-preview="Capacity · Quote Desk" data-nav-transition>
           <span>Request a Quote</span>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5"/>

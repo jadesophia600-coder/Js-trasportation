@@ -133,20 +133,9 @@ export function initMotion({ truckScene = null } = {}) {
     });
   }
 
-  // 3. Subtle Interactive 3D Perspective Tilt on Featured Visual Stages
-  if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('[data-tilt-3d]').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(1100px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
-      });
-    });
-  }
+  // 3. Fleet Equipment & Corridor Showcase Switchers (Services & Technology pages)
+  initFleetSpecSwitcher();
+  initCorridorLaneSwitcher();
 
   // 4. Interactive Services Dossier Switcher (Home Page)
   initServicesDossier();
@@ -159,6 +148,170 @@ export function initMotion({ truckScene = null } = {}) {
 
   // 6. Auto-Moving & User-Scrollable Full-Color Partner Logos Carousel
   initPartnersCarousel(reducedMotion);
+}
+
+function initFleetSpecSwitcher() {
+  const tabs = document.querySelectorAll('[data-fleet-tab]');
+  const img = document.getElementById('fleetSpecImg');
+  const badge = document.getElementById('fleetSpecBadge');
+  const title = document.getElementById('fleetSpecTitle');
+  const desc = document.getElementById('fleetSpecDesc');
+  const grid = document.getElementById('fleetSpecGrid');
+  const cta = document.getElementById('fleetSpecCta');
+
+  if (!tabs.length || !img || !title) return;
+
+  const SPECS = {
+    dryvan: {
+      img: 'assets/images/real-truck-7.webp',
+      alt: "JS Transportation 53-foot enclosed dry van tractor-trailer",
+      badge: "53' Enclosed Dry Van",
+      title: "53-Foot Air-Ride Dry Van Trailers",
+      desc: "Weather-tight enclosed trailers engineered for retail distribution, electronics, paper goods, medical equipment, and general dry freight across all 48 states.",
+      ctaHref: 'quote.html?service=dryvan',
+      ctaLabel: 'Request Dry Van Capacity',
+      items: [
+        ['Dimensions', "53' L × 102\" W × 110\" H"],
+        ['Max Payload', 'Up to 45,000 lbs'],
+        ['Suspension', 'Air-Ride & Logistics Posts'],
+        ['Active Pool', '75+ Owned Trailers'],
+      ],
+    },
+    reefer: {
+      img: 'assets/images/service-reefer.jpg',
+      alt: 'JS Transportation refrigerated temperature-controlled reefer fleet',
+      badge: 'Temperature Controlled · -10°F to +65°F',
+      title: "53-Foot Refrigerated (Reefer) Units",
+      desc: "Precision multi-temp cold-chain trailers with continuous thermal monitoring and audit logs built for FDA, USDA, food & beverage, pharma, and animal health freight.",
+      ctaHref: 'quote.html?service=reefer',
+      ctaLabel: 'Request Reefer Capacity',
+      items: [
+        ['Temp Range', '-10°F Frozen to +65°F'],
+        ['Compliance', 'FDA, USDA & FSMA Ready'],
+        ['Monitoring', 'Continuous Temp Telemetry'],
+        ['Performance', '98% On-Time Cold Chain'],
+      ],
+    },
+    tractors: {
+      img: 'assets/images/real-truck-3.webp',
+      alt: 'JS Transportation late-model Peterbilt Class-8 tractor unit #063',
+      badge: 'Class-8 Power Units · 40+ Owned',
+      title: 'Late-Model Sleeper Tractors',
+      desc: "Company-owned Peterbilt and Kenworth tractors operated by experienced career drivers (90% retention) with live 15-minute GPS tracking and direct 24/7 dispatch.",
+      ctaHref: 'quote.html?service=dedicated',
+      ctaLabel: 'Request Dedicated Fleet',
+      items: [
+        ['Fleet Size', '40+ Owned Power Units'],
+        ['Driver Retention', '90% Veteran Team'],
+        ['Coverage', '48 Contiguous States'],
+        ['Authority', 'USDOT 1721987 · MC 633631'],
+      ],
+    },
+    maintenance: {
+      img: 'assets/images/real-truck-5.webp',
+      alt: 'JS Transportation Kansas City headquarters and in-house maintenance facility',
+      badge: 'Edwardsville, KS Headquarters',
+      title: 'In-House Maintenance & Terminal Yard',
+      desc: "Every tractor and trailer is inspected and serviced by our own Kansas City mechanics before dispatch — minimizing roadside breakdowns and protecting your delivery windows.",
+      ctaHref: 'contact.html',
+      ctaLabel: 'Connect With KC Dispatch',
+      items: [
+        ['Location', '9327 Woodend Rd, Edwardsville, KS'],
+        ['Preventive Care', 'In-House DOT Inspections'],
+        ['Dispatch Hours', '24/7 Live Operations Desk'],
+        ['Certification', 'NMSDC Certified MBE'],
+      ],
+    },
+  };
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const data = SPECS[btn.dataset.fleetTab];
+      if (!data) return;
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      img.style.opacity = '0.35';
+      setTimeout(() => {
+        img.src = data.img;
+        img.alt = data.alt;
+        img.style.opacity = '1';
+      }, 110);
+
+      if (badge) badge.textContent = data.badge;
+      title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (cta) {
+        cta.href = data.ctaHref;
+        const span = cta.querySelector('span');
+        if (span) span.textContent = data.ctaLabel;
+        else cta.textContent = data.ctaLabel;
+      }
+      if (grid) {
+        grid.innerHTML = data.items
+          .map(([k, v]) => `<div class="fleet-spec-kv"><span>${k}</span><strong>${v}</strong></div>`)
+          .join('');
+      }
+    });
+  });
+}
+
+function initCorridorLaneSwitcher() {
+  const tabs = document.querySelectorAll('[data-corridor-tab]');
+  const routeEl = document.getElementById('corridorRoute');
+  const transitEl = document.getElementById('corridorTransit');
+  const cadenceEl = document.getElementById('corridorCadence');
+  const detailEl = document.getElementById('corridorDetail');
+
+  if (!tabs.length || !routeEl) return;
+
+  const CORRIDORS = {
+    northeast: {
+      route: 'Kansas City, KS ↔ Hershey, PA & Northeast',
+      transit: '36–48 Hours Direct FTL',
+      cadence: 'Daily & Dedicated Lanes · 15-Min GPS',
+      detail: 'Direct I-70 / I-76 corridor connecting Midwest production plants to Pennsylvania, New Jersey, and Northeast distribution centers with instant digital POD.',
+    },
+    midwest: {
+      route: 'Kansas City ↔ Chicago, IL · Columbus, OH · Indianapolis',
+      transit: 'Same-Day to Next-Day',
+      cadence: 'High-Frequency Drop & Hook · 15-Min GPS',
+      detail: 'Core regional Midwest lanes supporting food & beverage, retail replenishment, and manufacturing facilities with staged 53-foot trailer pools.',
+    },
+    southeast: {
+      route: 'Kansas City ↔ Atlanta, GA · Nashville, TN · Charlotte, NC',
+      transit: '24–36 Hours Direct FTL',
+      cadence: 'Dry Van & Cold Chain (-10°F to +65°F)',
+      detail: 'Temperature-controlled and enclosed dry van runs into major Southeast distribution hubs with continuous climate monitoring and proactive ETA alerts.',
+    },
+    nationwide: {
+      route: 'Edwardsville, KS Hub ↔ All 48 Contiguous States',
+      transit: 'Solo & Expedited Team Options',
+      cadence: 'Asset-Based 3PL · 24/7 Dispatch',
+      detail: 'Coast-to-coast OTR freight coverage dispatched directly from our Kansas City headquarters with zero brokered handoffs and full chain-of-custody transparency.',
+    },
+  };
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const data = CORRIDORS[btn.dataset.corridorTab];
+      if (!data) return;
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      routeEl.textContent = data.route;
+      if (transitEl) transitEl.textContent = data.transit;
+      if (cadenceEl) cadenceEl.textContent = data.cadence;
+      if (detailEl) detailEl.textContent = data.detail;
+    });
+  });
 }
 
 function initServicesDossier() {

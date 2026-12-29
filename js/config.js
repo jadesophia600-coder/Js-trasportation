@@ -104,12 +104,12 @@ export const JS_CONFIG = {
    * Primary Navigation Routes (matching jstranskc.com + Technology visibility portal)
    */
   nav: [
-    { id: 'home', label: 'Home', href: 'index.html', hudName: 'HOME // KANSAS CITY HQ' },
-    { id: 'about', label: 'About Us', href: 'about.html', hudName: 'ABOUT // EST. 2008' },
-    { id: 'services', label: 'Services', href: 'services.html', hudName: 'SERVICES // 48 STATES' },
-    { id: 'technology', label: 'Technology', href: 'technology.html', hudName: 'VISIBILITY // LIVE GPS' },
-    { id: 'drive', label: 'Drive With Us', href: 'drive.html', hudName: 'RECRUITING // 3 PATHS' },
-    { id: 'blog', label: 'Blog', href: 'blog.html', hudName: 'INSIGHTS // KC FREIGHT' },
-    { id: 'contact', label: 'Contact', href: 'contact.html', hudName: 'DISPATCH // 24/7 LIVE' },
+    { id: 'home', label: 'Home', href: 'index.html', hudName: 'Home · Kansas City HQ' },
+    { id: 'about', label: 'About Us', href: 'about.html', hudName: 'About · Est. 2008' },
+    { id: 'services', label: 'Services', href: 'services.html', hudName: 'Services · 48 States' },
+    { id: 'technology', label: 'Technology', href: 'technology.html', hudName: 'Visibility · Live GPS' },
+    { id: 'drive', label: 'Drive With Us', href: 'drive.html', hudName: 'Recruiting · 3 Paths' },
+    { id: 'blog', label: 'Blog', href: 'blog.html', hudName: 'Insights · KC Freight' },
+    { id: 'contact', label: 'Contact', href: 'contact.html', hudName: 'Dispatch · 24/7 Live' },
   ],
 };

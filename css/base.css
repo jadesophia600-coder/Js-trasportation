@@ -276,6 +276,22 @@ a {
   border-color: var(--js-obsidian);
 }
 
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--js-white);
+}
+
+.btn--ghost::before {
+  background: var(--js-white);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  color: var(--js-obsidian);
+  border-color: var(--js-white);
+}
+
 .btn__arrow {
   width: 14px;
   height: 14px;

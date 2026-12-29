@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
@@ -29,9 +29,9 @@
       </div>
       <div class="page-hero__shade" aria-hidden="true"></div>
       <div class="container page-hero__content">
-        <span class="t-eyebrow">SERVING 48 STATES · KANSAS CITY · EST. 2008</span>
+        <span class="t-eyebrow">Serving 48 States · Kansas City · Est. 2008</span>
         <h1 class="t-hero" style="margin-top:16px">
-          CORE TRANSPORT<br /><span class="t-crimson">SERVICES.</span>
+          Core transport<br /><span class="t-crimson">services.</span>
         </h1>
         <p class="hero__subtitle">
           Full truckload freight solutions built for reliability. JS Transportation moves your dry and
@@ -47,35 +47,60 @@
 
         <div class="hero__ctas">
           <a href="quote.html" class="btn btn--primary" data-nav-transition><span>Request Capacity</span></a>
-          <a href="#rig-inspector" class="btn"><span>Inspect 3D 53' Rig ↓</span></a>
+          <a href="#fleet-equipment" class="btn"><span>Inspect Fleet Specs &darr;</span></a>
         </div>
       </div>
     </section>
 
-    <!-- Interactive 3D Equipment Inspector -->
-    <section class="section section--elevated" id="rig-inspector">
+    <!-- Authentic Fleet Equipment & Specifications Showcase (Real Photography) -->
+    <section class="section section--elevated" id="fleet-equipment">
       <div class="container">
         <div class="section-header reveal-up">
           <div>
-            <span class="t-eyebrow">INTERACTIVE 3D FLEET SPEC</span>
+            <span class="t-eyebrow">Owned Asset Specifications · 40+ Tractors · 75+ Trailers</span>
             <h2 class="t-display-lg" style="margin-top:12px">
-              INSPECT THE <span class="t-crimson">53-FOOT RIG.</span>
+              Inside our <span class="t-crimson">53-foot fleet.</span>
             </h2>
           </div>
           <p class="section-header__lead">
-            Toggle live between our 53' Enclosed Dry Van and Temperature-Controlled Refrigerated (Reefer)
-            configuration and switch camera angles to inspect our Class-8 equipment.
+            Explore our company-owned dry van, temperature-controlled reefer, Class-8 sleeper tractor,
+            and in-house Kansas City maintenance specifications.
           </p>
         </div>
 
-        <div class="canvas-feature-box reveal-up">
-          <div id="servicesRigCanvas" style="width:100%;height:100%"></div>
-          <div class="canvas-feature-overlay">
-            <button type="button" class="hero-cam-btn is-active" data-insp-trailer="dryvan" style="background:var(--js-crimson);color:#fff">53' Dry Van Mode</button>
-            <button type="button" class="hero-cam-btn" data-insp-trailer="reefer" style="background:rgba(11, 25, 44,0.88);border-color:var(--border-mid)">53' Reefer Unit (-10°F–+65°F)</button>
-            <button type="button" class="hero-cam-btn" data-insp-cam="profile" style="background:rgba(11, 25, 44,0.88);border-color:var(--border-mid)">Full Profile</button>
-            <button type="button" class="hero-cam-btn" data-insp-cam="cab" style="background:rgba(11, 25, 44,0.88);border-color:var(--border-mid)">Tractor Cab</button>
-            <button type="button" class="hero-cam-btn" data-insp-cam="hero" style="background:rgba(11, 25, 44,0.88);border-color:var(--border-mid)">Front 3/4</button>
+        <div class="fleet-showcase reveal-up">
+          <div class="fleet-showcase__media">
+            <img id="fleetSpecImg" src="assets/images/real-truck-7.webp" alt="JS Transportation 53-foot enclosed dry van tractor-trailer" loading="lazy" />
+            <span class="fleet-showcase__badge" id="fleetSpecBadge">53' Enclosed Dry Van</span>
+          </div>
+
+          <div class="fleet-showcase__panel">
+            <div>
+              <div class="fleet-spec-tabs" role="tablist" aria-label="Fleet Equipment Categories">
+                <button type="button" class="fleet-spec-tab is-active" role="tab" aria-selected="true" data-fleet-tab="dryvan">53' Dry Van</button>
+                <button type="button" class="fleet-spec-tab" role="tab" aria-selected="false" data-fleet-tab="reefer">53' Reefer</button>
+                <button type="button" class="fleet-spec-tab" role="tab" aria-selected="false" data-fleet-tab="tractors">Class-8 Tractors</button>
+                <button type="button" class="fleet-spec-tab" role="tab" aria-selected="false" data-fleet-tab="maintenance">KC Shop</button>
+              </div>
+
+              <h3 class="t-display-md" id="fleetSpecTitle" style="margin-top:20px;color:#fff">53-Foot Air-Ride Dry Van Trailers</h3>
+              <p id="fleetSpecDesc" style="margin-top:10px;color:var(--js-chrome-100);font-size:0.94rem;line-height:1.65">
+                Weather-tight enclosed trailers engineered for retail distribution, electronics, paper goods,
+                medical equipment, and general dry freight across all 48 states.
+              </p>
+
+              <div class="fleet-spec-grid" id="fleetSpecGrid" style="margin-top:20px">
+                <div class="fleet-spec-kv"><span>Dimensions</span><strong>53' L &times; 102&quot; W &times; 110&quot; H</strong></div>
+                <div class="fleet-spec-kv"><span>Max Payload</span><strong>Up to 45,000 lbs</strong></div>
+                <div class="fleet-spec-kv"><span>Suspension</span><strong>Air-Ride &amp; Logistics Posts</strong></div>
+                <div class="fleet-spec-kv"><span>Active Pool</span><strong>75+ Owned Trailers</strong></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <a href="quote.html?service=dryvan" class="btn btn--primary" id="fleetSpecCta" data-nav-transition><span>Request Dry Van Capacity</span></a>
+              <a href="tel:+19134226657" class="btn"><span>Call Dispatch · (913) 422-6657</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -86,8 +111,8 @@
       <div class="container">
         <div class="story-grid">
           <div class="reveal-up">
-            <span class="t-eyebrow">SERVICE 01 · CORE TRANSPORTATION</span>
-            <h2 class="t-display-xl" style="margin-top:14px">DRY VAN <span class="t-crimson">FREIGHT.</span></h2>
+            <span class="t-eyebrow">Service 01 · Core Transportation</span>
+            <h2 class="t-display-xl" style="margin-top:14px">Dry van <span class="t-crimson">freight.</span></h2>
             <p class="story-copy__body">
               Dry van transportation is the backbone of American commerce. At JS Transportation, our enclosed
               53-foot air-ride trailers protect non-temperature-sensitive freight from weather and road conditions
@@ -114,9 +139,9 @@
               <a href="quote.html?service=dryvan" class="btn btn--primary" data-nav-transition><span>Request Dry Van Capacity</span></a>
             </div>
           </div>
-          <div class="story-frame-main reveal-up" data-tilt-3d>
+          <div class="story-frame-main reveal-up">
             <img src="assets/images/real-truck-7.webp" alt="JS Transportation 53-foot Dry Van tractor-trailer" loading="lazy" />
-            <span class="story-frame-caption">53FT ENCLOSED DRY VAN · ASSET-BASED</span>
+            <span class="story-frame-caption">53' Enclosed Dry Van · Asset-Based</span>
           </div>
         </div>
       </div>
@@ -126,13 +151,13 @@
     <section class="section section--elevated" id="refrigerated">
       <div class="container">
         <div class="story-grid">
-          <div class="story-frame-main reveal-up" data-tilt-3d>
+          <div class="story-frame-main reveal-up">
             <img src="assets/images/service-reefer.jpg" alt="JS Transportation refrigerated reefer truck loading at cold-chain dock at sunrise" loading="lazy" />
-            <span class="story-frame-caption">TEMP CONTROL: -10°F TO +65°F</span>
+            <span class="story-frame-caption">Temp Control: -10°F to +65°F</span>
           </div>
           <div class="reveal-up">
-            <span class="t-eyebrow">SERVICE 02 · COLD CHAIN PRECISION</span>
-            <h2 class="t-display-xl" style="margin-top:14px">REFRIGERATED <span class="t-crimson">TRANSPORT.</span></h2>
+            <span class="t-eyebrow">Service 02 · Cold Chain Precision</span>
+            <h2 class="t-display-xl" style="margin-top:14px">Refrigerated <span class="t-crimson">transport.</span></h2>
             <p class="story-copy__body">
               Temperature-sensitive freight demands precision at every mile. Our reefer fleet maintains strict
               climate control from -10°F frozen to +65°F ambient with continuous logging, FDA &amp; USDA
@@ -171,9 +196,9 @@
       <div class="container">
         <div class="section-header reveal-up">
           <div>
-            <span class="t-eyebrow">SERVICES 03 — 06 · TAILORED LOGISTICS</span>
+            <span class="t-eyebrow">Services 03 — 06 · Tailored Logistics</span>
             <h2 class="t-display-xl" style="margin-top:14px">
-              SCALABLE <span class="t-crimson">CAPACITY.</span>
+              Scalable <span class="t-crimson">capacity.</span>
             </h2>
           </div>
           <p class="section-header__lead">
@@ -187,7 +212,7 @@
               <div style="margin:-8px 0 18px;border:1px solid var(--border-subtle);overflow:hidden;height:210px">
                 <img src="assets/images/service-ftl.jpg" alt="Full Truckload 53-foot trailer loaded with stacked freight cargo" style="width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block" loading="lazy" />
               </div>
-              <span class="path-card__code">SERVICE 03 // POINT-TO-POINT</span>
+              <span class="path-card__code">Service 03 · Point-to-Point</span>
               <h3 class="path-card__title">Full Truckload (FTL)</h3>
               <p class="path-card__lead">
                 Exclusive 53-foot trailer utilization with direct origin-to-destination routing — eliminating
@@ -204,7 +229,7 @@
 
           <article class="path-card" id="drop-hook">
             <div>
-              <span class="path-card__code">SERVICE 04 // ZERO DWELL</span>
+              <span class="path-card__code">Service 04 · Zero Dwell</span>
               <h3 class="path-card__title">Drop and Hook</h3>
               <p class="path-card__lead">
                 Keep your docks fluid and drivers moving. Backed by 75+ trailers, we stage carrier-owned or
@@ -221,7 +246,7 @@
 
           <article class="path-card path-card--featured" id="dedicated">
             <div>
-              <span class="path-card__code">SERVICE 05 // GUARANTEED LANES</span>
+              <span class="path-card__code">Service 05 · Guaranteed Lanes</span>
               <h3 class="path-card__title">Dedicated Transportation</h3>
               <p class="path-card__lead">
                 Dedicated trucks, familiar career drivers, and committed schedules on your recurring Midwest,
@@ -238,7 +263,7 @@
 
           <article class="path-card" id="nationwide">
             <div>
-              <span class="path-card__code">SERVICE 06 // ASSET-BASED 3PL</span>
+              <span class="path-card__code">Service 06 · Asset-Based 3PL</span>
               <h3 class="path-card__title">Nationwide Freight Solutions</h3>
               <p class="path-card__lead">
                 Full 48-state OTR reach from Kansas City with specialized compliance freight (FDA, USDA,
@@ -267,9 +292,9 @@
       <div class="container">
         <div class="section-header reveal-up">
           <div>
-            <span class="t-eyebrow t-eyebrow--light">SHARED CAPABILITIES</span>
+            <span class="t-eyebrow t-eyebrow--light">Shared Capabilities</span>
             <h2 class="t-display-lg" style="margin-top:12px;color:var(--text-dark)">
-              EVERY SERVICE BACKED BY <span class="t-crimson">OWNED STEEL.</span>
+              Every service backed by <span class="t-crimson">owned steel.</span>
             </h2>
           </div>
           <p class="section-header__lead">
@@ -305,8 +330,8 @@
       <div class="container">
         <div class="cta-band__inner reveal-up">
           <div>
-            <span class="t-eyebrow">FAST TURNAROUND · 1 BUSINESS DAY RESPONSE</span>
-            <h2 class="t-display-xl" style="margin-top:12px">NEED CAPACITY ON YOUR <span class="t-crimson">LANE?</span></h2>
+            <span class="t-eyebrow">Fast Turnaround · 1 Business Day Response</span>
+            <h2 class="t-display-xl" style="margin-top:12px">Need capacity on your <span class="t-crimson">lane?</span></h2>
           </div>
           <div class="cta-band__actions">
             <a href="quote.html" class="btn btn--primary" data-nav-transition><span>Open Quote Request Desk</span></a>
@@ -334,34 +359,6 @@
 
     initShell('services');
     initMotion();
-
-    const rigHost = document.getElementById('servicesRigCanvas');
-    let rigScene = null;
-    if (rigHost) {
-      import('./js/three/truck-scene.js')
-        .then(({ SemiTruckScene }) => {
-          rigScene = new SemiTruckScene(rigHost, { mode: 'inspector', trailerType: 'dryvan' });
-        })
-        .catch(() => {
-          rigHost.innerHTML = '<img src="assets/images/hero-truck-fallback.jpg" alt="JS Transportation 53-foot tractor-trailer" style="width:100%;height:100%;object-fit:cover" />';
-        });
-    }
-
-    document.querySelectorAll('[data-insp-trailer]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-insp-trailer]').forEach((b) => {
-          b.style.background = 'rgba(11, 25, 44,0.88)';
-          b.style.color = '#a8b0bc';
-        });
-        btn.style.background = 'var(--js-crimson)';
-        btn.style.color = '#fff';
-        rigScene?.setTrailerType(btn.dataset.inspTrailer);
-      });
-    });
-
-    document.querySelectorAll('[data-insp-cam]').forEach((btn) => {
-      btn.addEventListener('click', () => rigScene?.setCameraPreset(btn.dataset.inspCam));
-    });
   </script>
 </body>
 </html>

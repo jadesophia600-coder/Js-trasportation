@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
@@ -29,9 +29,9 @@
       </div>
       <div class="page-hero__shade" aria-hidden="true"></div>
       <div class="container page-hero__content">
-        <span class="t-eyebrow">TECHNOLOGY &amp; TRANSPARENCY // CTL DISPATCH</span>
+        <span class="t-eyebrow">Technology &amp; Transparency · CTL Dispatch</span>
         <h1 class="t-hero" style="margin-top:16px">
-          MODERN FREIGHT<br /><span class="t-crimson">VISIBILITY.</span>
+          Modern freight<br /><span class="t-crimson">visibility.</span>
         </h1>
         <p class="hero__subtitle">
           Real-time load tracking, instant digital document access, and automated delivery confirmation —
@@ -44,38 +44,62 @@
       </div>
     </section>
 
-    <!-- 3D Interactive Nationwide Corridor Network -->
+    <!-- Live CTL Dispatch Customer Portal & Nationwide Corridor Coverage -->
     <section class="section section--elevated">
       <div class="container">
         <div class="section-header reveal-up">
           <div>
-            <span class="t-eyebrow">3D CORRIDOR TELEMETRY · 48 STATES</span>
+            <span class="t-eyebrow">Live Tracking &amp; Corridor Coverage · 48 States</span>
             <h2 class="t-display-lg" style="margin-top:12px">
-              KANSAS CITY HUB TO <span class="t-crimson">EVERY COAST.</span>
+              Kansas City hub to <span class="t-crimson">every coast.</span>
             </h2>
           </div>
           <p class="section-header__lead">
-            Move your cursor across the 3D network to explore our primary Midwest-to-East Coast lanes
-            (Chicago, Columbus, Hershey, Northeast) and nationwide OTR corridors.
+            Every shipment is dispatched out of Edwardsville, Kansas with 15-minute CTL GPS tracking,
+            automated milestone alerts, and immediate signed POD access.
           </p>
         </div>
 
-        <div class="canvas-feature-box reveal-up">
-          <div id="corridorGlobeCanvas" style="width:100%;height:100%"></div>
-          <div class="canvas-feature-overlay">
-            <span class="live-badge"><span class="live-badge__dot"></span><span>KC HQ ORIGIN · 39.06°N 94.82°W</span></span>
-            <span class="spec-chip" style="background:rgba(11, 25, 44,0.85)">GPS PING INTERVAL: 15 MIN</span>
-            <span class="spec-chip" style="background:rgba(11, 25, 44,0.85)">INSTANT POD + BOL</span>
+        <div class="corridor-showcase reveal-up">
+          <!-- Left: Real CTL Dispatch Tracking Portal Visual -->
+          <div class="corridor-portal-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+              <span class="live-badge"><span class="live-badge__dot" aria-hidden="true"></span><span>CTL Dispatch · Live 15-Min GPS</span></span>
+              <span class="t-mono" style="font-size:0.66rem;color:var(--text-muted)">Edwardsville, KS &rarr; Hershey, PA · Delivered May 30, 2025</span>
+            </div>
+            <img src="assets/images/ctl-dispatch-track.png" alt="JS Transportation live CTL Dispatch tracking interface showing Edwardsville KS to Hershey PA route" loading="lazy" />
+            <div class="corridor-portal-meta">
+              <div class="fleet-spec-kv"><span>Origin Hub</span><strong>Edwardsville, KS</strong></div>
+              <div class="fleet-spec-kv"><span>GPS Ping Cadence</span><strong>Every 15 Minutes</strong></div>
+              <div class="fleet-spec-kv"><span>Documentation</span><strong>Instant BOL &amp; POD</strong></div>
+            </div>
           </div>
-        </div>
 
-        <!-- Real CTL Dispatch Tracking Portal Visual (from jstranskc.com) -->
-        <div style="margin-top:24px;border:1px solid var(--border-mid);background:var(--js-obsidian);padding:16px" class="reveal-up">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
-            <span class="t-mono" style="font-size:0.68rem;letter-spacing:0.16em;color:var(--js-crimson-bright)">LIVE CTL DISPATCH CUSTOMER PORTAL PREVIEW // LOAD #HERSHEY</span>
-            <span class="t-mono" style="font-size:0.66rem;color:var(--text-muted)">EDWARDSVILLE, KS → HERSHEY, PA · DELIVERED MAY 30, 2025 · 11:32 PM EST</span>
+          <!-- Right: Interactive Regional & National Corridor Explorer -->
+          <div class="corridor-lanes-card">
+            <div>
+              <span class="t-mono" style="font-size:0.66rem;letter-spacing:0.14em;color:var(--js-crimson-bright);text-transform:uppercase">Primary Freight Corridors</span>
+              <div class="fleet-spec-tabs" role="tablist" aria-label="Primary Freight Corridors" style="margin-top:14px">
+                <button type="button" class="fleet-spec-tab is-active" role="tab" aria-selected="true" data-corridor-tab="northeast">Northeast</button>
+                <button type="button" class="fleet-spec-tab" role="tab" aria-selected="false" data-corridor-tab="midwest">Midwest Core</button>
+                <button type="button" class="fleet-spec-tab" role="tab" aria-selected="false" data-corridor-tab="southeast">Southeast</button>
+                <button type="button" class="fleet-spec-tab" role="tab" aria-selected="false" data-corridor-tab="nationwide">48-State OTR</button>
+              </div>
+
+              <h3 class="t-display-md" id="corridorRoute" style="margin-top:20px;font-size:1.35rem;color:#fff">Kansas City, KS &harr; Hershey, PA &amp; Northeast</h3>
+              <p id="corridorDetail" style="margin-top:10px;color:var(--js-chrome-100);font-size:0.9rem;line-height:1.65">
+                Direct I-70 / I-76 corridor connecting Midwest production plants to Pennsylvania, New Jersey,
+                and Northeast distribution centers with instant digital POD.
+              </p>
+
+              <div class="fleet-spec-grid" style="margin-top:18px;grid-template-columns:1fr">
+                <div class="fleet-spec-kv"><span>Typical Transit</span><strong id="corridorTransit">36–48 Hours Direct FTL</strong></div>
+                <div class="fleet-spec-kv"><span>Tracking &amp; Cadence</span><strong id="corridorCadence">Daily &amp; Dedicated Lanes · 15-Min GPS</strong></div>
+              </div>
+            </div>
+
+            <a href="quote.html" class="btn btn--primary" style="width:100%" data-nav-transition><span>Request Lane Capacity</span></a>
           </div>
-          <img src="assets/images/ctl-dispatch-track.png" alt="JS Transportation live CTL Dispatch tracking interface showing Edwardsville KS to Hershey PA route" style="width:100%;height:auto;display:block;border:1px solid var(--border-subtle)" loading="lazy" />
         </div>
       </div>
     </section>
@@ -85,9 +109,9 @@
       <div class="container">
         <div class="form-shell">
           <div class="reveal-up">
-            <span class="t-eyebrow">SHIPMENT LOOKUP · CTL DISPATCH</span>
+            <span class="t-eyebrow">Shipment Lookup · CTL Dispatch</span>
             <h2 class="t-display-lg" style="margin-top:12px">
-              TRACK YOUR <span class="t-crimson">LOAD.</span>
+              Track your <span class="t-crimson">load.</span>
             </h2>
             <p style="margin-top:16px;color:var(--js-chrome-100);line-height:1.7">
               JS Transportation issues secure, shareable <strong>CTL Dispatch</strong> tracking links for
@@ -105,7 +129,7 @@
 
           <div class="form-panel reveal-up">
             <form id="loadTrackForm" novalidate>
-              <div class="form-section-title">01 // ENTER TRACKING UUID OR SAMPLE ID</div>
+              <div class="form-section-title">01 · Enter Tracking UUID or Sample ID</div>
               <div class="field">
                 <label for="trackingIdInput">CTL Dispatch UUID or Sample Reference <span class="req">*</span></label>
                 <input
@@ -132,9 +156,9 @@
       <div class="container">
         <div class="section-header reveal-up">
           <div>
-            <span class="t-eyebrow">PAPERWORK &amp; STATUS AUTOMATION</span>
+            <span class="t-eyebrow">Paperwork &amp; Status Automation</span>
             <h2 class="t-display-lg" style="margin-top:12px">
-              ZERO PAPERWORK <span class="t-crimson">FRICTION.</span>
+              Zero paperwork <span class="t-crimson">friction.</span>
             </h2>
           </div>
           <p class="section-header__lead">
@@ -225,15 +249,6 @@
     initShell('technology');
     initMotion();
     initForms();
-
-    const globeHost = document.getElementById('corridorGlobeCanvas');
-    if (globeHost) {
-      import('./js/three/corridor-globe.js')
-        .then(({ FreightCorridorScene }) => new FreightCorridorScene(globeHost))
-        .catch(() => {
-          globeHost.innerHTML = '<img src="assets/images/real-truck-2.webp" alt="JS Transportation 48-state freight network" style="width:100%;height:100%;object-fit:cover" />';
-        });
-    }
 
     // Quick sample trigger (Safari < 16 safe without relying solely on requestSubmit)
     document.getElementById('trySampleHershey')?.addEventListener('click', () => {
