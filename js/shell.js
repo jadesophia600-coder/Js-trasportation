@@ -37,7 +37,6 @@ export function initShell(activePageId = 'home') {
   injectSkipAndGrain();
   injectHeader(activePageId, activeRoute);
   injectMobileDrawer(activePageId);
-  injectMobileQuickbar(activePageId);
   injectFooter();
   injectPageTransitionOverlay();
   bindShellInteractions(activeRoute);
@@ -118,7 +117,7 @@ function injectHeader(activePageId, activeRoute) {
       </div>
 
       <div class="hud-mobile-actions">
-        <a href="${JS_CONFIG.company.contact.phoneHref}" class="hud-mobile-call">Call 24/7</a>
+        <a href="quote.html" class="hud-mobile-call" data-nav-transition>Get a Quote</a>
         <button
           type="button"
           class="hud-mobile-toggle"

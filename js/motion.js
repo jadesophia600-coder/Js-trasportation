@@ -111,63 +111,103 @@ export function initMotion({ truckScene = null } = {}) {
       }
     }
 
-    // Terminal-style Scroll-Driven Section & Card Reveals (Desktop + Mobile Safe)
-    // Uses scrub-friendly progressive entry + IntersectionObserver safety guarantee so mobile toolbars never leave elements hidden
+    // Terminal-style Scroll-Driven Section & Card Choreography (Desktop + Mobile)
     const revealEls = gsap.utils.toArray('.reveal-up');
     if (isMobileViewport) {
+      // 1. Clean progressive scroll-linked reveals (minimum opacity 0.25 so dynamic iOS bars never trap hidden blocks)
       revealEls.forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 28, opacity: 0.18, scale: 0.985 },
+          { y: 26, opacity: 0.22 },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 0.65,
+            duration: 0.62,
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
               trigger: el,
-              start: 'top 94%',
+              start: 'top 92%',
               once: true,
             },
           }
         );
       });
 
-      // Terminal-style scroll-scrubbed progressive illumination on major section cards (Stats, Services, Drive Paths, ROI)
-      gsap.utils.toArray('.service-visual-card, .path-card, .stat-cell, .ti-mod-tab, .ti-roi-panel, .tech-shell').forEach((card) => {
-        gsap.fromTo(
-          card,
-          { y: 24, scale: 0.965 },
-          {
-            y: 0,
-            scale: 1,
+      // 2. SIGNATURE MOBILE SCROLL EFFECT: Sticky Stacking Card Decks (Services 01-06 & Drive Paths 01-03)
+      // As the next card scrolls up over the pinned card, the previous card smoothly scales back & softens in depth!
+      ['.services-cards-grid .service-visual-card', '.paths-grid .path-card'].forEach((selector) => {
+        const deck = gsap.utils.toArray(selector);
+        deck.forEach((card, idx) => {
+          const nextCard = deck[idx + 1];
+          if (!nextCard) return;
+          gsap.to(card, {
+            scale: 0.93,
+            opacity: 0.62,
+            y: -6,
             ease: 'none',
             scrollTrigger: {
-              trigger: card,
-              start: 'top 98%',
-              end: 'top 66%',
-              scrub: 0.45,
+              trigger: nextCard,
+              start: 'top 82%',
+              end: 'top 18%',
+              scrub: true,
             },
-          }
-        );
+          });
+        });
       });
 
-      // Terminal-style scroll-linked split-headline illumination on mobile
-      gsap.utils.toArray('.ti-section .t-display-xl, .ti-section .t-display-lg, .ti-split-headline').forEach((heading) => {
+      // 3. Terminal-style Continuous Scroll-Illuminated Section Headings (reversible 1:1 with thumb scroll!)
+      gsap.utils.toArray('.ti-section .t-display-xl, .ti-section .t-display-lg, .ti-split-headline, .partners-band__terminal-title').forEach((heading) => {
         gsap.fromTo(
           heading,
-          { opacity: 0.32, y: 18 },
+          { opacity: 0.24, y: 20 },
           {
             opacity: 1,
             y: 0,
             ease: 'none',
             scrollTrigger: {
               trigger: heading,
-              start: 'top 96%',
-              end: 'top 64%',
+              start: 'top 95%',
+              end: 'top 62%',
               scrub: 0.35,
+            },
+          }
+        );
+      });
+
+      // 4. Notched Dark Console & ROI Panel Tactile Scale-Lock on Scroll
+      gsap.utils.toArray('.ti-notched-dark, .ti-roi-panel, .ti-modular-stage, .why-visual-banner--video-bg').forEach((panel) => {
+        gsap.fromTo(
+          panel,
+          { scale: 0.94, y: 26 },
+          {
+            scale: 1,
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: panel,
+              start: 'top 96%',
+              end: 'top 52%',
+              scrub: 0.4,
+            },
+          }
+        );
+      });
+
+      // 5. Stat Cells staggered subtle pop-in on scroll
+      gsap.utils.toArray('.stat-cell').forEach((cell) => {
+        gsap.fromTo(
+          cell,
+          { y: 18, opacity: 0.3 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: cell,
+              start: 'top 96%',
+              end: 'top 72%',
+              scrub: 0.3,
             },
           }
         );

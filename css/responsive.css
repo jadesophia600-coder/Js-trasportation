@@ -139,9 +139,9 @@ label {
     opacity: 0.9;
   }
 
-  /* Ensure footer sits cleanly above the floating mobile quickbar */
+  /* Ensure clean breathing room on mobile footer (no floating bottom bar covering content) */
   .site-footer {
-    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(2.75rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -796,10 +796,114 @@ label {
   }
 
   /* ========================================================================
-     TERMINAL INDUSTRIES MOBILE SCROLL-FIRST POLISH & TOUCH-SNAP CAROUSELS
+     TERMINAL INDUSTRIES MOBILE SCROLL-FIRST POLISH, STICKY STACK DECKS & CAROUSELS
      ======================================================================== */
+
+  /* 1. Intro Gate Wordmark: clean margins on 360-430px phones (zero edge clipping) */
+  .js-intro-gate__title {
+    font-size: clamp(1.3rem, 6.2vw, 2rem) !important;
+    letter-spacing: 0.14em !important;
+    padding-inline: 18px;
+    line-height: 1.25;
+  }
+
+  .js-intro-gate__bar {
+    padding-inline: 16px;
+  }
+
+  .js-intro-gate__copy {
+    font-size: 0.56rem;
+  }
+
+  /* 2. Allow position:sticky scroll card decks inside mobile sections! */
+  main,
+  #services-overview,
+  #drive-with-js {
+    overflow: visible !important;
+    overflow-x: clip !important;
+  }
+
+  /* 3. SIGNATURE MOBILE SCROLL-STACKING CARD DECKS (Services 01-06 & Drive Paths 01-03) */
+  .services-cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+  }
+
+  .services-cards-grid .service-visual-card {
+    position: sticky;
+    top: 74px;
+    transform-origin: center top;
+    will-change: transform, opacity;
+    box-shadow: 0 -6px 26px rgba(11, 25, 44, 0.08), 0 16px 40px rgba(11, 25, 44, 0.1);
+  }
+
+  .services-cards-grid .service-visual-card:nth-child(2) { top: 82px; }
+  .services-cards-grid .service-visual-card:nth-child(3) { top: 90px; }
+  .services-cards-grid .service-visual-card:nth-child(4) { top: 98px; }
+  .services-cards-grid .service-visual-card:nth-child(5) { top: 106px; }
+  .services-cards-grid .service-visual-card:nth-child(6) { top: 114px; }
+
+  .paths-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+  }
+
+  .paths-grid .path-card {
+    position: sticky;
+    top: 76px;
+    transform-origin: center top;
+    will-change: transform, opacity;
+    box-shadow: 0 -6px 26px rgba(11, 25, 44, 0.08), 0 18px 44px rgba(11, 25, 44, 0.12);
+  }
+
+  .paths-grid .path-card:nth-child(2) { top: 88px; }
+  .paths-grid .path-card:nth-child(3) { top: 100px; }
+
+  /* 4. Compact 2-Column ROI Inputs Grid (all 4 inputs visible together above dark output card!) */
+  .ti-roi-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px 14px !important;
+  }
+
+  .ti-roi-field span {
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+
+  .ti-roi-field input {
+    font-size: 1rem;
+    padding: 8px 0;
+  }
+
+  /* 5. Compact 2x3 Why Choose JS Visual Grid (cuts vertical bloat by 60%!) */
+  .why-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .why-photo-tile {
+    min-height: 156px !important;
+    padding: 14px !important;
+    border-radius: 12px !important;
+  }
+
+  .why-photo-tile__title {
+    font-size: 0.94rem !important;
+    line-height: 1.18 !important;
+    text-transform: none !important;
+    letter-spacing: -0.015em !important;
+  }
+
+  .why-photo-tile__idx {
+    font-size: 0.56rem !important;
+  }
+
   .ti-section {
-    padding: 3.4rem 0;
+    padding: 3.15rem 0;
     background-size: 96px 100%;
   }
 
@@ -831,7 +935,7 @@ label {
     font-size: 0.54rem;
   }
 
-  /* Native Smooth Touch-Snap Peek Carousels for Industries (6 tiles) & Blog (3 cards) */
+  /* 6. Native Smooth Touch-Snap Peek Carousels for Industries (6 tiles) & Blog (3 cards) */
   .industries-grid,
   .blog-grid {
     display: flex;
@@ -862,14 +966,14 @@ label {
     scroll-snap-align: start;
   }
 
-  /* Refined Services Cards on Mobile */
+  /* 7. Refined Services Cards inside Sticky Stack Deck */
   .ti-section .service-visual-card__media {
-    height: 204px;
+    height: 184px;
   }
 
   .ti-section .service-visual-card__body {
     padding: 18px 18px 20px;
-    gap: 9px;
+    gap: 8px;
   }
 
   .ti-section .service-visual-card__title {
@@ -881,7 +985,7 @@ label {
     font-size: 0.82rem;
   }
 
-  /* Refined Mobile Modular Operations Switcher (Horizontal Scrollable Pill Tabs above Stage!) */
+  /* 8. Refined Mobile Modular Operations Switcher (Horizontal Scrollable Pill Tabs above Stage!) */
   .ti-modular-tabs {
     display: flex;
     flex-direction: row;
