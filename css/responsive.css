@@ -86,21 +86,22 @@ label {
 @media (max-width: 768px) {
   .mobile-quickbar {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
     z-index: 440;
     display: grid;
-    grid-template-columns: 1fr 1.25fr 1fr;
-    gap: 1px;
-    background: var(--border-mid);
-    border-top: 1px solid var(--border-mid);
-    padding-bottom: env(safe-area-inset-bottom);
-    background-color: rgba(11, 25, 44, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    transform: translateY(110%);
-    transition: transform 0.34s var(--ease-expo);
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(11, 25, 44, 0.88);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: 0 18px 42px rgba(4, 10, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(130%);
+    transition: transform 0.36s var(--ease-expo);
   }
 
   .mobile-quickbar.is-visible {
@@ -112,31 +113,35 @@ label {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    min-height: 54px;
+    gap: 2px;
+    min-height: 44px;
     padding: 8px 6px;
-    background: rgba(17, 34, 58, 0.96);
-    color: var(--js-chrome-100);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
     text-align: center;
+    transition: transform 0.16s ease, background-color 0.16s ease;
   }
 
   .mobile-quickbar__btn--primary {
-    background: var(--js-crimson);
+    background: linear-gradient(180deg, #f26419 0%, #ea580c 100%);
     color: var(--js-white);
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
   .mobile-quickbar__btn:active {
-    opacity: 0.82;
+    transform: scale(0.97);
+    opacity: 0.9;
   }
 
-  /* Ensure footer sits cleanly above the mobile quickbar */
+  /* Ensure footer sits cleanly above the floating mobile quickbar */
   .site-footer {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -207,10 +212,11 @@ label {
   }
 
   .btn {
-    min-height: 42px;
-    padding: 0 16px;
-    font-size: 0.64rem;
-    letter-spacing: 0.12em;
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 0.84rem;
+    letter-spacing: -0.01em;
+    text-transform: none;
   }
 
   .marquee-band {
@@ -271,32 +277,41 @@ label {
 
   .hud-mobile-call {
     height: 36px;
-    padding: 0 10px;
-    font-size: 0.56rem;
-    letter-spacing: 0.12em;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    background: linear-gradient(180deg, #f26419 0%, #ea580c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
   .hud-mobile-toggle {
     width: 36px;
     height: 36px;
+    border-radius: 9px;
   }
 
-  /* Mobile Hero Above-the-Fold Precision (Showcases 3D Highway Truck Cleanly Above Headline) */
+  /* Mobile Hero Above-the-Fold Precision (Centers Rolling Semi-Truck Cleanly Behind Hero) */
   .hero {
     min-height: 100vh;
     min-height: 100svh;
     min-height: 100dvh;
-    padding: calc(max(12px, env(safe-area-inset-top)) + 165px) 0 1.4rem;
+    padding: calc(max(12px, env(safe-area-inset-top)) + 152px) 0 1.8rem;
     justify-content: flex-end;
   }
 
-  .hero__video {
-    object-position: 24% 48%;
+  .hero__video,
+  .hero--editorial .hero__fallback {
+    object-position: center 54%;
   }
 
-  .hero__vignette {
+  .hero__vignette,
+  .hero__vignette.hero__vignette--editorial {
     background:
-      linear-gradient(180deg, rgba(11, 25, 44, 0.54) 0%, rgba(11, 25, 44, 0.02) 15%, rgba(11, 25, 44, 0.05) 42%, rgba(11, 25, 44, 0.84) 55%, rgba(11, 25, 44, 0.97) 100%);
+      linear-gradient(180deg, rgba(8, 17, 32, 0.58) 0%, rgba(8, 17, 32, 0.12) 22%, rgba(8, 17, 32, 0.24) 46%, rgba(8, 17, 32, 0.86) 66%, rgba(8, 17, 32, 0.96) 100%);
   }
 
   .hero__container {
@@ -362,9 +377,9 @@ label {
 
   .hero__ctas .btn {
     width: 100%;
-    min-height: 42px;
-    padding: 0 16px;
-    font-size: 0.64rem;
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 0.84rem;
   }
 
   /* Mobile 3D Camera Controls: Clean 2x2 Touch Grid */
@@ -778,6 +793,123 @@ label {
     min-height: 40px;
     display: inline-flex;
     align-items: center;
+  }
+
+  /* ========================================================================
+     TERMINAL INDUSTRIES MOBILE SCROLL-FIRST POLISH & TOUCH-SNAP CAROUSELS
+     ======================================================================== */
+  .ti-section {
+    padding: 3.4rem 0;
+    background-size: 96px 100%;
+  }
+
+  .ti-section .story-frame-main {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+  }
+
+  .ti-section .story-year-stamp {
+    padding: 10px 14px;
+    font-size: 1.55rem;
+    left: 10px;
+    bottom: 10px;
+  }
+
+  .ti-notched-dark::before {
+    width: 58%;
+    height: 12px;
+  }
+
+  .ti-quote-band__notch,
+  .cta-band__notch {
+    width: 68%;
+    height: 22px;
+  }
+
+  .hero__scroll-notch {
+    width: 112px;
+    height: 36px;
+    font-size: 0.54rem;
+  }
+
+  /* Native Smooth Touch-Snap Peek Carousels for Industries (6 tiles) & Blog (3 cards) */
+  .industries-grid,
+  .blog-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+
+  .industries-grid::-webkit-scrollbar,
+  .blog-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .industries-grid .industry-tile {
+    flex: 0 0 80%;
+    min-height: 215px;
+    scroll-snap-align: start;
+  }
+
+  .blog-grid .blog-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  /* Refined Services Cards on Mobile */
+  .ti-section .service-visual-card__media {
+    height: 204px;
+  }
+
+  .ti-section .service-visual-card__body {
+    padding: 18px 18px 20px;
+    gap: 9px;
+  }
+
+  .ti-section .service-visual-card__title {
+    font-size: 1.16rem;
+  }
+
+  .service-card-cta {
+    padding: 12px 14px;
+    font-size: 0.82rem;
+  }
+
+  /* Refined Mobile Modular Operations Switcher (Horizontal Scrollable Pill Tabs above Stage!) */
+  .ti-modular-tabs {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .ti-modular-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ti-mod-tab {
+    flex: 0 0 76%;
+    scroll-snap-align: start;
+    padding: 14px 15px;
+    gap: 10px;
+  }
+
+  .ti-mod-tab strong {
+    font-size: 0.96rem;
+  }
+
+  .ti-mod-tab span {
+    font-size: 0.76rem;
   }
 }
 

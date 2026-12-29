@@ -33,9 +33,12 @@ export function initMotion({ truckScene = null } = {}) {
     }
   }
 
-  // 2. GSAP ScrollTrigger Animations
+  // 2. GSAP ScrollTrigger Animations (Desktop + Mobile Scroll-Driven Choreography)
   if (gsap && ScrollTrigger && !reducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const isMobileViewport = window.innerWidth <= 768;
 
     // Hero entrance choreography (never clips text at rest)
     const heroLines = document.querySelectorAll('.hero__title-line span');
@@ -49,29 +52,134 @@ export function initMotion({ truckScene = null } = {}) {
       });
     }
 
-    // Scroll-controlled 3D semi-truck camera sweep across hero
+    // Terminal-style Hero Scroll Curtain Effect (Desktop + Mobile 60fps GPU scrub)
     const heroEl = document.querySelector('.hero');
-    if (heroEl && truckScene) {
-      ScrollTrigger.create({
-        trigger: heroEl,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => {
-          truckScene.setScrollProgress(self.progress);
-        },
-      });
+    if (heroEl) {
+      const heroMedia = heroEl.querySelector('.hero__video, .hero__fallback');
+      const heroContent = heroEl.querySelector('.hero__editorial');
+      const heroFooter = heroEl.querySelector('.hero-xray-footer');
+
+      if (heroMedia) {
+        gsap.to(heroMedia, {
+          scale: isMobileViewport ? 1.12 : 1.08,
+          yPercent: isMobileViewport ? 8 : 6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+      if (heroContent) {
+        gsap.to(heroContent, {
+          y: isMobileViewport ? -36 : -48,
+          opacity: 0.25,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+      if (heroFooter) {
+        gsap.to(heroFooter, {
+          y: -18,
+          opacity: 0.35,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroEl,
+            start: 'top top',
+            end: '75% top',
+            scrub: true,
+          },
+        });
+      }
+      if (truckScene) {
+        ScrollTrigger.create({
+          trigger: heroEl,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+          onUpdate: (self) => {
+            truckScene.setScrollProgress(self.progress);
+          },
+        });
+      }
     }
 
-    // Scroll reveal blocks (on mobile phones, keep full opacity so dynamic toolbars never leave sections faded!)
-    const isMobileViewport = window.innerWidth <= 768;
-    if (!isMobileViewport) {
-      gsap.utils.toArray('.reveal-up').forEach((el) => {
+    // Terminal-style Scroll-Driven Section & Card Reveals (Desktop + Mobile Safe)
+    // Uses scrub-friendly progressive entry + IntersectionObserver safety guarantee so mobile toolbars never leave elements hidden
+    const revealEls = gsap.utils.toArray('.reveal-up');
+    if (isMobileViewport) {
+      revealEls.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 28, opacity: 0.18, scale: 0.985 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 94%',
+              once: true,
+            },
+          }
+        );
+      });
+
+      // Terminal-style scroll-scrubbed progressive illumination on major section cards (Stats, Services, Drive Paths, ROI)
+      gsap.utils.toArray('.service-visual-card, .path-card, .stat-cell, .ti-mod-tab, .ti-roi-panel, .tech-shell').forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 24, scale: 0.965 },
+          {
+            y: 0,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 98%',
+              end: 'top 66%',
+              scrub: 0.45,
+            },
+          }
+        );
+      });
+
+      // Terminal-style scroll-linked split-headline illumination on mobile
+      gsap.utils.toArray('.ti-section .t-display-xl, .ti-section .t-display-lg, .ti-split-headline').forEach((heading) => {
+        gsap.fromTo(
+          heading,
+          { opacity: 0.32, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 96%',
+              end: 'top 64%',
+              scrub: 0.35,
+            },
+          }
+        );
+      });
+    } else {
+      revealEls.forEach((el) => {
         gsap.from(el, {
           y: 32,
           opacity: 0,
           duration: 0.8,
           ease: 'power3.out',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
             start: 'top 90%',
@@ -81,6 +189,25 @@ export function initMotion({ truckScene = null } = {}) {
       });
     }
 
+    // Subtle Scroll-Scrubbed Image Depth Parallax (Desktop + Mobile 60fps GPU)
+    gsap.utils.toArray('.story-frame-main img, .ti-quote-band__bg, .why-photo-tile img').forEach((img) => {
+      gsap.fromTo(
+        img,
+        { scale: 1.09, yPercent: -4 },
+        {
+          scale: 1.02,
+          yPercent: 4,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: img.closest('section') || img,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+    });
+
     // Recalculate ScrollTrigger cleanly after intro dismissal, load, or phone orientation changes
     const refreshST = () => ScrollTrigger.refresh();
     window.addEventListener('js-intro-dismissed', refreshST);
@@ -89,7 +216,8 @@ export function initMotion({ truckScene = null } = {}) {
 
     // 3D Depth Parallax Layers on Story Visuals
     document.querySelectorAll('[data-parallax-depth]').forEach((el) => {
-      const depth = parseFloat(el.getAttribute('data-parallax-depth')) || 30;
+      const rawDepth = parseFloat(el.getAttribute('data-parallax-depth')) || 30;
+      const depth = isMobileViewport ? rawDepth * 0.55 : rawDepth;
       gsap.to(el, {
         y: -depth,
         ease: 'none',

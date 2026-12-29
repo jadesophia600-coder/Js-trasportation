@@ -440,6 +440,7 @@ a {
 
 /* Unified Floating Frosted-Glass Pill Bar (Terminal Industries Signature) */
 .hud-header__inner {
+  position: relative;
   width: min(1240px, 100%);
   margin: 0 auto;
   padding: 6px 8px 6px 14px;
@@ -452,8 +453,27 @@ a {
   backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
+  overflow: hidden;
   box-shadow: 0 20px 50px rgba(4, 10, 20, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   pointer-events: auto;
+}
+
+/* Razor-thin Terminal-style Live Scroll Progress Beam inside Floating Header */
+.hud-header.is-scrolled .hud-header__inner {
+  background: rgba(11, 25, 44, 0.92);
+}
+
+.hud-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
 }
 
 .hud-brand-cluster,

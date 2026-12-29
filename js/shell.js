@@ -132,6 +132,7 @@ function injectHeader(activePageId, activeRoute) {
           <span></span>
         </button>
       </div>
+      <div class="hud-scroll-progress" id="hudScrollProgress" aria-hidden="true"></div>
     </div>
   `;
 }
@@ -319,22 +320,58 @@ function bindShellInteractions() {
   const hudPreview = document.getElementById('hudLocationPreview');
 
   const quickbar = document.getElementById('mobileQuickbar');
+  const progressBar = document.getElementById('hudScrollProgress');
 
-  // Hide floating header cleanly while scrolling; reappear at top of page (or when drawer/focus active)
-  const onScroll = () => {
-    const y = window.scrollY || window.pageYOffset || 0;
+  // Terminal-style smart floating pill header:
+  // - Live scroll progress bar along bottom edge of floating pill
+  // - Desktop & Mobile: stays accessible as a frosted floating pill on scroll-up, tucks neatly on deep downward scroll
+  let lastY = window.scrollY || window.pageYOffset || 0;
+  let ticking = false;
+
+  const updateScrollChrome = () => {
+    ticking = false;
+    const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(1, Math.max(0, y / maxScroll));
     const drawerOpen = Boolean(document.getElementById('mobileDrawerPanel')?.classList.contains('is-open'));
+    const isMobile = window.innerWidth <= 900;
+    const delta = y - lastY;
+
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+    }
+
     if (header) {
       header.classList.toggle('is-scrolled', y > 24);
-      header.classList.toggle('is-hidden', y > 40 && !drawerOpen);
+      if (drawerOpen || y <= 80 || isMobile) {
+        // Keep sleek Terminal-style floating frosted pill + scroll progress bar visible on mobile
+        header.classList.remove('is-hidden');
+      } else {
+        // On desktop: smart Terminal floating pill (reappears instantly on upward scroll)
+        if (delta > 14 && y > 320) {
+          header.classList.add('is-hidden');
+        } else if (delta < -6) {
+          header.classList.remove('is-hidden');
+        }
+      }
     }
+
     if (quickbar) {
-      quickbar.classList.toggle('is-visible', y > 260 && !drawerOpen);
+      quickbar.classList.toggle('is-visible', y > 280 && !drawerOpen);
+    }
+
+    lastY = y;
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScrollChrome);
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
-  onScroll();
+  updateScrollChrome();
 
   // Fallen-Breed rolling location preview on nav hover
   if (hudLoc && hudPreview) {
