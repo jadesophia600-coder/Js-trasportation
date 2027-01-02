@@ -1021,6 +1021,73 @@ label {
   .ti-mod-tab span {
     font-size: 0.76rem;
   }
+
+  /* 9. Live Mobile Swipe Progress HUD (01 / 06 + orange fill rail) */
+  .mobile-swipe-hud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 2px 2px 0;
+  }
+
+  .mobile-swipe-hud__count {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+
+  .mobile-swipe-hud__count strong {
+    color: #0b192c;
+    font-weight: 700;
+  }
+
+  .mobile-swipe-hud__rail {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(11, 25, 44, 0.12);
+    overflow: hidden;
+  }
+
+  .mobile-swipe-hud__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+    transform-origin: left center;
+    transform: scaleX(0.2);
+    transition: transform 0.16s ease-out;
+  }
+
+  .mobile-swipe-hud__hint {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #64748b;
+    white-space: nowrap;
+  }
+
+  /* 10. Crisp Fanning Folder-Edge Depth on Sticky Scroll-Stacking Decks */
+  .services-cards-grid .service-visual-card {
+    top: 62px;
+    border-top: 1px solid rgba(11, 25, 44, 0.14);
+  }
+  .services-cards-grid .service-visual-card:nth-child(2) { top: 72px; }
+  .services-cards-grid .service-visual-card:nth-child(3) { top: 82px; }
+  .services-cards-grid .service-visual-card:nth-child(4) { top: 92px; }
+  .services-cards-grid .service-visual-card:nth-child(5) { top: 102px; }
+  .services-cards-grid .service-visual-card:nth-child(6) { top: 112px; }
+
+  .paths-grid .path-card {
+    top: 66px;
+  }
+  .paths-grid .path-card:nth-child(2) { top: 80px; }
+  .paths-grid .path-card:nth-child(3) { top: 94px; }
 }
 
 /* ==========================================================================

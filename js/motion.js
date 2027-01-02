@@ -52,6 +52,23 @@ export function initMotion({ truckScene = null } = {}) {
       });
     }
 
+    // Crisp staggered entrance for Hero Key Metrics (100M+, 98%, 90%, 48)
+    const heroMetrics = document.querySelectorAll('.hero-xray-stat');
+    if (heroMetrics.length) {
+      gsap.from(heroMetrics, {
+        y: 16,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        delay: 0.25,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+    }
+
+    // Word-by-Word Scroll-Scrubbed Illumination (Terminal Industries Signature — Reversible 1:1 with Thumb!)
+    initScrollWordReveal(gsap);
+
     // Terminal-style Hero Scroll Curtain Effect (Desktop + Mobile 60fps GPU scrub)
     const heroEl = document.querySelector('.hero');
     if (heroEl) {
@@ -316,6 +333,102 @@ export function initMotion({ truckScene = null } = {}) {
 
   // 6. Auto-Moving & User-Scrollable Full-Color Partner Logos Carousel
   initPartnersCarousel(reducedMotion);
+
+  // 7. Mobile Swipe Carousel Live Counters & Progress Rails (01 / 06 · Swipe)
+  initMobileSwipeTrackers();
+}
+
+/**
+ * Word-by-Word Scroll-Scrubbed Illumination (Terminal Industries Signature)
+ * Lights up each word smoothly from translucent slate/silver to crisp full opacity as you scroll.
+ */
+function initScrollWordReveal(gsap) {
+  const targets = document.querySelectorAll('.ti-quote-band__text, #brand-story .story-copy__body p:first-child');
+  targets.forEach((el) => {
+    if (el.dataset.wordsSplit === '1') return;
+    el.dataset.wordsSplit = '1';
+    const raw = (el.textContent || '').trim();
+    if (!raw) return;
+    const words = raw.split(/\s+/);
+    el.innerHTML = words.map((w) => `<span class="scroll-word">${w}</span>`).join(' ');
+    const spans = el.querySelectorAll('.scroll-word');
+
+    gsap.fromTo(
+      spans,
+      { opacity: 0.22 },
+      {
+        opacity: 1,
+        stagger: 0.08,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          end: 'bottom 46%',
+          scrub: 0.45,
+        },
+      }
+    );
+  });
+}
+
+/**
+ * Mobile Horizontal Touch-Snap Carousel Progress HUD (01 / 06 + orange rail)
+ */
+function initMobileSwipeTrackers() {
+  const configs = [
+    { sel: '.industries-grid', itemSel: '.industry-tile', hint: 'Swipe industries' },
+    { sel: '.ti-modular-tabs', itemSel: '.ti-mod-tab', hint: 'Swipe pillars' },
+    { sel: '#latest-blog .blog-grid', itemSel: '.blog-card', hint: 'Swipe guides' },
+  ];
+
+  configs.forEach(({ sel, itemSel, hint }) => {
+    const track = document.querySelector(sel);
+    if (!track || track.dataset.swipeHud === '1') return;
+    const items = [...track.querySelectorAll(itemSel)];
+    if (items.length < 2) return;
+    track.dataset.swipeHud = '1';
+
+    const hud = document.createElement('div');
+    hud.className = 'mobile-swipe-hud';
+    hud.setAttribute('aria-hidden', 'true');
+    const totalStr = String(items.length).padStart(2, '0');
+    hud.innerHTML = `
+      <span class="mobile-swipe-hud__count"><strong>01</strong> / ${totalStr}</span>
+      <span class="mobile-swipe-hud__rail"><span class="mobile-swipe-hud__fill"></span></span>
+      <span class="mobile-swipe-hud__hint">${hint} &rarr;</span>
+    `;
+    track.insertAdjacentElement('afterend', hud);
+
+    const countStrong = hud.querySelector('strong');
+    const fill = hud.querySelector('.mobile-swipe-hud__fill');
+
+    const sync = () => {
+      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+      const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+      const idx = Math.min(items.length, Math.max(1, Math.round(ratio * (items.length - 1)) + 1));
+      if (countStrong) countStrong.textContent = String(idx).padStart(2, '0');
+      if (fill) {
+        const minPct = 1 / items.length;
+        fill.style.transform = `scaleX(${(minPct + ratio * (1 - minPct)).toFixed(4)})`;
+      }
+    };
+
+    let raf = 0;
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (!raf) {
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            sync();
+          });
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', sync);
+    sync();
+  });
 }
 
 function initFleetSpecSwitcher() {
@@ -758,7 +871,50 @@ function initTerminalFusionModules() {
   let activeRate = 2.65;
   let activeMode = 'dryvan';
 
-  const fmtUsd = (n) => `$ ${Math.round(n).toLocaleString('en-US')}`;
+  const fmtUsd = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+  // Smooth fintech-style odometer animation when slider/inputs change
+  const currentVals = { total: 0, pct: 0, rate: 0, detention: 0, ontime: 0 };
+  let roiAnimRaf = 0;
+  let firstCalc = true;
+
+  function renderVals(v) {
+    totalEl.textContent = fmtUsd(v.total);
+    if (pctEl) pctEl.textContent = `${Math.round(v.pct)}%`;
+    if (rateBreakEl) rateBreakEl.textContent = fmtUsd(v.rate);
+    if (detentionBreakEl) detentionBreakEl.textContent = fmtUsd(v.detention);
+    if (ontimeBreakEl) ontimeBreakEl.textContent = fmtUsd(v.ontime);
+  }
+
+  function animateTo(target) {
+    if (firstCalc || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      firstCalc = false;
+      Object.assign(currentVals, target);
+      renderVals(currentVals);
+      return;
+    }
+    if (roiAnimRaf) cancelAnimationFrame(roiAnimRaf);
+    const start = { ...currentVals };
+    const t0 = performance.now();
+    const dur = 280;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      currentVals.total = start.total + (target.total - start.total) * ease;
+      currentVals.pct = start.pct + (target.pct - start.pct) * ease;
+      currentVals.rate = start.rate + (target.rate - start.rate) * ease;
+      currentVals.detention = start.detention + (target.detention - start.detention) * ease;
+      currentVals.ontime = start.ontime + (target.ontime - start.ontime) * ease;
+      renderVals(currentVals);
+      if (p < 1) {
+        roiAnimRaf = requestAnimationFrame(step);
+      } else {
+        Object.assign(currentVals, target);
+        renderVals(currentVals);
+      }
+    };
+    roiAnimRaf = requestAnimationFrame(step);
+  }
 
   function recalcRoi() {
     const loads = Math.max(1, Math.min(2000, Number(loadsEl.value) || 1));
@@ -787,11 +943,13 @@ function initTerminalFusionModules() {
     const totalSavings = rateSavings + detentionSavings + ontimeSavings;
     const pct = Math.min(34, Math.max(8, Math.round((totalSavings / Math.max(1, annualSpend)) * 100)));
 
-    totalEl.textContent = fmtUsd(totalSavings);
-    if (pctEl) pctEl.textContent = `${pct}%`;
-    if (rateBreakEl) rateBreakEl.textContent = fmtUsd(rateSavings);
-    if (detentionBreakEl) detentionBreakEl.textContent = fmtUsd(detentionSavings);
-    if (ontimeBreakEl) ontimeBreakEl.textContent = fmtUsd(ontimeSavings);
+    animateTo({
+      total: totalSavings,
+      pct,
+      rate: rateSavings,
+      detention: detentionSavings,
+      ontime: ontimeSavings,
+    });
   }
 
   [loadsEl, milesEl, weeksEl, dwellEl, riskEl].forEach((inp) => {

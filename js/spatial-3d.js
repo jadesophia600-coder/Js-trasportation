@@ -117,6 +117,48 @@ function injectEditorialLightbox() {
     if (e.key === 'Escape' && isOpen) close();
   });
 
+  // Native iOS-style swipe-down-to-dismiss on mobile bottom sheet
+  const sheetCard = root.querySelector('.js-ed-modal__card');
+  if (sheetCard) {
+    let startY = 0;
+    let deltaY = 0;
+    let tracking = false;
+
+    sheetCard.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!isOpen || window.innerWidth > 780 || sheetCard.scrollTop > 4) return;
+        startY = e.touches[0].clientY;
+        deltaY = 0;
+        tracking = true;
+        sheetCard.style.transition = 'none';
+      },
+      { passive: true }
+    );
+
+    sheetCard.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!tracking) return;
+        deltaY = Math.max(0, e.touches[0].clientY - startY);
+        if (deltaY > 0) {
+          sheetCard.style.transform = `translateY(${deltaY}px)`;
+        }
+      },
+      { passive: true }
+    );
+
+    const endSwipe = () => {
+      if (!tracking) return;
+      tracking = false;
+      sheetCard.style.transition = '';
+      sheetCard.style.transform = '';
+      if (deltaY > 75) close();
+    };
+    sheetCard.addEventListener('touchend', endSwipe, { passive: true });
+    sheetCard.addEventListener('touchcancel', endSwipe, { passive: true });
+  }
+
   return { open, close };
 }
 
