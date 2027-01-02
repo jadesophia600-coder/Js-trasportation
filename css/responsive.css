@@ -32,14 +32,8 @@ label {
 }
 
 .mobile-drawer {
-  top: calc(max(12px, env(safe-area-inset-top)) + 62px);
-  padding-left: max(var(--gutter), env(safe-area-inset-left));
-  padding-right: max(var(--gutter), env(safe-area-inset-right));
-  padding-bottom: calc(96px + env(safe-area-inset-bottom));
-}
-
-.mobile-drawer__close {
-  bottom: calc(20px + env(safe-area-inset-bottom));
+  top: calc(max(10px, env(safe-area-inset-top)) + 54px);
+  right: max(12px, env(safe-area-inset-right));
 }
 
 /* Prevent Sticky Hover Artifacts on Touchscreens */
@@ -229,12 +223,9 @@ label {
   }
 
   .mobile-drawer__link {
-    font-size: 1.35rem;
-    padding: 12px 0;
-  }
-
-  .mobile-drawer__footer {
-    font-size: 0.62rem;
+    font-size: 0.88rem;
+    min-height: 36px;
+    padding: 0 10px;
   }
 
   /* Prevent iOS Safari Auto-Zoom on Form Focus (requires >= 16px) */
@@ -250,37 +241,48 @@ label {
     padding: 12px 14px;
   }
 
-  /* Compact Mobile Header */
+  /* Ultra-Slim Compact Mobile Floating Pill Header */
+  .hud-header {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .hud-header__inner {
+    padding: 4px 6px 4px 10px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+
   .hud-logo-link {
-    padding: 6px 10px;
-    gap: 7px;
+    padding: 3px 6px 3px 0;
+    gap: 6px;
     border-right: 0;
   }
 
   .hud-logo-svg {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
   }
 
   .hud-logo-wordmark strong {
-    font-size: 0.94rem;
+    font-size: 0.84rem;
   }
 
   .hud-logo-wordmark span {
-    font-size: 0.45rem;
-    letter-spacing: 0.12em;
+    display: none;
   }
 
   .hud-mobile-actions {
-    gap: 8px;
+    gap: 6px;
   }
 
   .hud-mobile-call {
-    height: 36px;
-    padding: 0 12px;
-    border-radius: 9px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
     font-family: var(--font-display);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     text-transform: none;
@@ -289,9 +291,13 @@ label {
   }
 
   .hud-mobile-toggle {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .hud-mobile-toggle span {
+    width: 15px;
   }
 
   /* Mobile Hero Above-the-Fold Precision (Centers Rolling Semi-Truck Cleanly Behind Hero) */

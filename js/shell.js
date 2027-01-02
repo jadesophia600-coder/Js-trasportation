@@ -118,7 +118,7 @@ function injectHeader(activePageId, activeRoute) {
       </div>
 
       <div class="hud-mobile-actions">
-        <a href="quote.html" class="hud-mobile-call" data-nav-transition>Get a Quote</a>
+        <a href="quote.html" class="hud-mobile-call" data-nav-transition>Quote</a>
         <button
           type="button"
           class="hud-mobile-toggle"
@@ -140,44 +140,43 @@ function injectHeader(activePageId, activeRoute) {
 function injectMobileDrawer(activePageId) {
   if (document.getElementById('mobileDrawerPanel')) return;
 
-  const allItems = [
-    ...JS_CONFIG.nav,
-    { id: 'quote', label: 'Request a Quote', href: 'quote.html', accent: true },
-  ];
-
-  const linksHtml = allItems
+  const linksHtml = JS_CONFIG.nav
     .map((item, idx) => {
       const num = String(idx + 1).padStart(2, '0');
-      const cls = [
-        'mobile-drawer__link',
-        item.id === activePageId ? 'is-active' : '',
-        item.accent ? 'mobile-drawer__link--accent' : '',
-      ]
+      const cls = ['mobile-drawer__link', item.id === activePageId ? 'is-active' : '']
         .filter(Boolean)
         .join(' ');
       return `
         <a href="${item.href}" class="${cls}" data-nav-transition>
           <span>${item.label}</span>
-          <span class="num">/ ${num}</span>
+          <span class="num">${num}</span>
         </a>
       `;
     })
     .join('');
 
+  const c = JS_CONFIG.company;
   const wrapper = document.createElement('div');
   wrapper.innerHTML = `
     <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" aria-hidden="true"></div>
     <aside class="mobile-drawer" id="mobileDrawerPanel" aria-label="Mobile Navigation" aria-hidden="true">
+      <div class="mobile-drawer__head">
+        <span class="mobile-drawer__eyebrow">Navigation</span>
+        <button type="button" class="mobile-drawer__x" id="mobileDrawerClose" aria-label="Close navigation menu">&times;</button>
+      </div>
       <nav class="mobile-drawer__nav">${linksHtml}</nav>
-      <div class="mobile-drawer__footer">
-        <div>24/7 DISPATCH: <a href="${JS_CONFIG.company.contact.phoneHref}" style="color:#fff">${JS_CONFIG.company.contact.phoneDisplay}</a></div>
-        <div>TEXT "DRIVE": <a href="${JS_CONFIG.company.contact.recruitSmsHref}" style="color:#fff">${JS_CONFIG.company.contact.recruitSmsDisplay}</a></div>
-        <div>EMAIL: <a href="${JS_CONFIG.company.contact.emailHref}" style="color:#fff">${JS_CONFIG.company.contact.email}</a></div>
-        <div>HQ: ${JS_CONFIG.company.headquarters.street}, ${JS_CONFIG.company.headquarters.cityStateZip}</div>
-        <div>USDOT ${JS_CONFIG.company.authority.usdot} · MC ${JS_CONFIG.company.authority.mc}</div>
+      <div class="mobile-drawer__actions">
+        <a href="quote.html" class="mobile-drawer__cta mobile-drawer__cta--primary" data-nav-transition>Request a Quote</a>
+        <a href="${c.contact.phoneHref}" class="mobile-drawer__cta">Call 24/7</a>
+      </div>
+      <div class="mobile-drawer__meta">
+        <span>${c.contact.phoneDisplay}</span>
+        <span>&middot;</span>
+        <span>USDOT ${c.authority.usdot}</span>
+        <span>&middot;</span>
+        <span>MC ${c.authority.mc}</span>
       </div>
     </aside>
-    <button type="button" class="mobile-drawer__close" id="mobileDrawerClose" aria-label="Close navigation menu">&times;</button>
   `;
   document.body.appendChild(wrapper);
 }
