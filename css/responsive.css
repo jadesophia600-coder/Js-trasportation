@@ -486,7 +486,7 @@ label {
     font-size: 1.25rem;
   }
 
-  .verified-metric-strip__item span {
+  .verified-metric-strip__item > span {
     font-size: 0.52rem;
   }
 

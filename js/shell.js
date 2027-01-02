@@ -39,6 +39,7 @@ export function initShell(activePageId = 'home') {
   injectMobileDrawer(activePageId);
   injectFooter();
   injectPageTransitionOverlay();
+  if (activePageId === 'home') injectChapterRail();
   bindShellInteractions(activeRoute);
   initSpatial3D(activePageId);
 }
@@ -310,7 +311,68 @@ function injectPageTransitionOverlay() {
   el.id = 'jsPageTransition';
   el.className = 'js-page-transition';
   el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `
+    ${getJsLogoSvg('hud-logo-svg')}
+    <div class="js-page-transition__label" id="jsPageTransitionLabel">JS Transportation</div>
+    <div class="js-page-transition__rail"><div class="js-page-transition__bar" id="jsPageTransitionBar"></div></div>
+  `;
   document.body.appendChild(el);
+}
+
+function injectChapterRail() {
+  if (document.getElementById('fbChapterRail')) return;
+  const chapters = [
+    { id: 'heroSection', label: '01 · Overview' },
+    { id: 'brand-story', label: '02 · Story' },
+    { id: 'company-stats', label: '03 · Proof' },
+    { id: 'services-overview', label: '04 · Services' },
+    { id: 'technology-visibility', label: '05 · Visibility' },
+    { id: 'freight-os-platform', label: '06 · ROI & Platform' },
+    { id: 'drive-with-js', label: '07 · Drive With JS' },
+    { id: 'latest-blog', label: '08 · Insights' },
+  ].filter((c) => document.getElementById(c.id));
+
+  if (chapters.length < 3) return;
+
+  const rail = document.createElement('nav');
+  rail.id = 'fbChapterRail';
+  rail.className = 'fb-chapter-rail';
+  rail.setAttribute('aria-label', 'Page Chapters');
+  rail.innerHTML = chapters
+    .map(
+      (c, i) => `
+      <button type="button" class="fb-chapter-rail__item${i === 0 ? ' is-active' : ''}" data-chapter-target="${c.id}" aria-label="${c.label}">
+        <span class="fb-chapter-rail__label">${c.label}</span>
+        <span class="fb-chapter-rail__dot" aria-hidden="true"></span>
+      </button>
+    `
+    )
+    .join('');
+  document.body.appendChild(rail);
+
+  const items = [...rail.querySelectorAll('[data-chapter-target]')];
+  items.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.chapterTarget);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const syncActive = () => {
+    const mid = window.scrollY + window.innerHeight * 0.38;
+    let activeId = chapters[0].id;
+    for (const c of chapters) {
+      const el = document.getElementById(c.id);
+      if (el && el.offsetTop <= mid) activeId = c.id;
+    }
+    items.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.chapterTarget === activeId);
+    });
+  };
+  window.addEventListener('scroll', syncActive, { passive: true });
+  syncActive();
 }
 
 function bindShellInteractions() {
@@ -450,10 +512,17 @@ function bindShellInteractions() {
     setDrawer(false);
 
     if (transitionEl) {
+      const destLabel = link.getAttribute('data-hud-preview') || link.textContent?.trim() || 'JS Transportation';
+      if (transitionLabel) transitionLabel.textContent = destLabel.replace(/[→↓↗]/g, '').trim();
       transitionEl.classList.add('is-active');
+      if (transitionBar) {
+        requestAnimationFrame(() => {
+          transitionBar.style.transform = 'scaleX(1)';
+        });
+      }
       setTimeout(() => {
         window.location.href = href;
-      }, 170);
+      }, 210);
     } else {
       window.location.href = href;
     }

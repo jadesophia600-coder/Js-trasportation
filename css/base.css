@@ -390,17 +390,128 @@ a {
   position: fixed;
   inset: 0;
   z-index: 9800;
-  background: rgba(11, 25, 44, 0.96);
+  background: rgba(11, 25, 44, 0.97);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.18s ease, visibility 0.18s ease;
+  transition: opacity 0.22s var(--ease-expo), visibility 0.22s ease;
 }
 
 .js-page-transition.is-active {
   opacity: 1;
   visibility: visible;
   pointer-events: all;
+}
+
+.js-page-transition__label {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.js-page-transition__rail {
+  width: 140px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.js-page-transition__bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.22s var(--ease-expo);
+}
+
+/* Fallen Breed × Terminal Minimalist Right-Edge Chapter Rail (Desktop Only) */
+.fb-chapter-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 410;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 999px;
+  background: rgba(11, 25, 44, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px rgba(4, 10, 20, 0.22);
+}
+
+@media (min-width: 1280px) {
+  .fb-chapter-rail {
+    display: flex;
+  }
+}
+
+.fb-chapter-rail__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 4px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.fb-chapter-rail__label {
+  position: absolute;
+  right: 26px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #0b192c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s var(--ease-expo);
+  box-shadow: 0 8px 20px rgba(4, 10, 20, 0.28);
+}
+
+.fb-chapter-rail__item:hover .fb-chapter-rail__label,
+.fb-chapter-rail__item:focus-visible .fb-chapter-rail__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fb-chapter-rail__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+  transition: height 0.26s var(--ease-expo), background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fb-chapter-rail__item.is-active .fb-chapter-rail__dot {
+  height: 20px;
+  background: var(--js-crimson-bright);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.65);
 }
 
 /* ==========================================================================

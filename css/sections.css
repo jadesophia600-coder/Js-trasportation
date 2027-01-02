@@ -2748,10 +2748,15 @@
 }
 
 .verified-metric-strip__item strong .accent {
+  display: inline;
+  margin-top: 0;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: 0;
   color: var(--js-crimson-bright);
 }
 
-.verified-metric-strip__item span {
+.verified-metric-strip__item > span {
   display: block;
   margin-top: 5px;
   font-family: var(--font-mono);
@@ -5192,4 +5197,311 @@ html.intro-locked body {
 .ti-roi-panel,
 .ti-modular-stage {
   box-shadow: 0 36px 84px -18px rgba(11, 25, 44, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   FALLEN BREED × TERMINAL INDUSTRIES SUBPAGE FUSION ARCHITECTURE
+   Dark cinema subpage hero with crisp white Terminal bottom notch flowing
+   seamlessly into white Swiss-grid sections + notched midnight-navy consoles.
+   ========================================================================== */
+
+.page-hero--terminal {
+  padding-bottom: clamp(4.25rem, 7.5vh, 6rem);
+  border-bottom: 0;
+}
+
+.page-hero--terminal::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, 76%);
+  height: 28px;
+  background: #ffffff;
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page-hero--terminal-tint::after {
+  background: #f8fafc;
+}
+
+/* Subpage Text & Telemetry Sidebars on Light Terminal Canvas */
+.ti-section p {
+  color: #475569;
+}
+
+.ti-section .tech-shell p,
+.ti-section .form-panel p,
+.ti-section .fleet-showcase__panel p,
+.ti-section .corridor-lanes-card p,
+.ti-section .path-card--featured p,
+.ti-section .oo-card--featured p,
+.ti-section .why-mbe-box p,
+.ti-section .why-mbe-overlay__desc,
+.ti-section .ti-modular-stage p,
+.ti-section .ti-roi-panel p,
+.ti-section .industry-tile__desc {
+  color: #cbd5e1;
+}
+
+.ti-section .hero-telemetry {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(11, 25, 44, 0.05);
+}
+
+.ti-section .hero-telemetry__row {
+  border-bottom-color: rgba(11, 25, 44, 0.08);
+}
+
+.ti-section .hero-telemetry__row span {
+  color: #64748b;
+}
+
+.ti-section .hero-telemetry__row strong,
+.ti-section .hero-telemetry__row strong a {
+  color: #0b192c;
+}
+
+.ti-section .integration-notice {
+  border-radius: 10px;
+  background: rgba(234, 88, 12, 0.07);
+  border-left: 3px solid var(--js-crimson);
+  color: #334155;
+}
+
+.ti-section .integration-notice a {
+  color: #0b192c !important;
+  font-weight: 600;
+}
+
+.ti-section .tech-shell .integration-notice {
+  background: rgba(245, 158, 11, 0.1);
+  border-left-color: var(--js-amber);
+  color: #fde68a;
+}
+
+.ti-section .tech-shell .integration-notice a {
+  color: #ffffff !important;
+}
+
+.ti-section .spec-chip {
+  background: #f1f5f9;
+  border-color: rgba(11, 25, 44, 0.1);
+  color: #334155;
+}
+
+/* Signature Notched Dark Midnight-Navy Forms & Showcases on White Canvas */
+.ti-section .form-panel {
+  position: relative;
+  border-radius: 18px;
+  background: #0b192c;
+  border: 1px solid rgba(11, 25, 44, 0.16);
+  color: #f8fafc;
+  box-shadow: 0 32px 72px -16px rgba(11, 25, 44, 0.24);
+  overflow: hidden;
+}
+
+.ti-section .form-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(280px, 50%);
+  height: 14px;
+  background: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  z-index: 3;
+}
+
+.ti-section--tint .form-panel::before,
+.ti-section--tint .ti-notched-dark::before {
+  background: #f8fafc;
+}
+
+/* Fleet Showcase & Corridor Showcase on White Canvas */
+.ti-section .fleet-showcase__media {
+  border-color: rgba(11, 25, 44, 0.1);
+  box-shadow: 0 24px 56px -14px rgba(11, 25, 44, 0.16);
+}
+
+.ti-section .fleet-showcase__panel,
+.ti-section .corridor-portal-card,
+.ti-section .corridor-lanes-card {
+  background: #0b192c;
+  color: #f8fafc;
+  border: 1px solid rgba(11, 25, 44, 0.14);
+  box-shadow: 0 28px 64px -16px rgba(11, 25, 44, 0.2);
+}
+
+.ti-section .fleet-showcase__panel .btn:not(.btn--primary),
+.ti-section .corridor-lanes-card .btn:not(.btn--primary) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* Owner-Operator Advantages Cards on Light Canvas */
+.ti-section .oo-card:not(.oo-card--featured) {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  box-shadow: 0 10px 28px rgba(11, 25, 44, 0.05);
+}
+
+.ti-section .oo-card:not(.oo-card--featured) .oo-card__title {
+  color: #0b192c;
+}
+
+.ti-section .oo-card:not(.oo-card--featured) .oo-card__desc {
+  color: #475569;
+}
+
+.ti-section .oo-card--featured {
+  background: linear-gradient(155deg, #0f2440 0%, #0b192c 100%);
+  border: 1px solid #0b192c;
+  color: #ffffff;
+  box-shadow: 0 26px 60px rgba(11, 25, 44, 0.22);
+}
+
+.ti-section .oo-card--featured .btn:not(.btn--primary) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* 5-Mile Onboarding Strip on Light Canvas */
+.ti-section .miles-grid {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(11, 25, 44, 0.05);
+}
+
+.ti-section .mile-step {
+  background: #ffffff;
+  border-right: 1px solid rgba(11, 25, 44, 0.08);
+  border-bottom: 1px solid rgba(11, 25, 44, 0.08);
+}
+
+.ti-section .mile-step__title {
+  color: #0b192c;
+}
+
+.ti-section .mile-step__desc {
+  color: #475569;
+}
+
+/* Blog Full Articles & Legal Policy Monograph on Light Canvas */
+.ti-section .article-block,
+.ti-section .legal-toc,
+.ti-section .legal-doc {
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  color: #0b192c;
+  box-shadow: 0 14px 36px rgba(11, 25, 44, 0.05);
+}
+
+.ti-section .article-block__header {
+  border-bottom-color: rgba(11, 25, 44, 0.1);
+}
+
+.ti-section .article-prose h3,
+.ti-section .legal-doc h2 {
+  color: #0b192c;
+  border-top-color: rgba(11, 25, 44, 0.1);
+}
+
+.ti-section .article-prose p,
+.ti-section .article-prose li,
+.ti-section .legal-doc p,
+.ti-section .legal-doc li {
+  color: #334155;
+}
+
+.ti-section .legal-doc a {
+  color: #0b192c !important;
+}
+
+.ti-section .article-box,
+.ti-section .faq-item {
+  background: #f8fafc;
+  border-color: rgba(11, 25, 44, 0.1);
+  border-radius: 12px;
+}
+
+.ti-section .faq-item summary {
+  color: #0b192c;
+}
+
+.ti-section .faq-item p {
+  color: #475569;
+}
+
+.ti-section .data-table th {
+  background: #0b192c;
+  color: #ffffff;
+}
+
+.ti-section .data-table td {
+  color: #334155;
+  border-color: rgba(11, 25, 44, 0.1);
+}
+
+.ti-section .legal-toc a {
+  color: #475569;
+  border-bottom-color: rgba(11, 25, 44, 0.08);
+}
+
+.ti-section .legal-toc a:hover {
+  color: #0b192c;
+}
+
+/* Carrier Compliance Strip (About & Quote) */
+.compliance-strip {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.1);
+  box-shadow: 0 12px 30px rgba(11, 25, 44, 0.05);
+}
+
+.compliance-strip .path-card__list li {
+  color: #334155;
+}
+
+/* Subpage Service/About List Items on Light Canvas */
+.ti-section .path-card__list li {
+  color: #334155;
+}
+
+.ti-section .path-card__list li strong {
+  color: #0b192c;
+}
+
+.ti-section .path-card--featured .path-card__list li {
+  color: #cbd5e1;
+}
+
+.ti-section .path-card--featured .path-card__list li strong {
+  color: #ffffff;
+}
+
+/* Services Ready Box on Light Quote Sidebar */
+.ti-section .quote-ready-card {
+  background: #0b192c;
+  color: #f8fafc;
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid rgba(11, 25, 44, 0.14);
+}
+
+.ti-section .quote-ready-card .path-card__list li {
+  color: #cbd5e1;
 }
